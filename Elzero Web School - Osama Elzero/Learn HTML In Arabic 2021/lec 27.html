@@ -1,0 +1,62 @@
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Book Store</title>
+    <meta name="description" content="This IS Our Book Store" />
+</head>
+
+<body>
+    <div>
+        <h1>Book Store</h1>
+        <p>This Is My Book Store, Welcome</p>
+    </div>
+    <form action="" method="GET">
+        <input type="hidden" value="Osama">
+        <div>
+            <label>Username</label>
+            <input type="text" required placeholder="Username" name="user">
+        </div>
+        <br>
+        <div>
+            <label>Subject</label>
+            <input type="text" name="Subject">
+        </div>
+        <br>
+        <div>
+            <label>Password</label>
+            <input type="password" required placeholder="Write A Complex Password" name="pass">
+        </div>
+        <br>
+        <div>
+            <label>Email</label>
+            <input type="email" required placeholder="Write A Valid Email" value="o@nn.sa" name="mail">
+        </div>
+        <br>
+        <div>
+            <label>Color</label>
+            <input type="color" name="Color">
+        </div>
+        <br>
+        <div>
+            <label>Range</label>
+            <input type="range" name="range" min="0" max="100" step="20" value="0">
+            <!--
+                min: 0 اقل قيمة
+                max: 100 أكبر قيمة
+                step: لما يتحرك هيمشي 20
+                value: 0 هيبدأ من القيمة
+            -->
+        </div>
+        <br>
+        <div>
+            <label>Number</label>
+            <input type="number" name="number" min="10" max="100" step="10">
+        </div>
+        <input type="reset" value="Reset">
+        <!--reset: fieldبحذف البيانات يلي بال -->
+        <input type="submit" value="Save">
+    </form>
+</body>
+
+</html>

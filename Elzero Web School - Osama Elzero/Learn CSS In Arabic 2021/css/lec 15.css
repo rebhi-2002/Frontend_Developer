@@ -1,0 +1,17 @@
+div {
+    background-color: red;
+    padding: 10px;
+    display: inline-block;
+    width: 400px;
+    /*  هينزل لتحت px 400 اذا في كلام زيادة عن  */
+    min-width: 400px;
+    /* هيقبل اقل شي 400 يعني مش هينزل لتحت الا لو وصل الكلام لآخر الشاشة [ x>=400px ]*/
+    max-width: 400px;
+    /* (بحافظ على التصميم) وبعد هيك هينزل لتحت px400 هيقبل أكثر شي [ x<=400px ]*/
+    height: 40px;
+    /* اذا في كلام زيادة هينزل تحت اللون الاحمر */
+    min-height: 40px;
+    max-height: 60px;
+    width: fit-content;
+    /* الكلام هيكون على قد المربع */
+}

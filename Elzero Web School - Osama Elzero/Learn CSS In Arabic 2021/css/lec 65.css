@@ -1,0 +1,78 @@
+/*
+  2D Transform
+  - scaleX
+  - scaleY
+  - scale
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.shape>div {
+    width: 90%;
+    height: 90%;
+    background-color: rgb(255 0 0 / 39%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 30px;
+    margin-top: 5%;
+    margin-left: 5%;
+}
+
+
+/* الأكواد مش كاملة */
+
+
+/*
+<!-- scale => العاديين يلي بنستعملهم height وال width في الصفحة ولكن في فرق شاسع بينه وبين ال render تبع العنصر بعد ما تعمله height وال width بخليك تمدد ال -->
+---
+<!-- style="transform: scaleX(1.5);" -->
+<!-- يعني بطريقة أفقية مش عمودية X أو البعد X ناحية ال scaling العنصر بيحصل اله -->
+---
+<!-- style="transform: scaleX(1);" -->
+<!-- scaleX(1) => default => الطبيعي تبعه width ال -->
+---
+<!-- style="transform: scaleX(1.5);" -->
+<!-- style="transform: scaleX(1.9);" -->
+<!-- scaleX(1.9) => يعني قده مرة و تسعة من عشرة من المرة الثانية -->
+<!-- style="transform: scaleX(2);" -->
+<!-- الضعف -->
+---
+<!-- style="transform: scaleX(1.5);" -->
+<!-- 540px هيعطيك [ scaleX(2) ] : لو ضربتهم في 2 يعني [ width: 270px ] العنصر تبعنا ال -->
+---
+<!--
+width: 570px;
+ - يلي برا زي ما هو margin هتلاحظ ال 
+ - زي ما هي transform هتلاحظ انو الكلمة 
+ - تبع العنصر بيتمدد width فش حاجة بتتمدد , مجرد ال 
+
+style="transform: scaleX(2);" 
+ - و ظهر في الصفحة وأنت بتشده بايدك render كأنك خلصت والعنصر انعمل اله transform هين ال
+ - يمين وشمال (هيزيدو) , وبتشد الكلمة margin وأنت بتشده هتلاقيك بتشد معه ال
+ - العادي width و بين ال scaling و ده الفرق بين ال
+-->
+---
+<!-- scaleY هتعمله في ال scaleX نفس الكلام يلي عملته في -->
+<!-- style="transform: scaleY(2);" -->
+<!-- انشدت بالشكل ده transform ونفس التجارب يلي جربناها , كلمة , height و برضو هتلاقي ضعف ال , Y هتلاقي العنصر دي الوقتي بيتمدد ناحية البعد -->
+---
+<!-- transform: scale(2, 2) => [ transform: scaleX(2); transform: scaleY(2); ] -->
+<!-- transform: scale(2) => [ transform: scaleX(2); transform: scaleY(2); ] -->
+<!-- بياخذها من الأولى scale ولو ما كتبت القيمة الثانية في ال -->
+<!-- height وضعف ال width وبقى ضعف ال y-axis وناحية ال x-axis هتلاقي العنصر تمدد ناحية ال -->
+---
+<!-- negative لو أدخلت قيمة -->
+<!-- transform: scaleX(-1) => X ناحية البعد Flip العنصر هيتعمله -->
+<!-- transform: scaleX(-1) ; transition: 0.5s; -->
+<!-- flip على شان تشوف كيف بصير ال -->
+<!-- transform: scaleY(-1) ; transition: 0.5s; -->
+---
+<!-- transform: scale(-1, -1) => [ transform: scaleX(-1); transform: scaleY(-1); ] -->
+<!-- transform: scale(-1) => [ transform: scaleX(-1); transform: scaleY(-1); ] -->
+*/

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS</title>
+    <link rel="stylesheet" href="css/lec 82.css">
+</head>
+
+<body>
+    <form action="">
+        <!-- input:disabled {} -->
+        <!--
+        <!-- <input type="text" placeholder="Testing Placeholder" required /> -->
+        <!-- <input type="text" disabled value="Disabled" /> -->
+        <!-- disabled => الشخص بقدرش يعدل فيه أي حاجة -->
+        -->
+        <!-- input:required+span {} -->
+        <!--
+        <!-- <input type="text" placeholder="Testing Placeholder" required /> -->
+        <!-- <span>*</span> -->
+        -->
+        <!-- input:required+span::before {} -->
+        <div>
+            <input type="text" placeholder="Testing Required" required />
+            <span></span>
+        </div>
+        <div>
+            <input type="text" placeholder="Testing Not Required" />
+            <span></span>
+        </div>
+        <!-- input[type="checkbox"]:checked+label {} -->
+        <div>
+            <input id="c1" type="checkbox" />
+            <label for="c1">Check 1</label>
+        </div>
+        <div>
+            <input id="c2" type="checkbox" checked />
+            <label for="c2">Check 2</label>
+        </div>
+    </form>
+    <!-- div:empty {} -->
+    <div>One</div>
+    <div></div>
+</body>
+
+</html>

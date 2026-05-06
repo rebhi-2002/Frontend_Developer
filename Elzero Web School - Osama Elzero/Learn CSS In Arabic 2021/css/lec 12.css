@@ -1,0 +1,15 @@
+div {
+    background-color: red;
+    margin: 10px 0px;
+    /*display: none;
+    /* (display: block;) <= بتخفي العنصر (display: none;) */
+    /*visibility: visible;
+    /* visible => default value */
+}
+
+.first {
+    /*display: none;
+    /* الثاني هييجي مكان الأول */
+    visibility: hidden;
+    /* تخفي العنصر ولكن هيحتفظ بمكانه <=(visibility: hidden;)  */
+}

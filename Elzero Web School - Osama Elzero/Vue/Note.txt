@@ -1,0 +1,294 @@
+https://io.hsoub.com/webdev/120200-%D9%86%D8%B4%D8%B1-%D9%83%D8%AA%D8%A7%D8%A8-%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A7%D8%AA-%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-vue-js
+
+https://academy.hsoub.com/files/22-%d8%a3%d8%b3%d8%a7%d8%b3%d9%8a%d8%a7%d8%aa-%d8%a5%d8%b7%d8%a7%d8%b1-%d8%a7%d9%84%d8%b9%d9%85%d9%84-vuejs/
+
+
+https://academy.hsoub.com/profile/3889-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D9%91%D8%A9-%D8%AD%D8%B3%D9%88%D8%A8/content/?type=downloads_file
+
+================================================================================================
+
+C:\cmder
+λ npm install -g @vue/cli
+
+C:\cmder
+λ cd C:\"مجلد جديد"\vue
+
+C:\مجلد جديد\vue
+λ vue create elzero-web-school
+
+Vue CLI v5.0.8
+? Please pick a preset:
+  Default ([Vue 3] babel, eslint)
+  Default ([Vue 2] babel, eslint)
+> Manually select features
+
+Vue CLI v5.0.8
+? Please pick a preset: Manually select features
+? Check the features needed for your project: (Press <space> to select, <a> to toggle all, <i> to invert
+selection, and <enter> to proceed)
+ (*) Babel
+ ( ) TypeScript
+ ( ) Progressive Web App (PWA) Support
+ (*) Router
+ (*) Vuex
+ (*) CSS Pre-processors
+ (*) Linter / Formatter
+>(*) Unit Testing
+ ( ) E2E Testing
+
+Vue CLI v5.0.8
+? Please pick a preset: Manually select features
+? Check the features needed for your project: Babel, Router, Vuex, CSS Pre-processors, Linter, Unit
+? Choose a version of Vue.js that you want to start the project with (Use arrow keys)
+> 3.x
+  2.x
+
+? Check the features needed for your project: Babel, Router, Vuex, CSS Pre-processors, Linter, Unit
+? Choose a version of Vue.js that you want to start the project with 3.x
+? Use history mode for router? (Requires proper server setup for index fallback in production) Yes
+? Pick a CSS pre-processor (PostCSS, Autoprefixer and CSS Modules are supported by default): (Use arrow keys)
+> Sass/SCSS (with dart-sass)
+  Less
+  Stylus
+
+? Check the features needed for your project: Babel, Router, Vuex, CSS Pre-processors, Linter, Unit
+? Choose a version of Vue.js that you want to start the project with 3.x
+? Use history mode for router? (Requires proper server setup for index fallback in production) Yes
+? Pick a CSS pre-processor (PostCSS, Autoprefixer and CSS Modules are supported by default): Sass/SCSS (with dart-sass)
+? Pick a linter / formatter config:
+  ESLint with error prevention only
+  ESLint + Airbnb config
+  ESLint + Standard config
+> ESLint + Prettier
+
+? Check the features needed for your project: Babel, Router, Vuex, CSS Pre-processors, Linter, Unit
+? Choose a version of Vue.js that you want to start the project with 3.x
+? Use history mode for router? (Requires proper server setup for index fallback in production) Yes
+? Pick a CSS pre-processor (PostCSS, Autoprefixer and CSS Modules are supported by default): Sass/SCSS (with dart-sass)
+? Pick a linter / formatter config: Prettier
+? Pick additional lint features: (Press <space> to select, <a> to toggle all, <i> to invert selection, and <enter> to proceed)
+>(*) Lint on save
+ ( ) Lint and fix on commit
+
+? Check the features needed for your project: Babel, Router, Vuex, CSS Pre-processors, Linter, Unit
+? Choose a version of Vue.js that you want to start the project with 3.x
+? Use history mode for router? (Requires proper server setup for index fallback in production) Yes
+? Pick a CSS pre-processor (PostCSS, Autoprefixer and CSS Modules are supported by default): Sass/SCSS (with dart-sass)
+? Pick a linter / formatter config: Prettier
+? Pick additional lint features: Lint on save
+? Pick a unit testing solution:
+> Jest
+  Mocha + Chai
+
+? Check the features needed for your project: Babel, Router, Vuex, CSS Pre-processors, Linter, Unit
+? Choose a version of Vue.js that you want to start the project with 3.x
+? Use history mode for router? (Requires proper server setup for index fallback in production) Yes
+? Pick a CSS pre-processor (PostCSS, Autoprefixer and CSS Modules are supported by default): Sass/SCSS (with dart-sass)
+? Pick a linter / formatter config: Prettier
+? Pick additional lint features: Lint on save
+? Pick a unit testing solution: Jest
+? Where do you prefer placing config for Babel, ESLint, etc.? (Use arrow keys)
+> In dedicated config files
+  In package.json
+
+? Check the features needed for your project: Babel, Router, Vuex, CSS Pre-processors, Linter, Unit
+? Choose a version of Vue.js that you want to start the project with 3.x
+? Use history mode for router? (Requires proper server setup for index fallback in production) Yes
+? Pick a CSS pre-processor (PostCSS, Autoprefixer and CSS Modules are supported by default): Sass/SCSS (with dart-sass)
+? Pick a linter / formatter config: Prettier
+? Pick additional lint features: Lint on save
+? Pick a unit testing solution: Jest
+? Where do you prefer placing config for Babel, ESLint, etc.? In dedicated config files
+? Save this as a preset for future projects? Yes
+? Save preset as: For_Online_Store
+
+
+�  Preset For_Online_Store saved in C:\Users\Subeh\.vuerc
+
+
+Vue CLI v5.0.8
+✨  Creating project in C:\مجلد جديد\vue\elzero-web-school.
+⚙️  Installing CLI plugins. This might take a while...
+
+
+added 1244 packages, and audited 1245 packages in 2m
+
+110 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+�  Invoking generators...
+�  Installing additional dependencies...
+
+
+added 113 packages, and audited 1358 packages in 27s
+
+124 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+⚓  Running completion hooks...
+
+�  Generating README.md...
+
+�  Successfully created project elzero-web-school.
+�  Get started with the following commands:
+
+ $ cd elzero-web-school
+ $ npm run serve
+
+
+C:\مجلد جديد\vue
+λ cd elzero-web-school
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm run serve
+
+> elzero-web-school@0.1.0 serve
+> vue-cli-service serve
+
+ INFO  Starting development server...
+
+
+ DONE  Compiled successfully in 9361ms                                                                                                   ١:٣٨:٣٨ م
+
+
+  App running at:
+  - Local:   http://localhost:8081/
+  - Network: http://192.168.1.65:8081/
+
+  Note that the development build is not optimized.
+  To create a production build, run npm run build.
+
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm run serve
+
+================================================================================================
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm install
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm run serve
+
+--------------------------------------------
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm run build
+
+> elzero-web-school@0.1.0 build
+> vue-cli-service build
+
+All browser targets in the browserslist configuration have supported ES module.
+Therefore we don't build two separate bundles for differential loading.
+
+
+/  Building for production...
+
+ DONE  Compiled successfully in 17336ms                                                                                                  ٧:٣٠:٠٢ م
+
+  File                                 Size                                                Gzipped
+
+  dist\js\chunk-vendors.e1467037.js    112.53 KiB                                          40.62 KiB
+  dist\js\app.f471245b.js              15.84 KiB                                           9.53 KiB
+  dist\js\about.90b9dd5c.js            0.41 KiB                                            0.30 KiB
+  dist\css\app.8f4f5779.css            0.42 KiB                                            0.26 KiB
+
+  Images and other types of assets omitted.
+  Build at: 2023-07-31T16:30:03.023Z - Hash: 57d551c7112e1224 - Time: 17336ms
+
+ DONE  Build complete. The dist directory is ready to be deployed.
+ INFO  Check out deployment instructions at https://cli.vuejs.org/guide/deployment.html
+
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm install -g serve
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ serve -s dist
+
+   ┌───────────────────────────────────────────┐
+   │                                           │
+   │   Serving!                                │
+   │                                           │
+   │   - Local:    http://localhost:3000       │
+   │   - Network:  http://192.168.1.105:3000   │
+   │                                           │
+   │   Copied local address to clipboard!      │
+   │                                           │
+   └───────────────────────────────────────────┘
+
+
+--------------------------------------------
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ vue ui
+�  Starting GUI...
+�  Ready on http://localhost:8000
+
+================================================================================================
+
+HTML:
+-----
+<div id="app"></div>
+
+JS:
+---
+new Vue({
+ el: '#app',
+ render: function (createElement) {
+   return createElement('h1', 'Hello');
+ }
+})
+
+Search:
+-> CreateElement Alias
+-> JSX
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm install normalize.css
+
+Creat:
+- Settings
+- Profile
+- Dropdown Menu
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm install bootstrap jquery popper.js
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm install @popperjs/core
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm fund
+
+C:\مجلد جديد\vue\elzero-web-school (master)
+λ npm install bootstrap@latest jquery@latest
+
+Website:
+- Vue Bootstrap
+
+API: Application Programming Interface.
+
+JSON:
+[
+  {
+    "Key": "value",
+    "Key": "value",
+    "Key": "value",
+    "Key": "value"
+  },
+  {
+    "Key": "value",
+    "Key": "value",
+    "Key": "value",
+    "Key": "value"
+  },
+  {
+    "Key": "value",
+    "Key": "value",
+    "Key": "value",
+    "Key": "value"
+  },
+]

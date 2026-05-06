@@ -1,0 +1,115 @@
+/*
+  CSS Selectors
+  - *
+  - Element => [p, div, h2]
+  - Element OtherElement => div p
+  - .class-name
+  - #id-name
+  - .parent .child
+  - .class-one.class-two
+  - .class-name div, .class-name p
+  - Element.class-name
+  - .parent > .child => Direct Child 
+  ============
+  == Part 2 ==
+  ============
+  - Element + Other Element => [div + p]
+  - Element ~ Other Elements => [p ~ div]
+  - [Attribute]
+  - Element[Attribute]
+  - [Attribute=Value]
+  - Element[Attribute=Value] => input[type="search"] / input[type="submit"]
+  - [Attribute~=Value] => Contains A Word
+  - [Attribute*=Value] => Contains A String
+  - [Attribute^=Value] => Start With String
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+div+p {
+    color: red;
+    /*
+<div>
+<p>
+paragraph مباشرة ويكون div العنصر الثاني يلي بعد ال 
+*/
+    /*<p title="Paragraph">Paragraph</p>*/
+}
+
+p~div {
+    color: red;
+    /*
+<p>
+<div>
+⋮
+<div>
+p يلي بعد ال div ال  
+*/
+    /*
+"First Div"
+"Second Div"
+"Div Three"
+"S01"
+"S02"
+"TestDiv"
+*/
+    /* <div title="S0 3">Div</div> => section مش هتزبط لأنها بداخل ال */
+}
+
+[title] {
+    color: red;
+    /* div, p */
+}
+
+div[title] {
+    color: red;
+    /* مش هيتلون p ال */
+}
+
+div[title="S01"] {
+    color: red;
+    /* <div title="S01"> */
+    /*<div title="S01">Div</div>*/
+}
+
+[title~="Div"] {
+    color: red;
+    /* <element title=" … Div … "> */
+    /*
+    "First Div"
+    "Second Div"
+    "Div Three"
+    */
+    /*
+    "TestDiv" => string => على شان يصير لونها أحمر "Test Div" لازم تكون
+    */
+}
+
+[title*="Div"] {
+    color: red;
+    /* <element title="…Div…"> */
+    /* موجودة لوحدها أو موجودة بكلمة أو في أي مكان div أي كلمة */
+    /*
+    "First Div"
+    "Second Div"
+    "Div Three"
+    "TestDiv" => [substring <= div ال]
+    */
+}
+
+[title^="S0"] {
+    color: red;
+    /* <element title="S0…"> */
+    /*
+    "S01"
+    "S02"
+    "S0 3"
+    */
+}

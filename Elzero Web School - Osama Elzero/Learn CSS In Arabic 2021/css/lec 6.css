@@ -1,0 +1,60 @@
+div {
+    background-color: red;
+    /* Color Name */
+    background-color: rgb(0 0 0 / 50%);
+    /* Red Grren Blue Alpha Channel */
+    background-color: #ff0000;
+    /* Color Hex Code */
+    background-image: url("../../Learn\ HTML\ In\ Arabic\ 2021/cover-speed-website.png");
+    background-repeat: no-repeat;
+    /*    [3]       */
+    /*background-attachment: scroll;  defaultعند النزول لأسفل الصفحة => الصورة هتروح وهادي محطوطة الافتراضية زي لكنك ما كتبت الخاصية */
+    /*background-attachment: fixed;  لو في كلام كثير ونزلت لتحت الصورة مش هتروح */
+    /*    [4] there are three way:      */
+    /*background-position: left top;
+    /* 
+    background-position: left top; => 
+    background-position-x: left; 
+    background-position-y: top; 
+    */
+    /*
+    background-position: left top;
+    background-position: left center;
+    background-position: left bottom;
+
+    background-position: center top;
+    background-position: center center;
+    background-position: center bottom;
+
+    background-position: right top;
+    background-position: right center;
+    background-position: right bottom;
+    */
+    /*
+    background-position: right; => (center) لو ما كتبت القيمة الثانية هتكون =>:
+    background-position-x: right; 
+    background-position-y: center; 
+    */
+    /*
+    background-position: 20px 0px; /*20px: right(من الشمال) , 0px: bottom(من فوق) 
+    background-position: 100px 0px; 
+    background-position: 100px 200px; 
+    background-position: 10% 0%; 
+    background-position: 20% 0%; 
+    background-position: 30% 0%; 
+    background-position: 100% 0%; اعلى اليسار
+    background-position: 100% 50%; 
+    background-position: 100% 100%; اسفل اليمين
+    background-position: 50% 50%; في النص
+    */
+    /*    [5]       */
+    /*background-size: auto;
+    /*  الصورة بتكون في حجمها الطبيعي <= default زي لكني ما كتبتها هادي الخاصية */
+    /*background-size: cover;
+    /*  الصورة مش هتبين كلها zoom الصورة بتوخذ المحتوى كاملا ولكن لو عملت */
+    background-size: contain;
+    /* هين لو قربت الصورة هتضل مبينة كلها عادي */
+    background-size: 1000px 200px;
+    /* width: 1000px, height: 200px */
+    background-size: 100% 50%;
+}

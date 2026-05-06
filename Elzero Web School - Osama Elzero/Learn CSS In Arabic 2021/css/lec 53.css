@@ -1,0 +1,218 @@
+.master {
+    width: 150px;
+    height: 150px;
+    background-color: rgb(102, 255, 0);
+    margin: 20px auto;
+    border: 10px solid blue;
+    outline: 10px solid red;
+    border-radius: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div p {
+    background-color: blue;
+    border-radius: 15px;
+    width: 50%;
+    height: 50%;
+    padding: 4px;
+    margin-left: 25%;
+}
+
+div {
+    width: 90%;
+    height: 90%;
+    background-color: #009688;
+    color: white;
+    border-radius: 45px;
+    text-align: center;
+    border: 12px solid rgb(102, 255, 0);
+    outline: 10px solid blue;
+    margin: auto;
+}
+
+#pond {
+    /* Level 1 of 24  */
+    display: flex;
+    justify-content: flex-end;
+    /* بطريقة أفقية content لنقل ال */
+}
+
+#pond {
+    /* Level 2 of 24  */
+    display: flex;
+    justify-content: center;
+}
+
+#pond {
+    /* Level 3 of 24  */
+    display: flex;
+    justify-content: space-around;
+}
+
+#pond {
+    /* Level 4 of 24  */
+    display: flex;
+    justify-content: space-between;
+}
+
+#pond {
+    /* Level 5 of 24  */
+    display: flex;
+    align-items: flex-end;
+}
+
+#pond {
+    /* Level 6 of 24  */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#pond {
+    /* Level 7 of 24  */
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+}
+
+#pond {
+    /* Level 8 of 24  */
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+#pond {
+    /* Level 9 of 24  */
+    display: flex;
+    flex-direction: column;
+}
+
+#pond {
+    /* Level 10 of 24  */
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    /* flex-end => على شان الصف معكوس */
+}
+
+#pond {
+    /* Level 11 of 24  */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#pond {
+    /* Level 12 of 24  */
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+}
+
+#pond {
+    /* Level 13 of 24  */
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+
+/* Level 14 of 24  */
+
+#pond {
+    display: flex;
+}
+
+.yellow {
+    order: 3;
+}
+
+
+/* Level 15 of 24  */
+
+#pond {
+    display: flex;
+}
+
+.red {
+    order: -1;
+    /*order: -1 => بجيبهم قبل كل العناصر */
+}
+
+
+/* Level 16 of 24  */
+
+#pond {
+    display: flex;
+    align-items: flex-start;
+}
+
+.yellow {
+    align-self: flex-end;
+}
+
+
+/* Level 17 of 24  */
+
+#pond {
+    display: flex;
+    align-items: flex-start;
+}
+
+.yellow {
+    align-self: flex-end;
+    order: 5;
+}
+
+#pond {
+    /* Level 18 of 24  */
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#pond {
+    /* Level 19 of 24  */
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+}
+
+#pond {
+    /* Level 20 of 24  */
+    display: flex;
+    flex-flow: wrap column;
+}
+
+#pond {
+    /* Level 21 of 24  */
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+#pond {
+    /* Level 22 of 24  */
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+}
+
+#pond {
+    /* Level 23 of 24  */
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    flex-direction: column-reverse;
+}
+
+#pond {
+    /* Level 24 of 24  */
+    display: flex;
+    flex-direction: column-reverse;
+    flex-wrap: wrap-reverse;
+    align-content: space-between;
+    justify-content: center;
+}

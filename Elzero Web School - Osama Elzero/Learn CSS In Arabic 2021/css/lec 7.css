@@ -1,0 +1,89 @@
+div {
+    background-color: #DDD;
+    /* 
+:لو عملت هيك 
+div {
+    background: #DDD;
+}
+(النتيجة) 
+div {
+    background: #DDD;
+    background-image: initial;
+    background-position-x: initial;
+    background-position-y: initial;
+    background-size: initial;
+    background-repeat-x: initial;
+    background-repeat-y: initial;
+    background-attachment: initial;
+    background-origin: initial;
+    background-clip: initial;
+    background-color: rgb(221, 221, 221);
+}
+*/
+    /* padding: الهوامش الداخلية */
+    /*    ([1])       */
+    /*padding: 10px;
+    /* Top Right Bottom Left زي الساعة */
+    /* Top: الساعة 12 ()=> Right: الساعة 3 ()=> Bottom: الساعة 6 ()=> Left: الساعة 9 */
+    /*padding: 10px;
+    /* 10px ما حطيت باقي الاتجاهات يعني كل الاتجاهات  */
+    /*div {
+    padding: 10px;
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    }*/
+    /*    ([2])       */
+    /*padding: 10px 20px;
+    /* Top Right */
+    /* Top   Right  Bottom  Left */
+    /* 10px  20px   10px    20px  */
+    /* Bottom يقابل => Top = 10px */
+    /* Left يقابل => Right = 20px */
+    /*div {
+    padding: 10px 20px;
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    }*/
+    /*    ([3])       */
+    /*padding: 10px 20px 15px;
+    /* Top Right Bottom */
+    /* Top  Right Bottom Left */
+    /* 10px 20px  15px   20px  */
+    /* Left يقابل => Right = 20px */
+    /* //////////////////////////////////////////////////////////// */
+    /*padding: 0px 0px 10px; bottom بس لل padding  لو بدي أعمل 
+    /*div {
+    padding: 0px 0px 10px;
+    padding-top: 0px;
+    padding-right: 0px;
+    padding-bottom: 10px;
+    padding-left: 0px;
+    }*/
+    /* :على شان وحدة منهم لذلك(padding طبعا مش منطق هيك أعمل (أكتب كل ال */
+    /*padding-bottom: 10px;
+    /*padding-top: 10px; لو عايزه من فوق */
+    /*  negative في نوع أخر من الهوامش يقبل قيمة negative ولا يقبل قيمة ( px,% ) يقبل padding ال   */
+    /* //////////////////////////////////////////////////////////// */
+    /*   :: باختصار #    */
+    /*div {
+    background: #DDD;
+    /* //////////////////////////////
+    /* Top Right Bottom Left */
+    /* 10px 10px 10px 10px */
+    /* padding: 10px; */
+    /* //////////////////////////////
+    /* Top Right Bottom Left */
+    /* 10px 20px 10px 20px */
+    /* padding: 10px 20px; */
+    /* //////////////////////////////
+    /* Top Right Bottom Left */
+    /* 10px 20px 15px 20px */
+    /* padding: 10px 20px 15px; */
+    /* padding: 0 0 10px; */
+    padding-bottom: 10px;
+    padding-top: 10px;
+}

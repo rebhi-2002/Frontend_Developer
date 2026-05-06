@@ -1,0 +1,121 @@
+/*
+  CSS Selectors
+  - *
+  - Element => [p, div, h2]
+  - Element OtherElement => div p
+  - .class-name
+  - #id-name
+  - .parent .child
+  - .class-one.class-two
+  - .class-name div, .class-name p
+  - Element.class-name
+  - .parent > .child => Direct Child 
+  ============
+  == Part 2 ==
+  ============
+  - Element + Other Element => [div + p]
+  - Element ~ Other Elements => [p ~ div]
+  - [Attribute]
+  - Element[Attribute]
+  - [Attribute=Value]
+  - Element[Attribute=Value] => input[type="search"] / input[type="submit"]
+  - [Attribute~=Value] => Contains A Word
+  - [Attribute*=Value] => Contains A String
+  - [Attribute^=Value] => Start With String
+  ============
+  == Part 3 ==
+  ============
+  - :first-child
+  - :last-child
+  - :first-of-type
+  - :last-of-type
+  - :only-child
+  - :only-of-type
+  ============
+  == Part 4 ==
+  ============
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p:first-child {
+    color: red;
+    /*
+    1- paragraph
+    2- [body] الإبن الأول في الأب بتاعه
+    */
+    /*
+    <p>Paragraph</p>
+    <p>Paragraph One Inside Div</p>
+    <p>Paragraph One Inside Div</p>
+    */
+}
+
+p:last-child {
+    color: red;
+    /*
+    1- paragraph
+    2- [body] الإبن الأخير في الأب بتاعه
+    */
+    /*
+    <p>Paragraph Inside Div</p>
+    <p>Paragraph Two Inside Div</p>
+    */
+}
+
+div:last-child {
+    color: red;
+    /*
+    <div>
+    <p>Paragraph One Inside Div</p>
+    <p>Paragraph Two Inside Div</p>
+    <div>Div One Inside Div</div>
+    </div>
+    */
+}
+
+p:first-of-type {
+    color: red;
+    /* الأول من نوعه */
+}
+
+p:last-of-type {
+    color: red;
+    /* من نوعه في الأب تبعه paragraph آخر */
+}
+
+p:only-child {
+    color: red;
+    /* 
+    1- paragraph
+    2- ويكون الإبن الوحيد للأب تبعه 
+    */
+    /*
+    <div>
+    <div>Div One Inside Div</div>
+    <p>Paragraph Inside Div</p>
+    </div>
+    /* لو مش موجود كان تحقق الشرط وتلون [<div>Div One Inside Div</div>] <= هين مش هيزبط على شانه مش الإبن الوحيد */
+}
+
+p:only-of-type {
+    color: red;
+    /* 
+    1- paragraph 
+    2- ويكون الوحيد من نوعه
+    [ واحد بداخل عنصر الأب p يعني بقدر يوخذ أبناء معاه بس مش من نفس نوعه , يعني لازم يكون ]  
+    */
+    /*
+    <div>
+    <div>Div One Inside Div</div>
+    <p>Paragraph Inside Div</p>
+    </div>
+    */
+}

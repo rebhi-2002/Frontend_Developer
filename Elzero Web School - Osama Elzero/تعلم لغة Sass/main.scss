@@ -1,0 +1,355 @@
+$arFont: "Droid Arabic Kufi";
+$enFont: "Tahoma, Arial";
+// $mainColor: #080; // $mainColor: #f00;
+$mainColor: #00f;
+$childColor: #f00;
+$mainMargin: 10px; // $mainMargin: 50px;
+$mainSize: 16px;
+$mainWidth: 100%;
+$numberOfElements: 5; // $numberOfElements: 4;
+// $prop: font;
+$prop: size;
+
+.class1 {
+  // #{$prop}-size: 40px;
+  font-#{$prop}: 40px;
+}
+
+@for $i from 1 through 16 {
+  // @for $i from 1 to 16 {}
+  .class#{$i} {
+    font-size: 16px + $i;
+  }
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+$gridnum: 12;
+
+%grid {
+  float: left;
+  padding: 10px;
+  background-color: #eee;
+  border: 1px solid #aaa;
+  text-align: center;
+  font-weight: bold;
+  font-family: Tahoma;
+}
+
+@for $i from 1 through $gridnum {
+  .col-#{$i} {
+    width: (100% / ($gridnum / $i));
+    @extend %grid;
+    // float: left;
+    // padding: 10px;
+    // background-color: #eee;
+    // border: 1px solid #aaa;
+  }
+}
+
+// .facebook {
+//   background: url("images/facebook.png");
+// }
+// .twitter {
+//   background: url("images/twitter.png");
+// }
+// .linkedin {
+//   background: url("images/linkedin.png");
+// }
+
+$sociallist: facebook twitter youtube linkedin codepen instgram;
+
+@each $social in $sociallist {
+  .icon-#{$social} {
+    // font-weight: bold;
+    background: url("images/image_#{$social}.png");
+  }
+}
+
+@each $social, $color, $hover in (facebook, blue, black),
+  (twitter, green, purple), (youtube, orange, red), (codepen, gray, green),
+  (instgram, pink, blue)
+{
+  .icon-#{$social} {
+    // font-weight: bold;
+    background: url("images/image_#{$social}.png");
+    color: $color;
+    border: 1px solid $color;
+    &:hover {
+      background-color: $hover;
+    }
+  }
+}
+
+$test: 5;
+// $map: (key: value, ...);
+$myElement: (
+  h1: 50px,
+  h2: 40px,
+  h3: 30px,
+  h4: 20px,
+  h5: 10px,
+);
+@each $element, $font in $myElement {
+  #{$element} {
+    // font-size: $font * $test;
+    font-size: $font;
+  }
+}
+
+$myElement: (
+  defp: 16px,
+  // default paragraph
+  enp: 18px,
+  // english paragraph
+  arp: 22px,
+  // arabic paragraph
+  cutp: 26px,
+  // custom paragraph
+);
+@each $element, $font in $myElement {
+  .#{$element} {
+    font-size: $font;
+  }
+}
+
+$x: 12;
+
+@while $x > 0 {
+  .col-#{$x} {
+    width: (100% / (12 / $x));
+  }
+  $x: $x - 1;
+}
+
+// CSS(SCSS)
+
+.class1 {
+  color: $mainColor;
+  font-family: $arFont;
+  font-size: $mainSize;
+  background-color: #eee;
+  width: $mainWidth / 2;
+  float: left;
+}
+.class2 {
+  border: 4px solid $mainColor;
+  margin: $mainMargin;
+  font-size: $mainSize - 4;
+  background-color: #eee;
+  width: $mainWidth / 2;
+  float: left;
+}
+
+.class3 {
+  background-color: $mainColor;
+  margin: $mainMargin;
+  font-family: $enFont;
+  font-size: $mainSize + 14;
+}
+.class4 {
+  font-size: $mainSize * 3;
+}
+
+.class5 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / 3;
+  float: left;
+}
+.class6 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / 3;
+  float: left;
+}
+.class7 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / 3;
+  float: left;
+}
+
+.class8 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / $numberOfElements;
+  float: left;
+}
+.class9 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / $numberOfElements;
+  float: left;
+}
+.class10 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / $numberOfElements;
+  float: left;
+}
+.class11 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / $numberOfElements;
+  float: left;
+}
+.class12 {
+  font-size: $mainSize * 4;
+  background-color: #eee;
+  width: $mainWidth / $numberOfElements;
+  float: left;
+}
+
+.main {
+  padding: 10px;
+  margin: 10px;
+  background-color: #eee;
+  border: 3px solid #ccc;
+}
+
+.class13 {
+  @extend .main;
+  color: red;
+}
+.class14 {
+  @extend .main;
+  color: green;
+}
+.class15 {
+  @extend .main;
+  color: blue;
+}
+.class16 {
+  @extend .main;
+  color: pink;
+}
+
+aside div {
+  background-color: #eee;
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+@mixin bRadius($r) {
+  -webkit-border-radius: $r;
+  -moz-border-radius: $r;
+  -o-border-radius: $r;
+  -ms-border-radius: $r;
+  border-radius: $r;
+}
+
+.class17 {
+  @include bRadius(10px);
+  // -webkit-border-radius: 10px;
+  // -moz-border-radius: 10px;
+  // -o-border-radius: 10px;
+  // -ms-border-radius: 10px;
+  // border-radius: 10px;
+}
+
+.class18 {
+  @include bRadius(15px);
+  // -webkit-border-radius: 15px;
+  // -moz-border-radius: 15px;
+  // -o-border-radius: 15px;
+  // -ms-border-radius: 15px;
+  // border-radius: 15px;
+}
+
+.class19 {
+  @include bRadius(20px);
+  // -webkit-border-radius: 20px;
+  // -moz-border-radius: 20px;
+  // -o-border-radius: 20px;
+  // -ms-border-radius: 20px;
+  // border-radius: 20px;
+}
+
+/* // CSS(SASS)
+.class1
+  color: $mainColor
+  font-size: 40px
+  font-weight: bold
+
+.class2
+  background-color: $mainColor
+*/
+
+.parent .class1 {
+  color: red;
+}
+
+.parent .class2 {
+  color: blue;
+}
+
+.parent {
+  background-color: #eee;
+  &:hover {
+    background-color: #080;
+  }
+  .class1 {
+    color: red;
+  }
+  .class2 {
+    color: blue;
+  }
+}
+
+// Functions
+
+$font: 16px;
+
+@function incFont($ele) {
+  // Many Statements
+  @return $ele + 5;
+}
+
+.class1 {
+  font-size: incFont(10px); // result:- font-size: 15px;
+}
+
+.class2 {
+  font-size: incFont(15px); // result:- font-size: 20px;
+}
+
+.class3 {
+  font-size: incFont(20px); // result:- font-size: 25px;
+}
+
+.class4 {
+  font-size: incFont(25px); // result:- font-size: 30px;
+}
+
+@function incFont($ele) {
+  $font: 16px;
+  $result: 0;
+  @if $ele > $font {
+    $result: 1px;
+  } @else {
+    $result: 100px;
+  }
+  @return $result;
+}
+
+.class1 {
+  font-size: incFont(10px); // result:- font-size: 100px;
+}
+
+.class2 {
+  font-size: incFont(15px); // result:- font-size: 100px;
+}
+
+.class3 {
+  font-size: incFont(20px); // result:- font-size: 1px;
+}
+
+.class4 {
+  font-size: incFont(25px); // result:- font-size: 1px;
+}

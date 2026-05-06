@@ -1,0 +1,100 @@
+/*
+  Css Positions: [ Static: Default Value For Any Element | Relative | Absolute | Fixed ]
+  Directions: [ Top | Left | Bottom | Right ]
+*/
+
+.content {
+  width: 800px;
+  margin: 20px auto;
+  background-color: #00f;
+  padding: 10px;
+}
+
+.content > div {
+  background-color: #080;
+  color: #fff;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.content > div:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================================== *|
+
+.static {
+  background-color: #f00 !important;
+  position: static;
+}
+
+/* ========================================================== *|
+
+.relative {
+  background-color: #f00 !important;
+  position: relative;
+  /* اجى مكانه absolute اجى مكانه ولا ال static ولا ال work-flow بضله حافظ مكانه في ال directions لما أحركه من مكانه بال *|
+  /* يعني انا بحرك العنصر من المكان يلي هو فيه لكنه ما زال حافظ مكانه *|
+}
+
+/* ========================================================== *|
+
+.absolute {
+  background-color: #f00 !important;
+  position: absolute;
+  /* absolute كأنه مش موجود واذا في عنصر بعده هيوخذ مكان ال work-flow بطلع برا ال *|
+  right: 10px;
+  top: 10px;
+  /* content نفسها مش من ال window من ال *|
+}
+
+/* ========================================================== *|
+
+body {
+  width: 3000px;
+  height: 3000px;
+}
+
+.fixed {
+  background-color: #f00 !important;
+  position: fixed;
+  /* content ملوش دعوة بال work-flow بطلع من ال *|
+  right: 10px;
+  top: 10px;
+  /* directions يمين,شمال,فوق,تحت) مهما عملت موجود بالمكان ده حسب ال) scroll بضله محدد في المكان يلي إنت فيه ملوش دعوة بال *|
+}
+
+/* ========================================================== *|
+
+.fixed {
+  background-color: #f00 !important;
+  position: fixed;
+  top: 10px;
+  left: -80px;
+}
+.fixed:hover {
+  position: static;
+}
+
+/* ========================================================== */
+
+.content {
+  position: relative;
+  /* content لو مش موجودة هيطلع برا ال */
+}
+
+.absolute {
+  background-color: #f00 !important;
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  /* لأنه مش موجود work-flow ومع ذلك ملوش مكان فعليا في ال [position: relative] لأنو الأب معمول إله window مش في ال content هيتحرك في ال */
+  /* كان حاجز مكانه بالشاشة وانا مش عايزه يحجز مكانه مثلا directions لما كنت أحركه بال relative إنما ال */
+}
+
+/* ========================================================== */
+
+/* - Static: => position الوضع الطبيعي لل default ال */
+/* - Relative: => وبضل حاجز مكانه workflow لكنه ما بطلعش برا ال bottom وال top وال right وال left ذو صلة بنفسه أو بالمكان يلي هو فيه بتقدر تحركه زي ما إنت عايز بال */
+/* - Absolute: => bottom وال right وال left وال top يلي إنت فيها ويتحرك من المكان يلي إنت عايزه بناء على ال window بيطلع برا وبيوقف في ال relative أو لو ملوش relative بتوزع العنصر بوضع مطلق بناء على الأب بتاعه لو الأب إله */
+/* - Fixed: => أو قصرتها هو دايما هيطلع في المكان ده window يمين أو شمال أو مهما طولت ال scroll ولكن الفرق إنو هو محدد في المكان ده مهما عملت absolute زي ال */

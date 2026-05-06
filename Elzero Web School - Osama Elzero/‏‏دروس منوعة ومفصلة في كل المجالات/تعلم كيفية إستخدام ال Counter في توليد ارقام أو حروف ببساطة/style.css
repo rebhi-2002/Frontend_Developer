@@ -1,0 +1,47 @@
+/*
+  Counter
+*/
+
+body {
+  counter-reset: elzero-counter 0; /* Default 0 */
+  counter-reset: elzero-counter 2; /* Reset 2, Start From 3 */
+  counter-reset: elzero-counter -2; /* Reset -2, Start From -1 */
+  counter-reset: elzero-counter;
+  counter-reset: elzero-counter one-counter 4;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul li::before {
+  counter-increment: elzero-counter 1; /* Default ++1 => (0+1=1), (1+1=2), (2+1=3), (3+1=4) */
+  counter-increment: elzero-counter 2; /* (0+2=2), (2+2=4), (4+2=6), (6+2=8), ... */
+  counter-increment: elzero-counter 10; /* (0+10=10), (10+10=20), (20+10=30), (30+10=40), ...  */
+  counter-increment: elzero-counter -1; /* (0+(-1)=-1), (-1+(-1)=-2), (-2+(-1)=-3), (-3+(-1)=-4) */
+  counter-increment: elzero-counter;
+
+  content: "ID " counter(elzero-counter);
+  content: counter(elzero-counter, upper-roman);
+  content: counter(elzero-counter, lower-roman);
+  content: counter(elzero-counter, upper-alpha);
+  content: counter(elzero-counter);
+
+  display: inline-block;
+  width: 20px;
+  /* width: 50px; */
+  height: 20px;
+  background-color: #f00;
+  color: #fff;
+  text-align: center;
+  border-radius: 50%;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+.test div::before {
+  counter-increment: one-counter;
+  content: counter(one-counter);
+}

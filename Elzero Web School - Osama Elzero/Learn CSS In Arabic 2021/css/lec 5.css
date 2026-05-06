@@ -1,0 +1,32 @@
+div {
+    /*    (1)       */
+    background-color: red;
+    /* Color Name */
+    /*    (2)       */
+    background-color: rgb(0 0 0 / 50%);
+    /* الألوان تبدأ من 0 لعند 255 */
+    /* Red Green Blue (Alpha Channel) الشفافية */
+    /* background-color: rgb(255 0 0); => Red */
+    /* background-color: rgb(0 255 0); => Green */
+    /* background-color: rgb(0 0 255); => Blue */
+    /* background-color: rgb(0 0 0); => Black */
+    /* background-color: rgb(255 255 255); => White */
+    /* background-color: rgb(0 0 0 / 50%); => (/ 50%) الشفافية */
+    /*    (3)       */
+    background-color: #ff0000;
+    /* Color Hex Code */
+    /* ff الألوان تبدأ من 00 وتنتهي عند */
+    /* background-color: #ff0000; => Red */
+    /* background-color: #00ff00; => Green */
+    /* background-color: #0000ff; => Blue */
+    /* background-color: #000000; => Black */
+    /* background-color: #ffffff; => White */
+    /*    [1]       */
+    background-image: url("../../Learn\ HTML\ In\ Arabic\ 2021/cover-speed-website.png");
+    /*    [2]       */
+    background-repeat: repeat;
+    /* يعمل على تكرار الصورة */
+    /* background-repeat: no-repeat; فش تكرار لذلك هيبين لون الخلفية */
+    /* background-repeat: repeat-x;  تكرار افقي  */
+    /* background-repeat: repeat-y;  تكرار عمودي  */
+}

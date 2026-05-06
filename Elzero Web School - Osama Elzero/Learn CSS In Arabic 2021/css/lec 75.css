@@ -1,0 +1,48 @@
+/*
+  Animation
+  - Iteration Count
+  - Timing Function
+  - Spinner Loading
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+div {
+    width: 100px;
+    height: 100px;
+    background-color: #e8e3e3;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -50px;
+    margin-top: -50px;
+    border-radius: 50%;
+    border: 5px solid #E91E63;
+    border-left-color: transparent;
+    animation-name: spin;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    /*animation-iteration-count: 2;*/
+    animation-timing-function: ease;
+    /* بطيئة/ تسرع / ترجع تاني */
+    animation-timing-function: linear;
+    /* البداية زي النهاية زي في النص */
+    /*animation-timing-function => ease / ease-in / ease-out / linear / ... */
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+        /*transform: rotate(1turn);*/
+    }
+}

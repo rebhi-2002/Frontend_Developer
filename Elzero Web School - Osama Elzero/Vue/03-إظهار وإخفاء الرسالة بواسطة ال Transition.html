@@ -1,0 +1,46 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <button @click.prevent="message = !message">
+        {{ message ? 'Hide Message' : 'Show Message' }}
+      </button>
+      <Transition name="fade">
+        <div class="the-message" v-if="message">This Is An Alert!</div>
+      </Transition>
+      <Transition name="slide-fade">
+        <div class="the-message" v-if="message">This Is An Alert!</div>
+      </Transition>
+      <Transition name="bounce">
+        <div class="the-message" v-if="message">This Is An Alert!</div>
+      </Transition>
+      <!-- https://vuejs.org/v2/guide/transitions.html -->
+      <!-- https://vuejs.org/guide/built-ins/transition.html -->
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          message: false,
+        },
+      });
+    </script>
+  </body>
+</html>

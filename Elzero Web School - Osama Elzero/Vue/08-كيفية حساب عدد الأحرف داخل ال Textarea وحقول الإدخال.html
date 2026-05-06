@@ -1,0 +1,51 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <h4>Write Your Message ( {{ maxLength }} Characters Allowed)</h4>
+      <textarea
+        @input="countChars"
+        v-model="message"
+        :maxLength="maxLength"
+      ></textarea>
+      <span class="counter" :class="{ 'zero': reachZero }">
+        Left | <span>{{ remainingChars }}</span>
+      </span>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          maxLength: 20,
+          remainingChars: 20,
+          message: null,
+          reachZero: false,
+        },
+        methods: {
+          countChars: function () {
+            this.remainingChars = this.maxLength - this.message.length;
+            this.reachZero = this.remainingChars === 0;
+            console.log(this.reachZero);
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

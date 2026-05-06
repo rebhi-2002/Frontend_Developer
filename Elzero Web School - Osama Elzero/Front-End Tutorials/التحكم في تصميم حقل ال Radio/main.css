@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, Tahoma;
+}
+
+form {
+  width: 400px;
+  margin: 20px auto;
+  background-color: #f9f9f9;
+  padding: 15px;
+}
+
+form>div {
+  padding: 5px 0;
+}
+
+form input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  /* في طرق ثانية ابحث عنها */
+}
+
+form label {
+  position: relative;
+  padding-left: 25px;
+}
+
+form label::before {
+  content: " ";
+  width: 16px;
+  height: 16px;
+  border: 1px solid #0075ff;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  /* flex ممكن تستخدم ال */
+  transform: translateY(-50%);
+  background-color: white;
+}
+
+/*
+form input[type="radio"]:checked+label::after {
+  content: " ";
+  background-color: #0075ff;
+  width: 10px;
+  height: 10px;
+  /* الرئيسي box أقل من ال * /
+  position: absolute;
+  top: 4px;
+  left: 4px;
+}
+
+form input[type="radio"]:not(:checked):hover+label::after {
+  /* form input[type="radio"]:hover+label::after * /
+  content: " ";
+  background-color: #0075ff;
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  opacity: 0.2;
+}
+*/
+
+form input[type="radio"]:checked+label::after,
+form input[type="radio"]:not(:checked):hover+label::after {
+  content: " ";
+  background-color: #0075ff;
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  /* border-radius: 50%; */
+}
+
+form input[type="radio"]:not(:checked):hover+label::after {
+  opacity: 0.2;
+}
+
+form input[type="radio"]:checked+label {
+  color: #0075ff;
+}

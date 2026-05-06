@@ -1,0 +1,30 @@
+div {
+    background-color: #DDD;
+    width: 300px;
+    padding: 10px;
+    /* 320px width أصبح ال */
+    /* في جميع الاتجاهات واحنا بنحكي عن اليمين والشمال ملناش بلي فوق وتحت padding ال */
+    border: 10px solid red;
+    /* على اليمين عشرة وعلى الشمال عشرة border */
+    /* 340px width أصبح ال */
+    outline: 10px solid red;
+    /*  خارج العنصر ملوش دخل بالعنصر ومساحته outline لأن ال (width => 340px) يبقى ال */
+    /* ما في اتجاهات padding & margin بختلف عن ال */
+    /* outline-style: dashed; /* => Syntax: auto | <'border-style'> */
+    /* border-style: dashed dotted solid solid; /* Syntax: <line-style>{1,4} */
+    /* outline-style: dashed dotted solid solid; WRONG!!! */
+    /* border عن طريق ال outline يتم تحديد المنطقة المعمول الها */
+    /* (border-left: ; outline: ;) => بس هيكون في اليسار outline يعني ال  */
+    /* (border: ; outline: ;) => هيكون في كل الاتجاهات outline يعني ال  */
+    outline: 10px solid red;
+    border: 10px solid blue;
+    border-radius: 94px;
+}
+
+
+/* ..{
+outline: 10px solid red;
+    outline-color: red;
+    outline-style: solid;
+    outline-width: 10px;
+} */

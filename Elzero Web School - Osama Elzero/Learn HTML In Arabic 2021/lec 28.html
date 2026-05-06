@@ -1,0 +1,87 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Book Store</title>
+    <meta name="description" content="This IS Our Book Store" />
+  </head>
+
+  <body>
+    <div>
+      <h1>Book Store</h1>
+      <p>This Is My Book Store, Welcome</p>
+    </div>
+    <form action="" method="GET">
+      <input type="hidden" value="Osama" />
+      <div>
+        <label>Username</label>
+        <input
+          type="text"
+          required
+          placeholder="Username"
+          name="user"
+          value="osama"
+          readonly
+        />
+        <!--value="osama" => fieldبتكون مكتوبة في ال -->
+        <!--readonly: osama للقراءة فقط والبيانات تنبعت ولا يمكن التعديل عليها  => لا يمكن حذف كلمة -->
+      </div>
+      <br />
+      <div>
+        <label>Subject</label>
+        <input type="text" name="Subject" autofocus />
+        <!--autofocus: أكتب فيه Subject اول ما هيفتح الصفحة هيوديني على ال -->
+      </div>
+      <br />
+      <div>
+        <label>Password</label>
+        <input
+          type="password"
+          required
+          placeholder="Write A Complex Password"
+          name="pass"
+          minlength="10"
+          maxlength="20"
+        />
+        <!--minlength="10": (x>=10) => كلمة السر مكونة من عشر خانات على الأقل وهينبهني لو كتبت اقل من عشرة-->
+        <!--maxlength="20": (x<=20) => كلمة السر مكونة من عشرين خانة على الأكثر ولن يسمح باكثر من ذلك-->
+      </div>
+      <br />
+      <div>
+        <label>Email</label>
+        <input
+          type="email"
+          required
+          placeholder="Write A Valid Email"
+          value="o@nn.sa"
+          name="mail"
+          disabled
+        />
+        <!-- لا يتم ارسالها او التعديل عليها disabled ولكن البيانات في readonly نفس ال -->
+      </div>
+      <br />
+      <div>
+        <label>Color</label>
+        <input type="color" name="Color" />
+      </div>
+      <br />
+      <div>
+        <label>Range</label>
+        <input
+          type="range"
+          name="range"
+          min="0"
+          max="100"
+          step="20"
+          value="0"
+        />
+      </div>
+      <br />
+      <div>
+        <label>Number</label>
+        <input type="number" name="number" min="10" max="100" step="10" />
+      </div>
+      <input type="reset" value="Reset" />
+      <input type="submit" value="Save" />
+    </form>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+/*
+    Pseudo Elements
+*/
+
+.parent {
+    margin-bottom: 20px;
+    overflow: hidden;
+    counter-increment: members-counter;
+    /* members-counter => أي اسم بدي اياه */
+}
+
+.one {
+    background-color: #eee;
+    padding: 10px;
+    width: 600px;
+    float: left;
+    position: relative;
+}
+
+
+/*
+.one::before {
+    content: attr(data-text);
+    /* content: "attr(data-text)"; => String. *
+    /* [<div class="one" data-text="Something">] =>> Something *
+    display: none;
+    /* Something => بتختفي *
+}
+.one:hover::before {
+    display: block;
+    /* Something هتظهر كلمة lorem لما أحط المؤشر على أول *
+}
+*/
+
+.one::before {
+    content: "";
+    width: 0px;
+    height: 0px;
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    margin-top: -10px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent #009688 transparent transparent;
+}
+
+.one::after {
+    content: counter(members-counter);
+    /* lorem هيعد ال */
+    position: absolute;
+    background-color: red;
+    color: white;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    font-weight: bold;
+    right: -10px;
+    top: 50%;
+    margin-top: -10px;
+}
+
+.user {
+    background-color: #eee;
+    width: 50px;
+    margin-right: 20px;
+    padding: 10px;
+    height: 55.5px;
+    float: left;
+    font-size: 50px;
+    text-align: center;
+}
+
+hr {
+    margin: 20px 0px;
+}
+
+ul {
+    list-style: none;
+    /*Shorthand for setting 'list-style-type', 'list-style-position' and 'list-style-image'*/
+}
+
+ul li {
+    position: relative;
+    padding-left: 10px;
+    margin-bottom: 10px;
+}
+
+ul li::before {
+    content: "";
+    /*content: "String";*/
+    width: 0px;
+    height: 0px;
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    margin-top: -10px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent #009688 transparent transparent;
+}

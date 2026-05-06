@@ -1,0 +1,51 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='description', content='Learn PugJs')
+    title My Resume
+    //- link(rel='stylesheet', href='bootstrap.css')
+    //- link(rel='stylesheet', href='main.css')
+    include includes/styles.pug
+  body
+    div(class='main-container', id='main')
+      h2(class='main-title') My Skills
+      //-
+        Testing Comments
+        Second Line Comment
+      ul(class='skill-list')
+        li PHP
+        li MySQL
+        li Sass
+        li PugJs
+      p#main I Love <b>PugJs</b> And <b>Sass</b>
+      p.main
+        | I Love 
+        b PugJs
+        |  And 
+        b Sass
+      |
+      |
+      .
+        This Text Belong To Main Div
+    form
+      h2.contact-title Contact Me
+      input(
+        class='f-c',
+        type='text',
+        name='user',
+        style={'background-color': 'red'}
+      )
+      input(
+        class='f-c',
+        type='email',
+        name='email'
+      )
+      input(
+        class='f-c',
+        type='text',
+        name='subj'
+      )
+      button Send
+      button Reset
+    include includes/scripts.pug

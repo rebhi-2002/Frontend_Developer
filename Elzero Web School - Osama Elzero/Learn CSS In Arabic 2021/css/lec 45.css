@@ -1,0 +1,78 @@
+/*
+  CSS Variables
+  - Global Variable
+  - Local Variable
+  var(Variable Name, Fallback Value)
+*/
+
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////// */
+
+
+/*
+.main {background-color: green; color: white; padding: 20px;}
+h2 {color: green; background-color: #eee; padding: 20px;}
+p {color: green; border: 2px solid green; padding: 20px;}
+a:hover {color: green;
+}
+*/
+
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////// */
+
+
+/*
+    Root المتغيرات بتنحط بال
+    Root => HTML Element
+    -- أسماء المتغيرات تبدأ ب
+*/
+
+:root {
+    --mainColor: blue;
+    --mainPadding: 20px;
+}
+
+
+/*
+    حساس (Sensitive) أسماء المتغيرات 
+    mainColor [بختلف عن] => maincolor
+*/
+
+
+/* __/\/\/\/\/\/\/\/\__Global Variable__/\/\/\/\/\/\/\/\__ */
+
+.main {
+    background-color: var(--mainColor, black);
+    /* مش موجود ( هيك هيصير المحتوى من غير أي ألوان ) هيظهر اللون الأسود root لو اللون يلي بال */
+    color: white;
+    padding: calc(20px + var(--mainPadding));
+    /* padding => [ 20px + 10px ] = 30px */
+}
+
+h2 {
+    color: var(--mainColor);
+    background-color: #eee;
+    padding: var(--mainPadding);
+}
+
+p {
+    color: var(--mainColor);
+    border: 2px solid var(--mainColor);
+    padding: var(--mainPadding);
+}
+
+a:hover {
+    color: var(--mainColor);
+}
+
+
+/* __/\/\/\/\/\/\/\/\__Local Variable__/\/\/\/\/\/\/\/\__ */
+
+.local {
+    --mainColor: black;
+    background-color: var(--mainColor);
+    color: white;
+    /*ٌ root لم يأخذ اللون الأزرق يلي بال : var(--mainColor) */
+    /* global-variable <= root هيوخذ اللون من ال local-variable <= (--mainColor: black;) لو تم الغاء */
+    /* كله وممكن يكون موجود بداخل العنصر system ممكن يكون موجود على مستوى ال variable وبالتالي ال */
+}

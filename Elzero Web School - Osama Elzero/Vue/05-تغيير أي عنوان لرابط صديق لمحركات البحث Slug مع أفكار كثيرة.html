@@ -1,0 +1,195 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        margin: auto;
+        padding: 20px;
+      }
+      .message {
+        margin-top: 20px;
+        padding: 20px;
+        background-color: #f2f2f2;
+        border: 2px solid #d3d3d3;
+        border-radius: 8px;
+        font-size: 18px;
+        color: #333;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .history {
+        margin-top: 20px;
+        width: 100%;
+        height: 300px;
+        padding: 15px;
+        font-size: 16px;
+        border: 2px solid #d3d3d3;
+        border-radius: 8px;
+        resize: vertical;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <form action="">
+        <input type="text" placeholder="Type Your Post Title" v-model="input" />
+        <button @click.prevent="convertToSlug">Convert To Slug</button>
+      </form>
+      <div class="slug-result">
+        httpst://elzero.org/<span>{{ output }}</span>
+      </div>
+      <div class="message" v-if="message">{{ message }}</div>
+      <textarea
+        readonly
+        v-model="history"
+        class="history"
+        placeholder="Conversion History"
+      >
+      </textarea>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          input: "",
+          output: "",
+          message: "",
+          history: "",
+        },
+        methods: {
+          convertToSlug: function () {
+            // Catch The Variable
+            var theSlug = this.input;
+
+            // [1] Trim Spaces from the Beginning and End
+            theSlug = theSlug.trim();
+
+            // [2] Convert To Lower Case
+            theSlug = theSlug.toLowerCase();
+
+            // [3] Replace White Spaces with Dashes // this.theSlug = theSlug.split(" ").join("-");
+            theSlug = theSlug.replace(/\s+/g, "-");
+
+            // [4] Replace Ampersand With Dash and Space
+            theSlug = theSlug.replace(/&/g, "-and-");
+
+            // [5] Filter Out Unwanted Characters
+            theSlug = this.filterUnwantedCharacters(theSlug);
+
+            // [6] Remove Repeated Dashes
+            theSlug = theSlug.replace(/-+/g, "-");
+
+            // [7] Remove Dashes from the Beginning or End
+            theSlug = theSlug.replace(/^-|-$/g, "");
+
+            // [8] Limit Slug Length
+            var maxLength = 50; // set the desired maximum length
+            if (theSlug.length > maxLength) {
+              theSlug = theSlug.substring(0, maxLength);
+            }
+
+            // [9] Add Timestamp
+            // var timestamp = Date.now().toString();
+            // theSlug += "-" + timestamp;
+
+            // [10] Encode Special Characters
+            theSlug = encodeURIComponent(theSlug);
+
+            // [11] Replace Spaces with Underscores
+            theSlug = theSlug.replace(/ /g, "_");
+
+            // [12] Convert Accented Characters to Normal Characters
+            theSlug = this.removeAccents(theSlug);
+
+            // [13] Remove Non-Latin Characters
+            theSlug = this.removeNonLatinCharacters(theSlug);
+
+            // Check if the resulting slug is not empty
+            if (theSlug.trim() !== "") {
+              // Add The Result To Output
+              this.output = theSlug;
+              // Show Success Message
+              this.message = "Text converted successfully!";
+              // Add to History
+              this.addToHistory(theSlug);
+            } else {
+              // Show Error Message
+              this.message = "Conversion failed. Please enter valid text.";
+            }
+          },
+          addToHistory: function (slug) {
+            const options = {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              hour: "numeric",
+              minute: "numeric",
+              second: "numeric",
+              timeZoneName: "short",
+            };
+            const currentDateTime = new Date().toLocaleString("en-US", options);
+
+            if (this.history) {
+              // Split the history into lines and count the lines
+              var lines = this.history.split("\n");
+              var lineNumber = lines.length + 1;
+
+              // Format the line number with leading zeros (3 digits)
+              var formattedLineNumber = lineNumber.toString().padStart(2, "0");
+
+              // Add the new item with formatted numbering
+              this.history +=
+                "\n" +
+                formattedLineNumber +
+                "- " +
+                slug +
+                " | " +
+                currentDateTime;
+            } else {
+              this.history = "01- " + slug + " | " + currentDateTime;
+            }
+          },
+          // [5] Filter Out Unwanted Characters
+          filterUnwantedCharacters: function (text) {
+            // Implement your logic to filter unwanted characters here
+            // For example, you can remove special characters, emojis, etc.
+            // Modify the 'filteredText' and return it
+            var filteredText = text.replace(/[^\w\s-]/g, "");
+            return filteredText;
+          },
+          // [12] Convert Accented Characters to Normal Characters
+          removeAccents: function (text) {
+            var normalized = text
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+            return normalized;
+          },
+          // [13] Remove Non-Latin Characters
+          removeNonLatinCharacters: function (text) {
+            var latinOnly = text.replace(/[^\u0000-\u007F]/g, "");
+            return latinOnly;
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

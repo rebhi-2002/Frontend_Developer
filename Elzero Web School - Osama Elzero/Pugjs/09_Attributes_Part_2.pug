@@ -1,0 +1,53 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(http-equiv='X-UA-Compatible', content='IE=edge')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title My Resume
+    link(rel='stylesheet', href='style.css')
+  body
+    div(class='main-container', id='main')
+      h2(class='main-title') My Skills
+      //-
+        Testing Comments
+        Second Line Comment
+      ul(class='skill-list')
+        li PHP
+        li MySQL
+        li Sass
+        li PugJs
+      p#main I Love <b>PugJs</b> And <b>Sass</b>
+      p.main
+        | I Love 
+        b PugJs
+        |  And 
+        b Sass
+      |
+      |
+      .
+        This Text Belong To Main Div
+    form
+      h2.contact-title Contact Me
+      //- input(class='form-control', type='text', name='user')
+      input(
+        class='f-c',
+        type='text',
+        name='user',
+        style={'background-color': 'red', 'color': 'white'}
+      )
+      input(
+        class='f-c',
+        type='email',
+        name='email'
+      )
+      input(
+        class='f-c',
+        type='text',
+        name='subj'
+      )
+      //- button(style='background-color: red; color: white') Send
+      //- button(style={'background-color': 'red', color: 'white'}) Send
+      //- button(style={'background-color': 'red', 'color': 'white'}) Send
+      button Send
+      button Reset

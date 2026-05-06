@@ -1,0 +1,37 @@
+/*
+  H-Shadow (Horizontal) | V-Shadow (Vertical) | 
+  Blur (تأثير الضباب) | Spread (text-shadow نسبة الانتشار , غير موجودة في ال) | 
+  Color | Inset (هيكون من الداخل وليس من الخارج Shadow ال)
+*/
+
+div {
+    padding: 20px;
+    background-color: #eee;
+    margin: 20px auto;
+    width: 300px;
+    /*
+    -webkit-box-shadow: 0 0 0 0 #ddd inset;
+    -moz-box-shadow: 0 0 0 0 #ddd inset;
+    -o-box-shadow: 0 0 0 0 #ddd inset;
+    -ms-box-shadow: 0 0 0 0 #ddd inset;
+    box-shadow: 0 0 0 0 #ddd inset;
+    */
+    box-shadow: 0 0 0 0 #ddd inset;
+    /*[ex:1] => Outset*
+    box-shadow: 10px 0 0 0 #ddd;
+    /*[ex:2] => Outset*
+    box-shadow: 10px 10px 0 0 #ddd;
+    /*[ex:3] => Outset*
+    box-shadow: 10px 10px 10px 0 #ddd;
+    /*[ex:4] => Outset*
+    box-shadow: 2px 2px 2px 45px #ddd;
+    /*[ex:5] => Outset*
+    box-shadow: 0px 0px 10px 0px rgb(0 0 0 / 28%);
+    /*[ex:6] => Inset*
+    box-shadow: 0px 0px 10px 0px rgb(0 0 0 / 28%) inset;
+    /*[ex:7] => (shadow ممكن أعمل أكثر من) => Outset*
+    box-shadow: 0px 0px 10px 0px #ddd, 0px 0px 10px 0px #000;
+    /* text-shadow أيضا ممكن تطبيقها على ال */
+    /*[ex:8] => Outset*/
+    box-shadow: 0px 0px 10px 0px #f10000, 0px 0px 10px 0px #000, 0px 0px 10px 0px #080, 0px 0px 10px 0px #00f, 0px 0px 10px 0px yellow;
+}

@@ -1,0 +1,60 @@
+/*
+  2D Transform
+  - matrix
+  Syntax => matrix( scaleX(), skewY(), skewX(), scaleY(), translateX(), translateY() )
+*/
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.shape>div {
+    width: 90%;
+    height: 90%;
+    background-color: rgb(255 0 0 / 39%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 30px;
+    margin-top: 5%;
+    margin-left: 5%;
+    transition: 0.5s;
+}
+
+
+/*
+
+<!-- <div style="transform: matrix( , , , , , )">Transform</div> -->
+-----
+<!-- transform: matrix(1, 0, 0, 1, 0, 0) -->
+---(1)
+<!-- transform: matrix(2, 0, 0, 1, 0, 0) => scaleX -->
+<!-- transform: matrix(1, 0, 0, 2, 0, 0) => scaleY -->
+---(2)
+<!-- transform: matrix(1, 0, 0, 1, 20, 0) => translateX -->
+<!-- transform: matrix(1, 0, 0, 1, 100, 0) => translateX -->
+---(3)
+<!-- transform: matrix(1, 0, 0, 1, 100, 50) => [translateX][translateY] -->
+<!-- transform: matrix(1, 0, 0, 1, -100, -50) => [translateX][translateY] -->
+<!-- أنت بتكتب أرقام فقط px هين مش محتاج تكتب -->
+<!-- transform: matrix(1, 0, 0, 1, 20, 20) -->
+---(4)
+<!-- transform: matrix(1, 0.2679, 0, 1, 20, 20) => skewX -->
+<!-- 0.2679 =~ 15deg // tan(15) = 0.2679491924 -->
+<!-- transform: matrix(1, 0.2679, 0, 1, 0, 0); = transform: skewY(15deg); -->
+---(5)
+<!-- transform: matrix(1.2, 0.2679, 0, 1.2, 20, 20) -->
+<!-- transform: scaleX(1.2) skewY(15deg) skewX(0deg) scaleY(1.2) translateX(20px) translateY(20px); -->
+<!-- مش كدا transform وبعد كدا يحرك العنصر لكن الترتيب يلي بعمله ال scaling  تعتك فيها مشكلة انو بيعمل function هتلاقي النتيجة مختلفة على شان طريقة توزيعك للعناصر أو طريقة توزيعتك لل -->
+<!-- والحاجات التانية يلي أنت ماشي بيها scaling أولا بعد كدا بعمل ال translate انو بيعمل ال transform الترتيب يلي بعمله ال -->
+<!-- transform: translateX(20px) translateY(20px) scaleX(1.2) skewY(15deg) skewX(0deg) scaleY(1.2); -->
+<!-- هيك بقى مش هتلاقي أي إختلاف -->
+
+*/

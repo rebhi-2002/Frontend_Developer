@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ID vs Class In Depth</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--
+      ID: Identifier => css في التنسيقات بال class أقوى من ال
+      Class: Classified
+    -->
+    <!-- -------------------------------------------------------- --|>
+    <div id="myID">Div With ID</div>
+    <div class="myClass">Div With Class</div>
+    <|!-- -------------------------------------------------------- --|>
+    <|!-- ID Unique --|>
+    <div id="myID1">Div With ID</div>
+    <div id="myID2">Div With ID</div>
+    <div id="myID3">Div With ID</div>
+    <div id="myID4">Div With ID</div>
+    <div class="myClass">Div With Class</div>
+    <div class="myClass">Div With Class</div>
+    <div class="myClass">Div With Class</div>
+    <div class="myClass">Div With Class</div>
+    <|!-- -------------------------------------------------------- --|>
+    <|!-- more than one class و one id ولكن بنفع two id بنفعش --|>
+    <div id="myID1 myID2">Div With ID</div>
+    <|!-- -------------------------------------------------------- --|>
+    <div id="myID1">Div With ID</div>
+    <div class="myClass1 myClass2 myClass3 myClass4">Div With Class</div>
+    <|!-- -------------------------------------------------------- --|>
+    <div id="myID" class="myClass myClass2 myClass3">Div With ID</div>
+    <|!-- -------------------------------------------------------- -->
+    <a href="#myID2">Go To Div With ID 2</a>
+    <div id="myID1" class="myClass">Div With ID 1</div>
+    <div id="myID2" class="myClass">Div With ID 2</div>
+    <div id="myID3" class="myClass">Div With ID 3</div>
+    <!-- -------------------------------------------------------- -->
+  </body>
+</html>

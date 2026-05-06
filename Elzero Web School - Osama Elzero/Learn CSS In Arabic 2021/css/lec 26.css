@@ -1,0 +1,14 @@
+button {
+    background: transparent;
+    border: none;
+    color: red;
+    font-weight: bold;
+    cursor: pointer;
+    /* لو ضغطت على الكلمة ببين سهم الماوس زي السهم تبع الروابط */
+}
+
+p {
+    cursor: grab;
+    cursor: move;
+    /* لتحريك الكلام */
+}

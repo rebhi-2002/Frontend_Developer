@@ -1,0 +1,99 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <form action="send.html" method="post" @submit="validateForm">
+        <div class="errors-list">
+          <div class="error" v-for="error in formErrors">{{ error }}</div>
+        </div>
+        <div class="form-group">
+          <label for="">Username</label>
+          <input
+            type="text"
+            name="username"
+            class="form-input"
+            v-model="username"
+          />
+        </div>
+        <div class="form-group">
+          <label for="">Subject</label>
+          <input
+            type="text"
+            name="subject"
+            class="form-input"
+            v-model="subject"
+          />
+        </div>
+        <div class="form-group">
+          <label for="">Message</label>
+          <textarea
+            name="message"
+            class="form-input"
+            v-model="message"
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <input type="submit" class="send-button" value="send" />
+        </div>
+      </form>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          formErrors: [],
+          username: null,
+          subject: null,
+          message: null,
+          maxChars: 10,
+        },
+        methods: {
+          validateForm: function (e) {
+            this.formErrors = []; // Empty Errors To Start Fresh
+            // [1] Check Username Is Empty
+            if (!this.username) {
+              this.formErrors.push("Username Cant Be Empty");
+            }
+            // [2] Check Subject Is Empty
+            if (!this.subject) {
+              this.formErrors.push("Subject Cant Be Empty");
+            }
+            // [3] Check Message Is Empty
+            if (!this.message) {
+              this.formErrors.push("Message Cant Be Empty");
+            }
+            // [1] Check Username Characters Count
+            if (this.username && this.username.length > this.maxChars) {
+              // this.formErrors.push("Username Cant Be More Than " + this.maxChars + " Characters");
+              this.formErrors.push(
+                `Username Cant Be More Than ${this.maxChars} Characters`
+              );
+            }
+            // If No Errors Return True
+            if (!this.formErrors.length) {
+              return true;
+            }
+            e.preventDefault();
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

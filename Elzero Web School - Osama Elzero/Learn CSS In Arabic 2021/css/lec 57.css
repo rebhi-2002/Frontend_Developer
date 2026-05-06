@@ -1,0 +1,68 @@
+/*
+ Grid
+ Parent
+ - display: grid | inline-grid
+ - grid-template-columns => [Number Of columns In] => [px, %, Auto, Fraction, Repeat(), Mix]
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+.parent {
+    margin: 20px auto;
+    height: 500px;
+    width: 800px;
+    background-color: #eee;
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    /* 100px يتم انشاء ثلاثة أعمدة كل عمود */
+    grid-template-columns: 100px 100px 100px 200px;
+    grid-template-columns: 25% 50% 25%;
+    /* equal => */
+    grid-template-columns: 200px 400px 200px;
+    grid-template-columns: auto auto auto auto;
+    /* ? طيب لو محتاج خمس أعمدة */
+    grid-template-columns: auto auto auto auto auto;
+    grid-template-columns: repeat(5, auto);
+    /* repeat(number of columns , width) */
+    grid-template-columns: 100px 200px 25% auto;
+    /* 100px => أول عمود
+    200px => ثاني عمود
+    25% => ثالث عمود
+    auto => في الآخر خالص */
+    /* 
+    300px <= (100px+200px) <= 200px والعنصر الثاني px 100 العنصر الأول
+    200px <= (width)800px العنصر الثالث 25% ربع ال
+    ( 800px - [ 300px + 200px ] ) = 300px
+    300px هيوخذ auto اذا ال
+    */
+    grid-template-columns: 100px repeat(3, 50px) 25% auto;
+    grid-template-columns: 100px repeat(3, 50px) 25% repeat(2, auto);
+    grid-template-columns: 100px 100px auto;
+    grid-template-columns: 100px 100px 1fr;
+    /* 1fr => 1 Fraction */
+    /* 1fr => طماع , auto => خجول */
+    grid-template-columns: 100px 100px 1fr 1fr;
+    /* 1fr => 300px */
+    grid-template-columns: 100px 100px 1fr 2fr;
+    /* 1fr => 200px , 2fr => 400px */
+    grid-template-columns: auto auto 1fr 1fr;
+    /* content خجول بوخذ مساحة حسب مساحة العنصر في ال auto ال */
+    /*
+    auto => 55px
+    1fr => 345px
+    */
+    /* 190px <= content هيوخذ مساحة على قد ال . auto وشوف المساحة يلي هيوخذها ال <div>1212121212</div> <= <div>1</div> جرب حط بدل 
+    يلي بداخله صغير content لأنه ال px 55 الثاني هيضل زي ما هو auto طبعا ال */
+    grid-template-columns: repeat(2, auto) repeat(2, 1fr);
+}
+
+.parent div {
+    background-color: red;
+    color: white;
+    padding: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}

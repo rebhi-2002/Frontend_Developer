@@ -1,0 +1,21 @@
+/*
+  The !important Declaration تصريح مهم
+*/
+
+.one {
+    background-color: #eee !important;
+    /* [shift + 1] = !important */
+    /*(style="background-color: red;") <= يلي هو أقوى حاجة Inline Style على عنصر ال override عمل */
+}
+
+.one {
+    background-color: beige;
+    /* (#eee) على اللون [!important] مش هيطبق هاد اللون طبعا لأنه عامل */
+    /* (background-color: beige;) لأنه أقوى من HTML في ال Inline Style هيطبق اللون الأحمر بال [!important] طبعا لو فش */
+}
+
+
+/* :[!important Declaration] طريقة استخدام
+غير هيك مش طريقة احترافية لاستخدامه !important ف بتستخدم ال HTML على ال ملفات ال access لو كنت بتشتغل على مشاريع ناس وما في الك 
+(يعني للتعديل على شغل شخص ثاني)
+*/

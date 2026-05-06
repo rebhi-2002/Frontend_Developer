@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+  <!-- Don't Forget Page Direction Attribute. All Block Elements Depend On It. -->
+  <!-- dir="rtl" => direction: rtl; -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أفضل طرق عمل تصميم المواقع متعددة اللغات</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style-rtl.css" />
+    <link rel="stylesheet" href="css/all.min.css" />
+  </head>
+  <body>
+    <div>
+      <!-- [start] * Helpers Classes -->
+      <h3 class="text-right">السلام عليكم ورحمة الله وبركاته.</h3>
+      <!-- [start] * Amazing Features To Help You -->
+      <p>
+        السلام عليكم لقد حصلت على رسالة <bdi>This Is Message.</bdi> في الرسائل
+        الخاصة.
+      </p>
+      <input type="text" dir="auto" />
+      <p>هذه فقرة نصية.</p>
+      <div class="parent">
+        <div class="child float-left pull-left">1</div>
+        <div class="child float-left pull-left">2</div>
+        <div class="child float-left pull-left">3</div>
+        <div class="child float-left pull-left">4</div>
+      </div>
+      <!-- [start] * Properties You Need To Focus On -->
+      <div class="parent_2">
+        <div class="child_2">1</div>
+      </div>
+      <!-- [end] * Properties You Need To Focus On -->
+      <!-- [end] * Helpers Classes -->
+      <!-- [end] * Amazing Features To Help You -->
+    </div>
+    <!-- (6):(1) | Use Inline-Block Instead Of Float If You Don't Need Float. -->
+    <!-- <div class="parent">
+      <div class="child">One</div>
+      <div class="child">Two</div>
+      <div class="child">Three</div>
+      <div class="child">Four</div>
+    </div> -->
+    <!-- (6):(2) | Use Inline-Block Instead Of Float If You Don't Need Float. -->
+    <!-- <div class="parent">
+      <div class="tag">One</div>
+      <div class="tag">Two</div>
+      <div class="tag">Three</div>
+      <div class="tag">Four</div>
+    </div> -->
+    <!-- (7) | Consider Word Length When Specify Element Width. -->
+    <!-- <div class="parent">
+      <div class="tag">One</div>
+      <div class="tag">Two</div>
+      <div class="tag">Three</div>
+      <div class="tag">Four</div>
+      <span>عدد المشاهدات</span>
+    </div> -->
+    <!-- (9) | Don't Use Element That Need To Change Like Arrows. Use Pseudo Elements. -->
+    <div class="parent">
+      <div class="tag">One</div>
+      <div class="tag">Two</div>
+      <div class="tag">Three</div>
+      <div class="tag">Four</div>
+      <span>View</span>
+      <!-- <i class="fa fa-chevron-right"></i> -->
+    </div>
+    <script src="js/jquery-3.6.1.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

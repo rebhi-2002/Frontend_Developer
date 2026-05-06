@@ -1,0 +1,112 @@
+/*
+  Transition
+  - Duration / مدة الانتقال
+  - Property
+  - Delay
+  - Timing Function / التحكم في منحنى السرعة
+*/
+
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.one {
+    background-color: #eee;
+    width: 200px;
+    height: 100px;
+    /*[1]*/
+    transition-duration: 1s;
+    transition-duration: 1000ms;
+    /* 1s = 1000ms */
+    /* 0.5s = 500ms */
+    /*[2]*/
+    transition-delay: 0.2s;
+    /* 0s => default value */
+    /* take ( s or ms  ) */
+    /*[3]*/
+    transition-property: all;
+    /* default value */
+    /* Animatable CSS properties (موقع)=> الرابط في الوصف تبع الفيديو */
+    transition-property: margin-left, margin-top;
+    /* Separated by comma لو في أكثر من خاصية بفصل بينهم ب */
+    /*[4]*/
+    /*transition-timing-function: ;*/
+    /* [ عند انتقال العنصر من حالة الى حالة هل بنتقل بكون سريع بالأول وفي النص لأ أو [ في الأخر بكون سريع ] [ هل ينتقل بشكل خطي انو كلو يبقى مع بعضو */
+    transition-property: width;
+    /*[4](1)*/
+    transition-timing-function: ease;
+    /* default value => الانتقال من حالة الى حالة ) ويتحكم في السرعة ) Timing-curve يتحكم في ال */
+    /* ease => يبدأ بطيئ وبعدين بسرع وبعدين ينتهي بطيئ */
+    /*[4](2)*/
+    transition-timing-function: linear;
+    /* linear => من الأول للآخر بمشي بنفس السرعة [same speed] بشكل خطي */
+    /*[4](3)*/
+    transition-timing-function: ease-in;
+    /* ease-in => (بس البداية بطيئة) ببدأ بداية بطيئة وبكمل عادي */
+    /*[4](4)*/
+    transition-timing-function: ease-out;
+    /* ease-out => بمشي عادي والنهاية بتكون بطيئة ease-in عكس ال */
+    /*[4](5)*/
+    transition-timing-function: ease-in-out;
+    /* ease-in-out => يبدأ بطيئ وينتهي بطيئ */
+    /*
+    : التركيز بكون على 
+    transition-duration
+    transition-delay
+    transition-property
+    */
+    /*[5]*/
+    /*
+    Shorthand property combines four of the transition properties into a single property.
+    Syntax: <single-transition>#
+    */
+    /*[5](1)*/
+    transition: width 2s;
+    /*[transition: width 2s;]
+    transition-property: width;
+    transition-duration: 2s;
+    transition-timing-function: ease;
+    transition-delay: 0s;*/
+    /*[5](2)*/
+    transition: width 3s, height 1s;
+    /*[transition: width 3s, height 1s;]
+    transition-property: width, height;
+    transition-duration: 3s, 1s;
+    transition-timing-function: ease, ease;
+    transition-delay: 0s, 0s;*/
+    /*[5](3)*/
+    transition-property: width, height;
+    transition-duration: 1s, 2s;
+    /* 1s => width */
+    /* 2s => height */
+    /* //////////////////////////////////////// */
+    transition-property: width, height;
+    transition-duration: 1s;
+    /* 1s => transition-property لكل القيم بال */
+    /*[5](4)*/
+    transition: all 0.5s 2s linear;
+    /*[transition: all 0.5s 2s linear;]
+    transition-property: all;
+    transition-duration: 0.5s;
+    transition-timing-function: linear;
+    transition-delay: 2s;*/
+    transition: all 2s 0.5s linear;
+    /* تأثير الانتقال هيتم في ثانيتين ولكن هيستنى في الأول نص ثانية */
+    /* transition: property, duration, delay, timing-function; */
+}
+
+.one:hover {
+    /*[1][2][3]*/
+    margin-left: 20px;
+    /*[3]*/
+    margin-top: 20px;
+    width: 280px;
+    /* (width: 200px;) => (width: 280px;) */
+    /*[4][5]*/
+    width: 280px;
+    /*[5]*/
+    height: 120px;
+    /* (height: 100px;) => (height: 120px;) */
+}

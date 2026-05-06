@@ -1,0 +1,44 @@
+.one {
+    /*padding: 10px;*/
+    border-bottom: 2px solid red;
+    color: red;
+    /*margin: 10px 0px;*/
+    /*background-color: #EEE;*/
+}
+
+.two {
+    /*padding: 10px;*/
+    border-bottom: 2px solid green;
+    color: green;
+    /*margin: 10px 0px;*/
+    /*background-color: #EEE;*/
+}
+
+.three {
+    /*padding: 10px;*/
+    border-bottom: 2px solid blue;
+    color: blue;
+    /*margin: 10px 0px;*/
+    /*background-color: #EEE;*/
+}
+
+.four {
+    /*padding: 10px;*/
+    border-bottom: 2px solid black;
+    color: black;
+    /*margin: 10px 0px;*/
+    /*background-color: #EEE;*/
+}
+
+
+/* Multiple Selectors: الخواص المشتركة */
+
+.one,
+.two,
+.three,
+.four,
+.my-p {
+    padding: 10px;
+    margin: 10px 0px;
+    background-color: #EEE;
+}

@@ -1,0 +1,47 @@
+// Import Clobal Rules
+@use "./sass/layout/global-rules";
+
+// Import Pages
+@use "./sass/pages/contact";
+
+// Import Variables
+// @use "./sass/variables/colors" as *;
+@use "./sass/variables/colors";
+
+// Global Variable
+$alt_color: green;
+
+.header {
+  /* [1][2] */
+  color: $alt_color; // green
+}
+.footer {
+  /* [1] */
+  // $alt_color: black; // Global Variable هيوخذ من ال Local Variable لو همشت ال
+  // background-color: $alt_color; // black
+  /* [2] */
+  $alt_color: black !global;
+  background-color: $alt_color; // black
+}
+.copyright {
+  /* [1] */
+  // background-color: $alt_color; // green
+  /* [2] */
+  background-color: $alt_color; // black
+}
+.header {
+  /* [3] */
+  color: $alt_color; // black
+}
+.sidebar {
+  background-color: colors.$main; // (name space).(name variable)
+  color: colors.$alt;
+}
+
+$max_mobile: "max-width: 767px"; // $max_mobile: "max-width: 575px";
+
+@media ($max_mobile) {
+  .sidebar {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,33 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+.switcher {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.switcher li {
+  font-size: 22px;
+  background: #eee;
+  padding: 10px 25px;
+  margin: 0;
+  list-style: none;
+}
+.switcher li.active,
+.switcher li:hover {
+  color: #fff;
+  background: #f00;
+}
+.gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 850px;
+  margin: auto;
+}
+.gallery img {
+  margin: 8px;
+  width: 150px;
+  height: 150px;
+}

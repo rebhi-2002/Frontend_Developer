@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Touch Swiper Slider</title>
+    <link rel="stylesheet" href="css/swiper.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="swiper-container">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="card">
+            <div class="sliderText">
+              <h3>Slider One</h3>
+            </div>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Delectus dicta, unde laboriosam illo voluptate eveniet iste ex
+                at consequuntur libero aliquid possimus itaque eaque! Quo
+                incidunt placeat perferendis deleniti corporis.
+              </p>
+              <a href="">Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="card">
+            <div class="sliderText">
+              <h3>Slider Two</h3>
+            </div>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Delectus dicta, unde laboriosam illo voluptate eveniet iste ex
+                at consequuntur libero aliquid possimus itaque eaque! Quo
+                incidunt placeat perferendis deleniti corporis.
+              </p>
+              <a href="">Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="card">
+            <div class="sliderText">
+              <h3>Slider Three</h3>
+            </div>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Delectus dicta, unde laboriosam illo voluptate eveniet iste ex
+                at consequuntur libero aliquid possimus itaque eaque! Quo
+                incidunt placeat perferendis deleniti corporis.
+              </p>
+              <a href="">Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="card">
+            <div class="sliderText">
+              <h3>Slider Four</h3>
+            </div>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Delectus dicta, unde laboriosam illo voluptate eveniet iste ex
+                at consequuntur libero aliquid possimus itaque eaque! Quo
+                incidunt placeat perferendis deleniti corporis.
+              </p>
+              <a href="">Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="card">
+            <div class="sliderText">
+              <h3>Slider Five</h3>
+            </div>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Delectus dicta, unde laboriosam illo voluptate eveniet iste ex
+                at consequuntur libero aliquid possimus itaque eaque! Quo
+                incidunt placeat perferendis deleniti corporis.
+              </p>
+              <a href="">Read More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/swiper.min.js"></script>
+    <script>
+      var swiper = new Swiper(".swiper-container", {
+        effect: "coverflow",
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: "auto",
+        coverflowEffect: {
+          /*rotate: 50,*/
+          rotate: 30,
+          stretch: 0,
+          /*depth: 100,*/
+          depth: 200,
+          modifier: 1,
+          slideShadows: true,
+        },
+        pagination: {
+          el: ".swiper-pagination",
+        },
+      });
+    </script>
+  </body>
+</html>

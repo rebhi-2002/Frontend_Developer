@@ -1,0 +1,487 @@
+.class1 {
+  font-size: 40px;
+}
+
+.class1 {
+  font-size: 17px;
+}
+
+.class2 {
+  font-size: 18px;
+}
+
+.class3 {
+  font-size: 19px;
+}
+
+.class4 {
+  font-size: 20px;
+}
+
+.class5 {
+  font-size: 21px;
+}
+
+.class6 {
+  font-size: 22px;
+}
+
+.class7 {
+  font-size: 23px;
+}
+
+.class8 {
+  font-size: 24px;
+}
+
+.class9 {
+  font-size: 25px;
+}
+
+.class10 {
+  font-size: 26px;
+}
+
+.class11 {
+  font-size: 27px;
+}
+
+.class12 {
+  font-size: 28px;
+}
+
+.class13 {
+  font-size: 29px;
+}
+
+.class14 {
+  font-size: 30px;
+}
+
+.class15 {
+  font-size: 31px;
+}
+
+.class16 {
+  font-size: 32px;
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+  float: left;
+  padding: 10px;
+  background-color: #eee;
+  border: 1px solid #aaa;
+  text-align: center;
+  font-weight: bold;
+  font-family: Tahoma;
+}
+
+.col-1 {
+  width: 8.3333333333%;
+}
+
+.col-2 {
+  width: 16.6666666667%;
+}
+
+.col-3 {
+  width: 25%;
+}
+
+.col-4 {
+  width: 33.3333333333%;
+}
+
+.col-5 {
+  width: 41.6666666667%;
+}
+
+.col-6 {
+  width: 50%;
+}
+
+.col-7 {
+  width: 58.3333333333%;
+}
+
+.col-8 {
+  width: 66.6666666667%;
+}
+
+.col-9 {
+  width: 75%;
+}
+
+.col-10 {
+  width: 83.3333333333%;
+}
+
+.col-11 {
+  width: 91.6666666667%;
+}
+
+.col-12 {
+  width: 100%;
+}
+
+.icon-facebook {
+  background: url("images/image_facebook.png");
+}
+
+.icon-twitter {
+  background: url("images/image_twitter.png");
+}
+
+.icon-youtube {
+  background: url("images/image_youtube.png");
+}
+
+.icon-linkedin {
+  background: url("images/image_linkedin.png");
+}
+
+.icon-codepen {
+  background: url("images/image_codepen.png");
+}
+
+.icon-instgram {
+  background: url("images/image_instgram.png");
+}
+
+.icon-facebook {
+  background: url("images/image_facebook.png");
+  color: blue;
+  border: 1px solid blue;
+}
+.icon-facebook:hover {
+  background-color: black;
+}
+
+.icon-twitter {
+  background: url("images/image_twitter.png");
+  color: green;
+  border: 1px solid green;
+}
+.icon-twitter:hover {
+  background-color: purple;
+}
+
+.icon-youtube {
+  background: url("images/image_youtube.png");
+  color: orange;
+  border: 1px solid orange;
+}
+.icon-youtube:hover {
+  background-color: red;
+}
+
+.icon-codepen {
+  background: url("images/image_codepen.png");
+  color: gray;
+  border: 1px solid gray;
+}
+.icon-codepen:hover {
+  background-color: green;
+}
+
+.icon-instgram {
+  background: url("images/image_instgram.png");
+  color: pink;
+  border: 1px solid pink;
+}
+.icon-instgram:hover {
+  background-color: blue;
+}
+
+h1 {
+  font-size: 50px;
+}
+
+h2 {
+  font-size: 40px;
+}
+
+h3 {
+  font-size: 30px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+h5 {
+  font-size: 10px;
+}
+
+.defp {
+  font-size: 16px;
+}
+
+.enp {
+  font-size: 18px;
+}
+
+.arp {
+  font-size: 22px;
+}
+
+.cutp {
+  font-size: 26px;
+}
+
+.col-12 {
+  width: 100%;
+}
+
+.col-11 {
+  width: 91.6666666667%;
+}
+
+.col-10 {
+  width: 83.3333333333%;
+}
+
+.col-9 {
+  width: 75%;
+}
+
+.col-8 {
+  width: 66.6666666667%;
+}
+
+.col-7 {
+  width: 58.3333333333%;
+}
+
+.col-6 {
+  width: 50%;
+}
+
+.col-5 {
+  width: 41.6666666667%;
+}
+
+.col-4 {
+  width: 33.3333333333%;
+}
+
+.col-3 {
+  width: 25%;
+}
+
+.col-2 {
+  width: 16.6666666667%;
+}
+
+.col-1 {
+  width: 8.3333333333%;
+}
+
+.class1 {
+  color: #00f;
+  font-family: "Droid Arabic Kufi";
+  font-size: 16px;
+  background-color: #eee;
+  width: 50%;
+  float: left;
+}
+
+.class2 {
+  border: 4px solid #00f;
+  margin: 10px;
+  font-size: 12px;
+  background-color: #eee;
+  width: 50%;
+  float: left;
+}
+
+.class3 {
+  background-color: #00f;
+  margin: 10px;
+  font-family: "Tahoma, Arial";
+  font-size: 30px;
+}
+
+.class4 {
+  font-size: 48px;
+}
+
+.class5 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 33.3333333333%;
+  float: left;
+}
+
+.class6 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 33.3333333333%;
+  float: left;
+}
+
+.class7 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 33.3333333333%;
+  float: left;
+}
+
+.class8 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 20%;
+  float: left;
+}
+
+.class9 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 20%;
+  float: left;
+}
+
+.class10 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 20%;
+  float: left;
+}
+
+.class11 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 20%;
+  float: left;
+}
+
+.class12 {
+  font-size: 64px;
+  background-color: #eee;
+  width: 20%;
+  float: left;
+}
+
+.main, .class13, .class14, .class15, .class16 {
+  padding: 10px;
+  margin: 10px;
+  background-color: #eee;
+  border: 3px solid #ccc;
+}
+
+.class13 {
+  color: red;
+}
+
+.class14 {
+  color: green;
+}
+
+.class15 {
+  color: blue;
+}
+
+.class16 {
+  color: pink;
+}
+
+aside div {
+  background-color: #eee;
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+.class17 {
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -o-border-radius: 10px;
+  -ms-border-radius: 10px;
+  border-radius: 10px;
+}
+
+.class18 {
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  -o-border-radius: 15px;
+  -ms-border-radius: 15px;
+  border-radius: 15px;
+}
+
+.class19 {
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -o-border-radius: 20px;
+  -ms-border-radius: 20px;
+  border-radius: 20px;
+}
+
+/* // CSS(SASS)
+.class1
+  color: $mainColor
+  font-size: 40px
+  font-weight: bold
+
+.class2
+  background-color: $mainColor
+*/
+.parent .class1 {
+  color: red;
+}
+
+.parent .class2 {
+  color: blue;
+}
+
+.parent {
+  background-color: #eee;
+}
+.parent:hover {
+  background-color: #080;
+}
+.parent .class1 {
+  color: red;
+}
+.parent .class2 {
+  color: blue;
+}
+
+.class1 {
+  font-size: 15px;
+}
+
+.class2 {
+  font-size: 20px;
+}
+
+.class3 {
+  font-size: 25px;
+}
+
+.class4 {
+  font-size: 30px;
+}
+
+.class1 {
+  font-size: 100px;
+}
+
+.class2 {
+  font-size: 100px;
+}
+
+.class3 {
+  font-size: 1px;
+}
+
+.class4 {
+  font-size: 1px;
+}
+
+/*# sourceMappingURL=main.css.map */

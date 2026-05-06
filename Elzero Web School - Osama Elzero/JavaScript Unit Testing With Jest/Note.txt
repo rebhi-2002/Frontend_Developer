@@ -1,0 +1,6 @@
+https://github.com/Microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc
+https://code.visualstudio.com/docs#vscode
+https://code.visualstudio.com/docs/getstarted/tips-and-tricks#vscode
+https://code.visualstudio.com/docs/getstarted/introvideos#VSCode
+https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf
+https://www.youtube.com/@code

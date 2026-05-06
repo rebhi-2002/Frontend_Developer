@@ -1,0 +1,50 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <div class="product">
+        <h3>Product Title</h3>
+        <p>Product Description</p>
+        <span class="price">Price: ${{ price }}</span>
+        <span class="amount-title">Amount: </span>
+        <!-- <input type="range" min="1" max="20" step="1" value="1" /> -->
+        <input type="range" min="1" max="20" step="1" v-model="amount" />
+        <div class="total-price">
+          <span class="amount">Amount {{ amount }}</span>
+          <span class="total">Total ${{ totalPrice }}</span>
+        </div>
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          amount: 1,
+          price: 50,
+        },
+        computed: {
+          totalPrice: function () {
+            return this.amount * this.price;
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

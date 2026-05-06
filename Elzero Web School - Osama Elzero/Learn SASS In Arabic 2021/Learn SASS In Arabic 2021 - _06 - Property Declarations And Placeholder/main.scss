@@ -1,0 +1,212 @@
+// Import Clobal Rules
+@use "./sass/layout/global-rules";
+
+// Import Pages
+@use "./sass/pages/contact";
+
+// Import Variables
+@use "./sass/variables/colors";
+
+// Global Variable
+$alt_color: green;
+
+.header {
+  color: $alt_color;
+}
+.footer {
+  $alt_color: black !global;
+  background-color: $alt_color;
+}
+.copyright {
+  background-color: $alt_color;
+}
+.sidebar {
+  background-color: colors.$main;
+  color: colors.$alt;
+}
+
+$max_mobile: "max-width: 767px";
+
+@media ($max_mobile) {
+  .sidebar {
+    padding: 20px;
+  }
+}
+
+// Nesting & Parent Element
+
+.parent {
+  font-weight: bold;
+  .child {
+    font-size: 20px;
+    .grand-child {
+      font-size: 15px;
+    }
+  }
+}
+
+.parent-one,
+.parent-two {
+  padding: 20px;
+  .child {
+    padding: 10px;
+  }
+}
+
+.parent > {
+  .child {
+    font-size: 20px;
+  }
+  .test {
+    font-weight: bold;
+  }
+}
+
+.parent {
+  > .child {
+    font-size: 20px;
+  }
+  .test {
+    font-weight: bold;
+  }
+  + p {
+    font-size: 15px;
+  }
+}
+
+.parent {
+  > {
+    .element-one {
+      font-size: 10px;
+    }
+    .element-two {
+      font-size: 10px;
+    }
+  }
+  .not-direct-child {
+    font-weight: bold;
+  }
+}
+
+.box {
+  .title {
+    font-size: 10px;
+  }
+  .description {
+    font-size: 8px;
+  }
+  &.red {
+    color: red;
+  }
+  &.green {
+    color: green;
+  }
+  &:hover {
+    background-color: #eee;
+  }
+  &:hover .title {
+    font-weight: bold;
+  }
+  :not(&) {
+    font-weight: normal;
+  }
+  [dir="rtl"] & {
+    direction: rtl;
+  }
+}
+
+// Property Declarations And Placeholder
+
+.box {
+  font-size: 20px;
+
+  font: {
+    size: 15px;
+    weight: bold;
+  }
+
+  padding: 10px;
+
+  padding: {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+  }
+
+  margin: auto {
+    top: 10px;
+    bottom: 15px;
+  }
+
+  border: 1px solid red {
+    right: transparent;
+  }
+}
+
+// .box {
+//   font-size: 20px;
+//   font-size: 15px;
+//   font-weight: bold;
+//   padding: 10px;
+//   margin: auto;
+//   margin-top: 10px;
+//   margin-bottom: 15px;
+// }
+
+.main-box {
+  background-color: white;
+  padding: 15px;
+  border: 1px solid #ccc;
+}
+
+.ads {
+  // background-color: white;
+  // padding: 15px;
+  // border: 1px solid #ccc;
+  @extend .main-box;
+  font-size: 20px;
+  color: red;
+}
+
+.article {
+  // background-color: white;
+  // padding: 15px;
+  // border: 1px solid #ccc;
+  font-size: 22px;
+  @extend .main-box;
+  color: green;
+}
+
+// .main-box, .article, .ads { background-color: white; padding: 15px; border: 1px solid #ccc;}
+// .ads {font-size: 20px; color: red;}
+// .article {font-size: 22px; color: green;}
+
+// في التصميم main-box توخذ منه التنسيقات ومش هيكون عندك source معمول ك placeholder ال
+%main-box {
+  background-color: white;
+  padding: 15px;
+  border: 1px solid #ccc;
+}
+
+.ads {
+  @extend %main-box;
+  font-size: 20px;
+  color: red;
+}
+
+.article {
+  font-size: 22px;
+  @extend %main-box;
+  color: green;
+}
+
+// .article, .ads { background-color: white; padding: 15px; border: 1px solid #ccc;}
+// .ads {font-size: 20px; color: red;}
+// .article {font-size: 22px; color: green;}
+
+/*
+- لأ طبعا ? class بدل ما يكون placeholder هل المطلوب دايما استعمل ال
+- ده أنا محتاجه class ال extend معين محتاج إنو يكون موجود في التصميم وفي نفس الوقت أنا عايز الخواص يلي فيه على شان أنا محتاجها ف بقله class لو إنت عندك
+- placeholder على شان توخذها في التصميم بس تستعملها في عناصر تانية لكن مافيش عنصر مميز هو في الخواص دي يبقى تستعمل ال source لو إنت عندك تنسيقات محتاجها ك
+*/

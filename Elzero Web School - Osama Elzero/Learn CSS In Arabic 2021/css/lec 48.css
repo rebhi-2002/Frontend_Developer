@@ -1,0 +1,99 @@
+/*
+  Flexible Box
+  For Parent
+  - display: flex => To Start Flexible Box
+  - flex-direction: row => Default Value
+  - flex-wrap: nowrap => Default Value
+  - flex-flow: [Flex-Direction] + [Flex-Wrap]
+  ---
+  - justify-content: flex-start => Default Value
+  - align-items: stretch => Default Value
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+.flex {
+    background-color: #eee;
+    width: 600px;
+    padding: 20px;
+    margin: 20px auto;
+    display: flex;
+    /*[2]*/
+    align-items: stretch;
+    /*[3]*/
+    align-items: flex-start;
+    /* يلي كانت تعمل كدا بشكل عرضي [justify-content] لكن طوليا بشكل طولي غير ال flex بتخلي المحتوى في بداية ال */
+    /*[4]*/
+    align-items: flex-end;
+    /* بتخلي الكلام ينزل لتحت */
+    /*[5]*/
+    align-items: center;
+    /* بتوسطهم بالنصف */
+}
+
+.flex div {
+    background-color: #f00;
+    color: white;
+    width: calc(100% /3);
+    text-align: center;
+    padding: 20px;
+}
+
+.float {
+    overflow: hidden;
+    background-color: #eee;
+    width: 600px;
+    padding: 20px;
+    margin: 20px auto;
+}
+
+.float div {
+    background-color: #f00;
+    color: white;
+    float: left;
+    width: calc(100% /3);
+    text-align: center;
+    padding: 20px;
+}
+
+.flex .one,
+.float .one {
+    height: 80px;
+}
+
+.flex .two,
+.float .two {
+    height: 120px;
+    /*[1]*/
+    /* يلي هو فيه content على شان يبقى قد ال stretch بتعمل [ align-items: stretch => Default Value ] ف على شان هيك العنصر الثالث زادت مساحته وأصبحت نفس العنصر الثاني content لو زودت على العنصر الثاني هتزيد معاه مساحة ال flex في ال */
+    /* three هتصبح نفس عنصر height لو زلت ال height محدد الها one لأنه ال ? three ما صارت زي one طيب ليش ال */
+}
+
+.center {
+    /*[6]*/
+    background-color: blue;
+    color: white;
+    width: 300px;
+    height: 200px;
+    /*[6](1)*/
+    display: flex;
+    justify-content: center;
+    /* لتوزيع المحتوى تبعك بطريقة عرضية أو أفقية */
+    /* [ align-items: flex-start; ] => فوق خالص Center هيطلع كلمة */
+    /* [ align-items: flex-end; ] => تحت خالص Center هينزل كلمة */
+    align-items: center;
+    /* ____/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\____ */
+    /* -: كانو يستخدموا [display: flex] [justify-content: center] [align-items: center] الحركة هادي قبل كدا بدل ال */
+    /*line-height: 200px;
+    /* height القيمة زي ال */
+    /*text-align: center;
+    /* على شان توسط العنصر */
+    /* line-height => ده ممكن يخلي الكلمة تنزل لتحت شوية و ماتبقاش متوسطة بالمسطرة ( line-height ) مش دائما ثابت مع الخطوط في بعض الخطوط ال */
+    /* ----------------------------------------------------------- */
+    /* position طريقة آخرى عن طريق استخدام ال */
+    /* position => . box وأخليها بنص ال position دي بال span وأروح أمسك ال span دي ب center أحط ال select أقدر أمسكه بكلاس معين أو ك element يكون center يعني لازم ال 
+    (line-height) ومش محتاج انت تراعي الخطوط element دي في center الموضوع ده عظيم جدا وسهل جدا مش محتاج انك تحط ال flex قصة وطريقة عقيمة . في وجود ال */
+    /* ____\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/____ */
+}

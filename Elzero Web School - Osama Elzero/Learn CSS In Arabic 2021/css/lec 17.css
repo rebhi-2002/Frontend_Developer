@@ -1,0 +1,20 @@
+/*
+  Text Colour
+  - background-color
+  - color
+  Text Shadow
+  Syntax => text-shadow: H-Shadow V-Shadow Blur Color
+  [H-Shadow => الظل الأفقي
+  V-Shadow => الظل العمودي
+  Blur => تأثير الظباب]
+*/
+
+div {
+    background-color: #f9f9f9;
+    /*color: rebeccapurple;*/
+    text-shadow: 0 0 0 red;
+    /* H-Shadow  => لو كانت القيمة بالموجب هيروح الظل على ناحية اليمين اما لو كانت بالسالب هيروح على اليسار */
+    /* V-Shadow  => لو كانت القيمة بالموجب هينزل الظل الى الأسفل اما لو كانت بالسالب هيطلع للأعلى */
+    text-shadow: 1px 1px 1px #ff0202;
+    text-shadow: 1px 1px 1px rgb(255 2 2 / 27%);
+}

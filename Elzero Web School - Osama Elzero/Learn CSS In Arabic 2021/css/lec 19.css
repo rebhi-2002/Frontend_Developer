@@ -1,0 +1,34 @@
+/*
+  Text Decoration
+  Text Transformation
+*/
+
+.special1 {
+    background: #f9f9f9;
+    text-decoration: line-through;
+    /* خط بمنتصف الكلام */
+    text-decoration: underline;
+    /* خط أسفل الكلام */
+    text-decoration: overline;
+    /* خط أعلى الكلام */
+}
+
+a {
+    background-color: red;
+    color: white;
+    padding: 5px 10px;
+    display: inline-block;
+    /* ( Padding, Margin, Width, Height )ال recpect على شان يصير */
+    border-radius: 4px;
+    text-decoration: none;
+    /* Google بلغي الخط يلي تحت كلمة */
+}
+
+.special2 {
+    text-transform: capitalize;
+    /* أول حرف من أول كل كلمة كبير */
+    text-transform: uppercase;
+    /* كل الأحرف كبيرة */
+    text-transform: lowercase;
+    /* كل الأحرف صغيرة */
+}

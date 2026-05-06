@@ -1,0 +1,154 @@
+/*
+  3D Transform
+  - Translate
+  - Perspective 
+  - Perspective-Origin
+*/
+
+
+/*
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+*/
+
+
+/*  الأكواد غير مكتملة  */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.shape {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background-color: #eee;
+    Perspective: 300px;
+    /* 
+    -1) .أصغر pixel كل ما كانت المسافة يلي بينك وبين العنصر أصغر كل ما كان ال 
+    -2) .أكبر كل ما كان المسافة يلي بينك وبين العنصر مسافة بعيدة pixel كل ما كان ال 
+    */
+    perspective-origin: center center;
+    /* = perspective-origin: 50% 50%; */
+}
+
+.shape .x-axis:before {
+    content: " ";
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    bottom: -20px;
+    position: absolute;
+}
+
+.shape .x-axis:after {
+    content: "X-Axis";
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    width: 60px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.shape .y-axis:before {
+    content: " ";
+    width: 2px;
+    height: 100%;
+    background-color: black;
+    left: -20px;
+    position: absolute;
+}
+
+.shape .y-axis:after {
+    content: "Y-Axis";
+    position: absolute;
+    left: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #fff;
+    height: 60px;
+    text-align: center;
+    font-weight: bold;
+    writing-mode: vertical-lr;
+}
+
+.shape>div {
+    width: 90%;
+    height: 90%;
+    background-color: rgb(0 0 0 / 39%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 30px;
+    margin: 5%;
+    transition: 0.5s;
+}
+
+
+/*
+
+<!-- <div style="">Transform</div> -->
+-----(1)
+<!-- transform: translate(100px, 100px); // Syntax:- translate(X-Axsis, Y-Axsis); -->
+<!-- transform: translate(100px, -100px); -->
+-----(2)
+<!-- transform: translateX(100px); -->
+<!-- transform: translateY(100px); -->
+<!-- transform: translateZ(100px); -->
+-----(3)
+<!-- transform: translate3d(10px, 10px, 10px); // transform: translate3d(X, Y, Z); -->
+<!-- transform: translate3d(0, 0, 100px); => Z -->
+<!-- .shape { Perspective: 300px; } style="transform: translate3d(0, 0, 200px);" // Perspective: For Parent -->
+<!-- هتلاقي العنصر هيفضل يتحرك لناحيتك لحد ما يصل لنقطة التلاشي -->
+<!-- .shape { Perspective: 300px; } style="transform: translate3d(0, 0, 300px);" // [200px=>300px] هيك اختفى -->
+---
+<!-- .shape { Perspective: 300px; } transform: translate3d(0, 0, 100px); -->
+<!-- .shape { Perspective: 300px; } transform: translate3d(100px, 0, 100px); -->
+<!-- .shape { Perspective: 300px; } transform: translate3d(100px, 100px, 100px); -->
+-----(4)
+<!-- Perspective-Origin = transform-Origin => [ default value: (50% 50% 0) / Keyword, px, CSS Unit, %, ..... ]. But Perspective-Origin: For Parent -->
+---
+<!-- .shape { perspective-origin: left top; } transform: translate3d(0, 0, [100px=>170px]); -->
+<!-- .shape { perspective-origin: left top; } transform: translate3d(0, 0, [170px=>140px]); -->
+---
+<!-- .shape { perspective-origin: right bottom; } transform: translate3d(0, 0, [170px=>192px]); -->
+<!-- .shape { perspective-origin: right bottom; } transform: translate3d(0, 0, [192px=>140px]); -->
+---
+<!-- perspective-origin: لتحديد المنشأ أو المكان يلي المنظور هيبدأ منه على شان تعرف العنصر هيمشي ناحية فين وهيختفي فين -->
+<!-- .shape { perspective-origin: right bottom; } transform: translate3d(0, 0, [140px=>300px]); // 300px: نقطة التلاشي -->
+<!--
+-* اذا بنقدر نتحكم في المسافة يلي بينا وبين العنصر  
+-* نقدر نتحكم في مساحة العنصر يلي هيمشيها ناحيتك 
+-* نقدر نتحكم في المكان يلي فيه العنصر ونبصله من وين وهيمشي ناحية فين 
+-->
+
+*/

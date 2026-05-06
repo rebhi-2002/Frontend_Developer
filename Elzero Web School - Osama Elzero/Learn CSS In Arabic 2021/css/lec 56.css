@@ -1,0 +1,10 @@
+/*
+  Caret Color
+  Pointer Events
+*/
+
+a:hover {
+    /*[2]*/
+    color: red;
+    /* بتغير لونها الى الاحمر عند التأشير عليها goggle كلمة */
+}

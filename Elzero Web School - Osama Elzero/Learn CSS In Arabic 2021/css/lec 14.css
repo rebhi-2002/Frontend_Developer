@@ -1,0 +1,26 @@
+/*
+p {
+    color: red;
+}
+<p>
+*/
+
+
+/*
+div p {
+    color: red;
+}
+<div>
+  …
+    <p>
+*/
+
+
+/*
+div .special {
+    color: red;
+}
+<div>
+  …
+    <element class="special">
+*/

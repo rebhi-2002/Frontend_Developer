@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS</title>
+    <link rel="stylesheet" href="css/lec 51.css">
+</head>
+
+<body>
+    <div class="flex">
+        <div>1</div>
+        <!--[1]--
+        <div style="width: 300px;">2</div>
+        <!-- container هيبدأ بتوزييع العناصر بطريقة تناسب المساحة الموجودة في ال flex box تقل => ال container الأب , فكل واحد هيوخذ المساحة يلي معطيها اله . أول ما تبدأ المساحة يلي في ال container ما دام في مساحة في ال -->
+        <!-- ( جرب حط ال width => [ 337px ] ) <== عند مرحلة ما هيكونو كلهم قد بعض -->
+        <!-- ///////////////////////////////////////////////////////// -->
+        <!--
+        [ width: 300px; ] => [ فش حاجة بتختلف ونفس الكلام السابق ] <= [ flex-basis: 300px; ] , 
+        flex-basis => لتوزيع حجم العنصر 
+        -->
+        <!-- ///////////////////////////////////////////////////////// -->
+        <!-- flex-basis وبين ال width الاختلافات بين ال -->
+        <!--
+        flex-basis => أيضا height و ال width له علاقة بال
+        style="flex-basis: 300px;" | .flex{flex-direction: column;} => (80 * 300) [ height: 300px; ] [ width: 80px; ] 
+        ---
+        style="width: 300px;" | .flex{flex-direction: column;} => (300 * 58.4)
+        في الصف مش عمود مثل السابق width العنصر الثاني هيكون مآخذ ال 
+        ---
+        : max-width بيحترم ال flex-basis ال
+        flex-basis: 300px;
+        max-width: 200px;
+        ( 200 * 58.4 ) العنصر الثاني هيكون مساحته
+        -->
+        <!--[2]-->
+        <div>2</div>
+        <!--[3]-->
+        <!--<div style="flex: 1 200px;">2</div>-->
+        <!-- flex-grow: 1; => 200px يعني هبدأ من [flex-basis: 200px] عادي جدا , [flex-basis: 200px;] هينمو أكثر منهم كلهم ف أخذ المساحة الباقية كلها 330 مع انو قلتلو ال -->
+        <!--<div style="flex: 0 300px;">2</div>-->
+        <!-- و وزع المساحة 300 زي ما انا عايز grow من غير -->
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+    </div>
+    <!--[4]-->
+    <div class="in">In</div>
+</body>
+
+</html>

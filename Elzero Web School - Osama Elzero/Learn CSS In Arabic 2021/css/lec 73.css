@@ -1,0 +1,100 @@
+/*
+  3D Transform
+  - Backface-Visibility
+  - Transform-Style
+  - Flip Product
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    margin: 40px auto;
+    width: 200px;
+}
+
+.box {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.box .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 30px;
+    color: white;
+}
+
+.box .front {
+    background-color: red;
+}
+
+.box .back {
+    background-color: green;
+}
+
+
+/*  ================================================================  */
+
+.box .face {
+    /*[1]*/
+    backface-visibility: hidden;
+    /* defualt */
+}
+
+.box .back {
+    /*[1]*/
+    transform: rotateY(80deg);
+    /* العنصر هيبين [ backface-visibility: hidden; ] لو لغيت خاصية (90deg) العنصر مش هيبين من بعد ال transform: rotateY(80deg=>119deg); */
+    /* rotateY(180deg); لازم تعمله Flip على شان العنصر ينعمله */
+    /* /*[2]*
+    transform: rotateY(180deg); without backface-visibility: hidden;
+    transform: rotateY(180deg); with backface-visibility: hidden;
+    */
+}
+
+.box {
+    /*[3]*/
+    transform-style: flat;
+    /* defualt value => 3D العنصر يبقى مصفح لكن ما بيحفظش مكانه بال */
+    /*[4]*/
+    transform-style: preserve-3d;
+    /* 3D تستخدم في ال preserve-3d
+    3D ما بتحفظ ال flat لأنه ال */
+    transition: transform 1s;
+}
+
+.box:hover {
+    /*[4]*/
+    transform: rotateY(-180deg);
+}
+
+.container {
+    margin: 40px auto;
+    width: 200px;
+    /*[5]*/
+    perspective: 600px;
+    /* 3D على شان الشاشة تكون قريبة منك */
+}
+
+.box {
+    /*[6]*/
+    transform-origin: right center;
+}
+
+.box:hover {
+    /*[6]*/
+    transform: translateX(-100%) rotateY(-180deg);
+}

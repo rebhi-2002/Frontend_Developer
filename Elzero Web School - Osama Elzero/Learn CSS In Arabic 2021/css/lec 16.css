@@ -1,0 +1,19 @@
+div {
+    width: 150px;
+    height: 150px;
+    background-color: #eee;
+    margin: 20px auto;
+    border-radius: 6px;
+    /*overflow: visible;
+    /* => default => الكلام الزائد عن المحتوى بيظهر*/
+    /*overflow: hidden;
+    /* الكلام الزائد عن المحتوى هيختفي */
+    /*overflow: scroll;
+    /* هتكون موجودة في الحالتين اذا النص كان كثير ومش مبين وكمان هتكون موجودة لو كان النص قليل وملهاش لزمة هين */
+    /*overflow: auto;
+    /* scroll واذا النص مبين ف مش هيحط scroll هين لو النص كثير ومش مبين ف هيحط */
+    /*overflow-x: hidden;
+    /* الرابط هيختفي بس الكلام يلي تحت هيبين */
+    /*overflow-y: hidden;
+    /* الرابط هيبين و الكلام يلي تحت هيختفي */
+}

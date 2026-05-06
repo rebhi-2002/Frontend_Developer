@@ -1,0 +1,14 @@
+.one {
+    background-color: red;
+    opacity: 0.1;
+    /*   شفافية النص مع الصفحة
+    0.1 => 10%
+    opacity: 1; اكثر شي بكون واضح
+    opacity: 0.5;
+    */
+}
+
+.two {
+    /*background-color: red;*/
+    background-color: rgb(255 0 0 / 10%);
+}

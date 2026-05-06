@@ -1,0 +1,25 @@
+// Lec:2
+
+// sassmeister.com
+
+// @for $i from 1 through 50 {
+//   .class-#{$i} {
+//     font-size: 10px + $i;
+//   }
+// }
+
+// .class {
+//   transform: translateX(10px);
+// }
+
+// Lec:3
+
+// Import Clobal Rules
+
+// @import "./sass/layout/global-rules";
+// .scss و underscore (_) مش محتاج تكتب ال
+// use ف الصح إنو احنا نستخدم ال Sass مهملة وهتتشال في الإصدارات الجديدة من ال deprecated إنها + css الموجودة في ال import ممكن تلخبطك مع ال import ال
+@use "./sass/layout/global-rules";
+
+// Import Pages
+@use "./sass/pages/contact";

@@ -1,0 +1,190 @@
+div {
+  /* background-color: #333;
+  color: #fff; */
+  /* ============================================================================ */
+  /* (2) - Padding and Margin For Parent Better Than Child. */
+  /* padding: 0 10px; */
+}
+
+div h3 {
+  /* margin: 0; /* Reset */
+  /* ============================================================================ */
+  /* (1) */
+  /* margin-left: 10px; */
+  /* ============================================================================ */
+  /* (3) - Padding and Margin Left + Right Better Than One Direction. */
+  /* margin-left: 10px;
+  margin-right: 10px; */
+  /* ============================================================================ */
+  /* (4) - HighLight What You Will Edit Soon. */
+  /* Prop: Value; => ex: [left:0;] /* Need Edit In RTL */
+  /* ============================================================================ */
+  /* (5) - Make The Direction Edits In the Same Time. */
+  /* Prop2: Value; */
+  /* ============================================================================ */
+}
+
+.parent {
+}
+
+.parent .child {
+  background-color: #ddd;
+  width: 25%;
+  height: 100px;
+  margin-bottom: 10px;
+  /* ============================================================================ */
+  /* (6)(1) - Use Inline-Block Instead Of Float If You Don't Need Float. */
+  float: left;
+  /* display: inline-block; */
+  /* على شان ما بدي العناصر تنزل لتحت float امتلأ باقي العناصر هتنزل لتحت بس انا محتاج ال width واذا ال (default) بكون في مسافة بعد العنصر */
+}
+
+.parent .tag {
+  background-color: #ddd;
+  height: 30px;
+  margin-bottom: 10px;
+  /* ============================================================================ */
+  /* (6)(2) - Use Inline-Block Instead Of Float If You Don't Need Float. */
+  display: inline-block;
+  /* (direction: rtl) لأنو بوخذ اتجاه ال (float: right) في الموقع العربي هيروح ناحية اليمين من غير */
+}
+
+/* ============================================================================ */
+/* (7) - Consider Word Length When Specify Element Width. */
+.parent span {
+  display: inline-block;
+  background-color: #f00;
+  color: #fff;
+  width: 40px;
+  text-align: center;
+}
+
+/* ============================================================================ */
+/* (9) - Don't Use Element That Need To Change Like Arrows. Use Pseudo Elements. */
+.parent span:after {
+  font-family: "FontAwesome";
+  content: "\f053";
+  color: #333;
+}
+
+/* ============================================================================ */
+/* (10) - Text-Align [ Start | End ] */
+p {
+  /* text-align: right; */
+  text-align: end;
+  text-align: start; /* Default */
+}
+
+/* ============================================================================ */
+/* (11) - Float: [ Inline-Start | Inline-End ] */
+.parent .child {
+  background-color: #ddd;
+  margin-bottom: 10px;
+  width: 24%;
+  margin-left: 1%;
+  height: 100px;
+  /* float: left; */
+  /* float: inline-start; */
+  float: inline-end;
+}
+
+/* ============================================================================ */
+/* (12) - Float Classes [ float-left | float-right ] */
+
+/* Start My Framework */
+
+/* .float-left { float: left } .float-right { float: right } */
+.pull-left {
+  float: left;
+}
+.pull-right {
+  float: right;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* ============================================================================ */
+/* (13) - * Properties You Need To Focus On Part 1 */
+.parent_2 .child_2 {
+  background-color: #ddd;
+  margin: 20px auto;
+  margin-top: 150px;
+  width: 300px;
+  height: 100px;
+  /* [1] Border-Radius */
+  border-radius: 0 20px 20px 0;
+  /* [2] Pseudo Elements */
+  position: relative;
+  /* [3] Border */
+  /* border-left: 4px solid #f00; */
+  border-width: 0 0 0 5px;
+  border-color: #f00;
+  border-style: solid;
+}
+/* [2] Pseudo Elements */
+.parent_2 .child_2::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  /* border-width: 15px; => 15px(green) + 15px(black) = 30px
+  border-color: red green blue black; */
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 15px;
+  border-style: solid;
+  border-color: transparent transparent transparent #ddd;
+}
+
+/* ============================================================================ */
+/* (14) - * Properties You Need To Focus On Part 2 */
+
+.parent_2 .child_2 {
+  /* [1] box-shadow */
+  /* box-shadow: 10px 0 10px #ccc; */
+  /* box-shadow: 0 10px 10px #ccc; */
+  /* [2] Transform: Rotate */
+  /* transform: rotate(20deg); */
+}
+/* [3] Position */
+.parent_2 {
+  /* position: absolute; */ /* position: fixed; */
+  /* left: 20px; */
+  /* top: 20px; */
+}
+
+/* ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| */
+
+/* Codepen */
+
+/* SASS */
+
+/* HTML *|
+<div>Hello This Is Me.</div>
+
+/* CSS *|
+$siteLanguage: English;
+
+$float: left;
+$textAlign: left;
+$paddingValue: 20px;
+
+@if $siteLanguage == Arabic {
+  $float: right;
+  $textAlign: right;
+  div {
+    padding-right: $paddingValue;
+  }
+}
+
+div {
+  float: $float;
+  text-align: $textAlign;
+  background-color: #eee;
+  padding-left: $paddingValue;
+  margin: 50px;
+  width: 300px;
+}
+
+*/

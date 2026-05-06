@@ -1,0 +1,20 @@
+/*
+  Text Overflow
+*/
+
+div {
+    background-color: #ddd;
+    padding: 10px;
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    /* وبعد التصميم الكلام الزيادة padding بضل الكلام لآخر التصميم ملوش دخل بال */
+    text-overflow: ellipsis;
+    /* padding بعمل قطع لعند منطقة معينة لحد ال */
+}
+
+div:hover {
+    overflow: visible;
+    /* بظهر الكلام المقطوع */
+    /* div بال class أو عن طريق ال */
+}

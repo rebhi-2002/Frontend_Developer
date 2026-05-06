@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Book Store</title>
+    <meta name="description" content="This IS Our Book Store" />
+</head>
+
+<body>
+    <!-- ARIA -->
+    <h1>Book Title</h1>
+
+    <h3>Chapter One</h3>
+    <P>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Error amet facilis rerum assumenda iusto nostrum, libero animi consectetur fugiat dolorum cupiditate voluptas reprehenderit quo ipsum ducimus, fugit soluta corporis itaque?
+    </P>
+    <div>
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Blanditiis voluptates vero id in possimus eius ipsum veritatis accusantium praesentium porro illum dolores ullam, at optio error. Vero culpa neque non.
+    </div>
+    <h2>Inside Chapter One</h2>
+    <form action="">
+        <label for="skill1">Skill One</label>
+        <input id="skill1" type="checkbox" checked />
+        <label for="skill2">Skill Two</label>
+        <input id="skill2" type="checkbox" />
+    </form>
+    <hr />
+    <div role="checkbox" aria-checked="true" tabindex="0" aria-labelledby="plan1">Plan One</div>
+    <label id="plan1">Plan One Label</label>
+    <div tabindex="0">Plan Two</div>
+    <div tabindex="0">Plan Three</div>
+</body>
+
+</html>
+
+<!--
+    type="checkbox" => role="checkbox"
+    checked => aria-checked="true"
+    tabindex="0" => tab مفتاح
+    aria-labelledby="plan1"/id="plan1"
+-->

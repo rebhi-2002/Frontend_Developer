@@ -1,0 +1,64 @@
+/*
+
+  CSS Units
+  - px
+  - em => Time
+  - rem => Root Time
+  - percentage
+  - vw => View Port Width = View Port واحد في المية من عرض
+
+  Read
+  - vmin
+  - vh
+
+  1em = 16px This Is Wrong
+
+  Default Font Size For web Page IS 16px
+
+*/
+
+body {
+    /*     [(2)em]     */
+    font-size: 40px;
+}
+
+div {
+    /*     [(1)px][(2)em]     */
+    font-size: 20px;
+    /* [(4)percentage] */
+    font-size: 20%;
+    /*     [(5)vw]     */
+    font-size: 5vw;
+    /* 900 => 1% =>> 9 */
+    /* 5*9=45 */
+    font-size: 45px;
+    /* 
+    View Port Width 
+    View Port Height
+    */
+}
+
+div span {
+    /*font-size: larger;
+    /*font-size: smaller;
+    /*     [(2)em]     */
+    font-size: 2em;
+    /* (تكافئ) => 
+    2em = 2*(20px) = 40px
+    2em = 2*(40px) = 80px */
+    /*     [(3)rem]     */
+    font-size: 2rem;
+    /* 
+    rem =>  بوخذ القيمة html من صفحة ال 
+    <html lang="en" style="font-size: 100px;">
+    2rem = 2(100px) = 200px
+    هتكون 16 لأنه هاد الافتراضي <= Default Font Size For web Page IS 16px  <= html اذا فش قيمة بصفحة ال 
+    font-size: 1.97rem; بنفع كسور */
+    /*     [(4)percentage]     */
+    font-size: 100%;
+    /* 20% وهتكون (div) يعني هيكون مية في المية من مساحة الأبو */
+    /* 
+    font-size: 150%; => يعني %10 من %20 
+    font-size: 175%; => يعني %15 من %20 
+    font-size: 1.33232323em; بنفع كسور */
+}

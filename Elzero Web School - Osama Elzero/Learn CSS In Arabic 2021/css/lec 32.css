@@ -1,0 +1,37 @@
+/*
+ul {
+    display: block;
+    list-style-type: disc;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    padding-inline-start: 40px;
+}
+*/
+
+li {
+    /*  (2)(3)(4)(5)  */
+    background-color: #EEE;
+    margin-bottom: 20px;
+}
+
+ul {
+    /*  (2)  */
+    list-style-position: outside;
+    /* outside => default . li خارج ال bolid ال */
+    /*  (3)  */
+    list-style-position: inside;
+    /* هتكون مع الكلام بالداخل على شان تشمل التنسيق bolid ال (list-style-type: disc;) */
+    /*  (4)  */
+    list-style-image: url("../../Learn\ HTML\ In\ Arabic\ 2021/triplicate.jpg");
+    /*  (5)Shorthand الكود المختصر  */
+    list-style: armenian inside url("../../Learn\ HTML\ In\ Arabic\ 2021/cover-speed-website.png");
+    /* Shorthand for setting 'list-style-type', 'list-style-position' and 'list-style-image' */
+    /* Syntax: <'list-style-type'> || <'list-style-position'> || <'list-style-image'> */
+    /*  (6)  */
+    list-style: none;
+    /* من ناحية الشمال padding 40px هيضل في */
+    padding-left: 0;
+    margin: 0;
+}

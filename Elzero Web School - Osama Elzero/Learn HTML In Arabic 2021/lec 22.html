@@ -1,0 +1,26 @@
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Book Store</title>
+    <meta name="description" content="This IS Our Book Store" />
+</head>
+
+<body>
+    <div>
+        <h1>Book Store</h1>
+        <p>This Is My Book Store, Welcome</p>
+    </div>
+    <audio controls autoplay loop muted> <!-- <audio src=""> ممكن احط ملف الصوت هين زي فكرة الصورة-->
+    <!--    autoplay: بشتغل الصوت لما يفتح الموقع 
+            loop: لما يخلص ملف الصوت يعيد تشغيله تلقائي 
+            muted: صامت -->
+        <source src="018.mp3" type="audio/mpeg"> <!-- Common MIME types <= للصوت المدخل تابع موقع type لمعرفة نوع ال -->
+        <source src=".ogg" type="audio/ogg">
+        <source src=".wav" type="audio/wav">
+        <!-- اخر بيدعم وهو يلي هيشغله source انو لو ما فتج ملف يعني ما بدعمه ببحث عن source فكرة ال -->
+        Your Browser Does Not Support Audio Tags
+    </audio>
+</body>
+
+</html>

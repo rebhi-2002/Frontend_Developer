@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS</title>
+    <link rel="stylesheet" href="css/lec 50.css">
+</head>
+
+<body>
+    <div class="flex">
+        <!--[5]-->
+        <div style="order: 6;">1</div>
+        <!-- order => مسؤولة عن توزييع العناصر مين قبل مين وهكذا -->
+        <div style="order: 5;">2</div>
+        <!--[3]-->
+        <!--<div style="flex-grow: 3;">3</div>-->
+        <!--
+    [ لو في مساحة انو ينمو أكثر منهم ب 3 مرات هينمو ]
+    ( ( 50px تدريجيا لعند ال [width in child] جرب قلل ال ) , container العنصر هينمو أكثر منهم ب 3 مرات ما دام في مساحة بال )
+    [ مش هيكون اله أي تأثير flex-grow ال ( 161px جرب زوده لعند , [width in child] يعني زودت ال ) ولكن لو فش مساحة ]
+        -->
+        <!--[4]-->
+        <!--<div style="flex-shrink: 1;">3</div>-->
+        <div style="flex-shrink: 3; order: 4;">3</div>
+        <!-- 100px لما تقلل كمان على ال 600 هيبطل كل واحد فيهم [ child => 100px ] بال width لعند ما تصل ال 600 هيكون كل واحد 100 لأنه ال (.flex) تبع الأب [ width => 800px ] جرب قلل ال -->
+        <!-- flex-shrink => بحدد الأولوية للعنصر يلي بحصله انكماش على حساب الثانيين يعني مانخلهمش هم ينكموشو لكن العنصر ده هو يلي ينكمش -->
+        <!-- ( width in parent => 288px ) عند ما يصير مساحة العناصر قد بعض جرب حط ال shrink يتوقف عمل ال -->
+        <!-- shrink وواحد ليه الأولوية لل grow يعني واحد ليه الأولوية لل -->
+        <div style="order: 3;">4</div>
+        <div style="order: 9;">5</div>
+        <div style="order: 1;">6</div>
+    </div>
+</body>
+
+</html>

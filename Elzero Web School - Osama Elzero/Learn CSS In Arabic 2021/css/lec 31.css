@@ -1,0 +1,58 @@
+div {
+    padding: 10px;
+    width: 100px;
+    color: #fff;
+    text-align: center;
+    /*  (1)(2)(3)(4)  */
+    position: absolute;
+    /*(1) Z-Index الأول المربع الأحمر وفوقه الأخضر وبعدين الأزرق وهو هاد الترتيب الطبيعي . div هيتراكموا فوق بعض حسب ترتيبهم في ال */
+    /*(3) HTML بخلي كل عنصر ييجي فوق الثاني بناء على الرقم مين أعلى من مين بغض النظر عن الترتيب في ال Z-Index نظام */
+    /*(3) HTML يعني حسب ترتيبهم بال auto(automatic) بمشي على ال z-index في حالة عدم كتابة ترتيب */
+}
+
+.one {
+    background-color: red;
+    /*  (1)(2)  */
+    left: 20px;
+    top: 20px;
+    /*  (2)  */
+    z-index: 3;
+    /*  (3)  */
+    /*z-index: 300;*/
+    /*  (4)  */
+    z-index: 3;
+}
+
+.two {
+    background-color: green;
+    /*  (1)(2)  */
+    left: 15px;
+    top: 15px;
+    /*  (2)  */
+    z-index: 2;
+    /* هيصبح ترتيبهم الأزرق وفوقه الأخضر وفوقه الأحمر */
+    /*z-index: 20;*/
+    /* هيكون المربع الأخضر فوقهم كلهم لأنو أعلى رقم */
+}
+
+.three {
+    background-color: blue;
+    /*  (3)  */
+    /*z-index: 100;*/
+    /*  (4)  */
+    z-index: 3;
+    /* اللون الأزرق بعد الأحمر HTML مين هيظهر فوق ؟ طبعا الأزرق لأنو هيمشي حسب الترتيب بال z-index الأحمر والأزرق نفس قيمة */
+}
+
+
+/*   [z-index معلومات عن] 
+
+    - position ما بشتغل من غير ال z-index طبعا ال 
+    - معين position ما بعتمد على
+
+div { position: relative; }
+.one { background-color: red; top: 77px; z-index: 3; }
+.two { background-color: green; }
+.three { background-color: blue; }
+
+*/

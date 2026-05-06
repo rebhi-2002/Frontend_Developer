@@ -1,0 +1,115 @@
+/*
+  Flexible Box
+  For Parent
+  - display: flex => To Start Flexible Box
+  - flex-direction: row => Default Value
+  - flex-wrap: nowrap => Default Value
+  - flex-flow: [Flex-Direction] + [Flex-Wrap]
+*/
+
+
+/*[1]*
+
+* {box-sizing: border-box;}
+.flex {overflow: hidden; background-color: #eee; width: 600px; padding: 20px; margin: 20px auto;}
+.flex div {background-color: #f00; color: white; float: left; width: 25%; text-align: center; padding: 20px;}
+.float {overflow: hidden; background-color: #eee; width: 600px; padding: 20px; margin: 20px auto;}
+.float div {background-color: #f00; color: white; float: left; width: 25%; text-align: center; padding: 20px;}
+
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+
+/*
+body {
+    /*[3](1)*
+    direction: rtl;
+    /* هيتغير ترتيب الكلام flex في ال *
+    /* على شان يمشي مع الترتيب الجديد (float: right) الى (float: left) مش هيتغير الترتيب لازم تغير اتجاه العنصر من float أما في ال *
+}
+*/
+
+.flex {
+    /*overflow: hidden;*/
+    background-color: #eee;
+    width: 600px;
+    padding: 20px;
+    margin: 20px auto;
+    /*[2]*/
+    display: flex;
+    /* : من غير (display: flex) ال
+    [overflow: hidden]
+    [float: left] */
+    /*[3](1)*/
+    flex-direction: row;
+    /* row: صف */
+    /*[3](2)*/
+    flex-direction: row-reverse;
+    /* يتسخدم في قلب العناصر مع المحافظة على اتجاه الصفحة :row عكس ال */
+    /* على شان تغير الاتجاه (float: right) نفس القصة لازم float في ال */
+    /*[3](3)*/
+    flex-direction: column;
+    /* ينظم العناصر بشكل عمودي */
+    /*[3](4)*/
+    flex-direction: column-reverse;
+    /* [4] => HTML */
+    /*[5](1) + [4]*/
+    flex-wrap: nowrap;
+    /* Default values */
+    /*[5](2) + [4]*/
+    flex-wrap: wrap;
+    /* ( نزلهولي تحت container أي عنصر زيادة عن مساحة ال ) العناصر هتنزل على السطر يلي بعده */
+    /* ( float هينزل لتحت زي ال <= five لما ضفت العنصر الخامس <= flex جرب حطها بال ) العناصر الزيادة هتنزل لتحت */
+    /*[5](3) + [4]*/
+    flex-wrap: wrap-reverse;
+    /* Two العنصر الأخير هيجيبو بالأول . لو ضفت عنصر جديد وين هيكون ؟ فوق رقم */
+    /*[5](4)*/
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* Specifies how flexbox items are placed in the flexbox.
+    Syntax: <'flex-direction'> || <'flex-wrap'> */
+    flex-flow: row wrap;
+    /*[flex-flow: row wrap;]
+    flex-direction: row;
+    flex-wrap: wrap;*/
+}
+
+.flex div {
+    background-color: #f00;
+    color: white;
+    /*float: left;*/
+    width: 25%;
+    text-align: center;
+    padding: 20px;
+}
+
+.float {
+    overflow: hidden;
+    background-color: #eee;
+    width: 600px;
+    padding: 20px;
+    margin: 20px auto;
+}
+
+.float div {
+    background-color: #f00;
+    color: white;
+    float: left;
+    width: 25%;
+    text-align: center;
+    padding: 20px;
+    /*[3](1)*/
+    /*float: right;*/
+}
+
+
+/*
+
+  -1) float و ال overflow يستخدم من غير ال flex ال
+  -2) [direction: rtl]
+  - * هيتغير اتجاه الكلام float لو التنسيق فش فيه
+  - ** (float: right) <= مش هيتغير اتجاه الكلام والحل (float: left) أما لو التنسيق يحتوي على
+  -3)

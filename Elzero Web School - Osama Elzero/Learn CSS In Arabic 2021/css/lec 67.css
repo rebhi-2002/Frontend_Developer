@@ -1,0 +1,45 @@
+/*
+  2D Transform
+  - Translate
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.shape div {
+    width: 90%;
+    height: 90%;
+    background-color: rgb(255 0 0 / 39%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 30px;
+    margin-top: 5%;
+    margin-left: 5%;
+    transition: 0.5s;
+}
+
+
+/*
+
+<!-- translate => Y أو البعد X لتحريك العنصر ناحية البعد -->
+<!-- transform: translate(100px, 0) -->
+<!-- transform: translate(3rem, 0) -->
+<!-- transform: translate(10%, 0) -->
+-----
+<!-- بتقدر تكتب قيمة موجبة ف يتحرك ناحية اليمين أو نسبة سالبة يتحرك ناحية الشمال -->
+<!-- transform: translate(100px, 0) -->
+<!-- transform: translate(-100px, 0) -->
+-----
+<!-- transform: translate(-100px) -->
+<!-- لو ما كتبتهاش مش هايوخذها من القيمة الأولى هيحط مكانها صفر translate القيمة الثانية بال -->
+-----
+<!-- transform: translate(-100px, 100px) -->
+<!-- هيتحرك من فوق -->
+<!-- transform: translate(-100px, -100px) -->
+
+*/

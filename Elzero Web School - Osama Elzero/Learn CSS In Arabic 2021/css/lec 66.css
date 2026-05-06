@@ -1,0 +1,87 @@
+/*
+  2D Transform
+  - Rotate
+  - deg => Degrees
+  - rad => Radians
+  - grad => Gradians
+  - turn => Turn
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.shape>div {
+    width: 90%;
+    height: 90%;
+    background-color: rgb(255 0 0 / 39%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 30px;
+    margin-top: 5%;
+    margin-left: 5%;
+    transition: 0.5s;
+}
+
+.image {
+    overflow: hidden;
+    width: 1300px;
+    height: 720px;
+}
+
+.image img {
+    transition: 0.5s;
+}
+
+.image:hover img {
+    transform: scale(1.3);
+    transform: rotate(10deg);
+    /* [transform: rotate(10deg)] => يعني مش هتتنفذ هتكون مشطوبة بصفحة الويب [transform: scale(1.3)] لل resit هيعمل */
+    /* طيب نعمل ايه على شان نستعملهم مع بعض ؟ */
+    transform: scale(1.3) rotate(5deg);
+    /* هادي الحركة من الحركات الناس بتعملها في المواقع كثير وممكن تقلل الشفافية شوية */
+    opacity: 0.6;
+}
+
+
+/*
+
+<!-- transform: rotate(0deg); => default -->
+-----
+<!-- [transform: rotate( 0deg => 90deg );]  زود تدريجيا من 0 الى 90 -->
+<!-- X العنصر بيلف حولين البعد الأفقي -->
+<!-- هيكون زاوية قائمة deg 90 عند -->
+<!-- 180deg => العنصر بينقلب الناحية التانية -->
+<!-- 360deg => العنصر لف حولين نفسه لفة كاملة -->
+-----
+<!-- 360deg = 6.28rad = 400grad = 1turn -->
+<!-- transform: rotate(6.28rad); -->
+<!-- transform: rotate(400grad); -->
+<!-- transform: rotate(1turn); -->
+-----
+<!-- لو عايز نص لفة -->
+<!-- transform: rotate(0.5turn); -->
+<!-- لو عايز ربع لفة -->
+<!-- transform: rotate(0.25turn); -->
+<!-- لو عايز لفة إلا ربع -->
+<!-- transform: rotate(0.75turn); -->
+-----
+<!-- transform: rotate(2turn); -->
+<!-- هيلف حولين نفسه لفتين -->
+-----
+<!-- Degrees <= deg أكثر شي يستخدم ال -->
+<!-- لو عايز نص لفة -->
+<!-- transform: rotate(180dge); -->
+-----
+<!-- العنصر بقى لو كتبت أنا قيمة سالبة يا ترى هيحصل ايه ؟ إلي هيحصل ببساطة شديدة جدا انو هيلف الناحية التانية -->
+<!-- transform: rotate( 0deg => -72deg ); => بيلف المرة دي الناحية التانية -->
+<!-- transform: rotate( 0deg => 52deg ); => قيمة موجبة بيلف طبعا ناحية اليمين -->
+-----
+<!-- -: مع بعض scale و ال rotate استخدامات ال -->
+<!-- transform: scale(1.3) rotate(5deg); -->
+
+*/

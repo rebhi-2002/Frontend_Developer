@@ -1,0 +1,88 @@
+/*
+  var(Custom Property, FallBack Value)
+*/
+
+/* ================================================== *|
+
+body {
+  /* color: #f00; *|
+  /* color: #00f; *|
+  --main-color: #080;
+  --alt-color: #00f;
+}
+
+p {
+  font-size: 30px;
+  /* color: var(--alt-color); *|
+  /* color: var(--test-color, orange); *|
+  color: var(--alt-color, orange);
+}
+
+div {
+  font-size: 20px;
+  color: var(--main-color);
+}
+
+/* ================================================== *|
+
+
+body {
+}
+
+p {
+  font-size: 30px;
+  color: var(--main-color);
+}
+
+div {
+  font-size: 20px;
+  --main-color: #080;
+  --alt-color: #00f;
+}
+
+div span {
+  color: var(--main-color);
+}
+
+/* ================================================== *|
+
+:root {
+  --main-color: #080;
+  --alt-color: #00f;
+}
+
+body {
+}
+
+p {
+  font-size: 30px;
+  color: var(--main-color);
+}
+
+div {
+  font-size: 20px;
+}
+
+div span {
+  color: var(--main-color);
+}
+
+/* ================================================== */
+
+/* <html lang="en" style="--main-color: #080"> */
+
+body {
+}
+
+p {
+  font-size: 30px;
+  color: var(--main-color);
+}
+
+div {
+  font-size: 20px;
+}
+
+div span {
+  color: var(--main-color);
+}

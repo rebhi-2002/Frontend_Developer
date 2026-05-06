@@ -1,0 +1,219 @@
+/*
+  Animation
+  - Direction 
+  - Delay
+  - Fill-Mode
+  - Play-State 
+  - Shorthand
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+div {
+    width: 100px;
+    height: 100px;
+    background-color: #e8e3e3;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -50px;
+    margin-top: -50px;
+    border-radius: 50%;
+    border: 5px solid #E91E63;
+    border-left-color: transparent;
+    animation-name: spin;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    /* ================ [ Direction الجزء الأول ] ================ */
+    /*[1](1)*/
+    animation-direction: reverse;
+    /* 0 deg لعند deg 360 هتبدأ بالعكس هتلف من */
+    /* default value => animation-direction: normal */
+    /*[1](2)*/
+    animation-direction: alternate;
+    /* هيمشي لقدام وبعدين لورا animation ال */
+    /*[1](3)*/
+    animation-direction: alternate-reverse;
+    /* بيمشي لورا بالأول وبعدين لقدام animation ال */
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ================ [ Delay الجزء الثاني ] ================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+div {
+    width: 100px;
+    height: 100px;
+    background-color: #e8e3e3;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -50px;
+    margin-top: -50px;
+    animation-name: coloring;
+    animation-duration: 5s;
+    animation-iteration-count: 1;
+    animation-timing-function: linear;
+    /*[1](1)*/
+    animation-direction: normal;
+    /* red => blue => black */
+    /*[1](2)*/
+    animation-direction: reverse;
+    /* black => blue => red */
+    /*[2](1)*/
+    animation-delay: 2s;
+    /* ثانيتين قبل ما هو يبدأ animation بقعد أستنى ال */
+    /*[2](2)*/
+    animation-delay: -2s;
+    /* بقدم ثانيتين */
+}
+
+@keyframes coloring {
+    0% {
+        background-color: red;
+    }
+    50% {
+        background-color: blue;
+    }
+    100% {
+        background-color: black;
+    }
+}
+
+
+/* ================ [ Fill-Mode الجزء الثالث ] ================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+div {
+    width: 100px;
+    height: 100px;
+    background-color: #e8e3e3;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -50px;
+    margin-top: -50px;
+    animation-name: coloring;
+    animation-duration: 5s;
+    /*[1](1)*/
+    animation-fill-mode: forwards;
+    /* عندنا @keyframes تبعه من آخر style بتخلي العنصر يآخذ ال <= animation-fill-mode */
+    /* animation-fill-mode: forwards; => red then blue then stell black */
+    /* [background-color: #e8e3e3] أحمر وبعدين أزرق وبعدين أسود وبعدين هيرجع زي قبل لهاد اللون: [animation-fill-mode: forwards] لو فش */
+    /* default value => animation-fill-mode: none */
+    /*[1](2)*/
+    animation-fill-mode: backwards;
+    /* [background-color: #e8e3e3] طبعا مش هيكون اللون الأحمر , هيكون هاد اللون @keyframes تبع أول style بياخذ ال */
+    /*[1](3)*/
+    animation-fill-mode: both;
+    /* اللون الأسود */
+    /*[1](4)*/
+    animation-fill-mode: both;
+    animation-direction: reverse;
+    /* اللون الأحمر */
+}
+
+@keyframes coloring {
+    0% {
+        background-color: red;
+    }
+    50% {
+        background-color: blue;
+    }
+    100% {
+        background-color: black;
+    }
+}
+
+
+/* ================ [ Fill-Mode الجزء الرابع ] ================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+div {
+    width: 100px;
+    height: 100px;
+    background-color: #e8e3e3;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -50px;
+    margin-top: -50px;
+    animation-name: coloring;
+    animation-duration: 6s;
+    animation-Play-State: running;
+    /* default value => animation-Play-State: running 
+    الاستخدام: animation لما أحط الفأرة على حاجة أوقف ال */
+    /*
+    Shorthand property combines six of the animation properties into a single property.
+    Syntax: <single-animation>#
+    */
+    animation: coloring 3s linear 2s infinite reverse;
+    /* [animation: coloring 3s linear 2s infinite reverse;]
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse;
+    animation-fill-mode: none;
+    animation-play-state: running;
+    animation-name: coloring; */
+    /* animation-timing-function: cubic-bezier(0.15, 1,24, 1, 1) => لو حابب تتطور شوية (cubic-bezier) إقرأ عنها */
+    animation: name duration timing-function delay iteration-count direction fill-mode;
+}
+
+div:hover {
+    animation-Play-State: paused;
+}
+
+@keyframes coloring {
+    0% {
+        background-color: red;
+    }
+    50% {
+        background-color: blue;
+    }
+    100% {
+        background-color: black;
+    }
+}

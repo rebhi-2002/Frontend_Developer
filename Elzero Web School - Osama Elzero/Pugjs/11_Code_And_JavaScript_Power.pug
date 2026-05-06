@@ -1,0 +1,66 @@
+//- - var className = 'font'
+//- include includes/myvars.pug
+include includes/myvars
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='description', content='Learn PugJs')
+    title My Resume
+    include includes/styles.pug
+  body
+    div(class='main-container', id='main')
+      h2(class='main-title') My Skills
+      //-
+        Testing Comments
+        Second Line Comment
+      //- &lt;div&gt;
+      //- (&lt;) less than “<” div (&gt;) greater than “>”
+      ul(class='skill-list')
+        // li(class='testing ' + className) PHP => <li class="testing undefined">PHP</li>
+        //- => className: undefined
+        li PHP
+        li MySQL
+        li Sass
+        li PugJs
+      //- - var className = 'font'
+      div(class=className) Parent Div
+      div(class='parent') Parent Div
+        div(class='child className') Child Div
+        div(class='child ' + className) Child Div
+      div This <strong>Tag</strong> Will Not Appear
+      // Buffered Code ¶
+      div= 'This <strong>Tag</strong> Will Not Appear'
+      // Unescaped Buffered Code ¶
+      div!= 'This <strong>Tag</strong> Will Not Appear'
+      p#main I Love <b>PugJs</b> And <b>Sass</b>
+      p.main
+        | I Love 
+        b PugJs
+        |  And 
+        b Sass
+      |
+      |
+      .
+        This Text Belong To Main Div
+    form
+      h2.contact-title Contact Me
+      input(
+        class='f-c',
+        type='text',
+        name='user',
+        style={'background-color': 'blue'}
+      )
+      input(
+        class='f-c',
+        type='email',
+        name='email'
+      )
+      input(
+        class='f-c',
+        type='text',
+        name='subj'
+      )
+      button Send
+      button Reset
+    include includes/scripts.pug

@@ -1,0 +1,66 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <!-- ul.tabs-choose>li*4{$} -->
+      <ul class="tabs-choose">
+        <li
+          @click="activeTab = '1'"
+          :class="[activeTab === '1' ? 'active' : '']"
+        >
+          Tab One
+        </li>
+        <li
+          @click="activeTab = '2'"
+          :class="[activeTab === '2' ? 'active' : '']"
+        >
+          Tab Two
+        </li>
+        <li
+          @click="activeTab = '3'"
+          :class="[activeTab === '3' ? 'active' : '']"
+        >
+          Tab Three
+        </li>
+        <li
+          @click="activeTab = '4'"
+          :class="[activeTab === '4' ? 'active' : '']"
+        >
+          Tab Four
+        </li>
+      </ul>
+      <!-- .tabs-content>.content-one*4 -->
+      <div class="tabs-content">
+        <div class="content-one" v-if="activeTab === '1'">Content One</div>
+        <div class="content-two" v-if="activeTab === '2'">Content Two</div>
+        <div class="content-three" v-if="activeTab === '3'">Content Three</div>
+        <div class="content-four" v-if="activeTab === '4'">Content Four</div>
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          activeTab: "1",
+        },
+      });
+    </script>
+  </body>
+</html>

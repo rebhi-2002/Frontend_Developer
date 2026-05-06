@@ -1,0 +1,157 @@
+/*
+  CSS Selectors
+  - *
+  - Element => [p, div, h2]
+  - Element OtherElement => div p
+  - .class-name
+  - #id-name
+  - .parent .child
+  - .class-one.class-two
+  - .class-name div, .class-name p
+  - Element.class-name
+  - .parent > .child => Direct Child 
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/*(1)
+div p {}
+---
+<div>
+  …
+    <p>
+*/
+
+
+/*(2)
+.class-name {}
+---
+<element class="class-name">
+*/
+
+
+/*(3)
+#id-name {}
+---
+<element id="id-name">
+*/
+
+
+/*(4)
+.parent .child {}
+---
+<element class="parent">
+  …
+    <element class="child">
+*/
+
+
+/*(5-1)
+.class-one.class-two{}
+---[no space]
+<element class="class-one class-two">
+الكلاس الأول والثاني مع بعض (جمع كلاسين في عنصر)
+*/
+
+
+/*(5-2)
+.class-one .class-two{}
+---[with space]
+<element class="class-one">
+  …
+    <element class="class-two">
+الكلاس الثاني يلي بداخل الكلاس الأول
+*/
+
+
+/*(6-1)
+.class-name div{}
+---
+<element class="class-name">
+  …
+    <div>
+*/
+
+
+/*(6-2)
+.class-name div{}, 
+.class-name p{}
+---
+<element class="class-name">
+  …
+    <div>
+<element class="class-name">
+  …
+    <p>
+*/
+
+
+/*(7-1)
+p.class-name{}
+---
+<p class="class-name">
+1- paragraph لازم يكون في 
+2- class لازم يكون في
+*/
+
+
+/*(7-2)
+.class-name{}
+---
+حاجة لأي حاجة في الدنيا
+<Element class="class-name">
+*/
+
+
+/*(8)
+.parent > .child{}
+---
+<element class="parent">
+  <element class="child">
+*/
+
+
+/*---[1]---*/
+
+.parent .child {
+    color: red;
+    /*
+<element class="parent">
+  …
+    <element class="child">
+*/
+}
+
+
+/*---[2]---*/
+
+.parent>.child {
+    color: red;
+    /*  هين ببحث على الإبن المباشر ف على شان هيك مش هيزبط يتلون للأحمر *
+<element class="parent">
+  <element class="child">
+*/
+}
+
+
+/*  <!--[2-1]-->
+    <div class="parent">
+        <div class="child">Child</div>
+        <div>
+            <div></div>
+        </div>
+        <h2>
+            <span></span>
+        </h2>
+        <p></p>
+        <div></div>
+    </div>
+*/

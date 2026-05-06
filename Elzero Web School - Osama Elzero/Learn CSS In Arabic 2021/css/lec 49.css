@@ -1,0 +1,65 @@
+/*
+  Flexible Box
+  For Parent
+  - display: flex => To Start Flexible Box
+  - flex-direction: row => Default Value
+  - flex-wrap: nowrap => Default Value
+  - flex-flow: [Flex-Direction] + [Flex-Wrap]
+  ---
+  - justify-content: flex-start => Default Value
+  - align-items: stretch => Default Value
+  - align-content: stretch => Default Value
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+.flex {
+    background-color: #eee;
+    width: 600px;
+    height: 400px;
+    padding: 20px;
+    margin: 20px auto;
+    display: flex;
+    flex-wrap: wrap;
+    /*[1]*/
+    /* align-items: => content يلي داخل ال -items- خاصة بال */
+    /*  align-content: => كلها content هين بخاطب ال */
+    align-items: flex-start;
+    /* يلي هو فيه container تبع ال ( height: 400px ) المسافة يلي بينهم على قد ال */
+    /* align-items: center;
+    align-items: flex-end; */
+    /*[2]*/
+    /* [ align-items: ] => . كله يحطه بالنص , يعني بتعامل مع المحتوى كامل content كله يحطه بالأول , أو ال content كله يحطه بالآخر , أو ال content طبعا في فرق شاسع انو يوخذ ال */
+    /*[2](1)*/
+    align-items: flex-end;
+    align-content: flex-end;
+    /* المحتوى كله صار تحت */
+    /*[2](2)*/
+    align-items: flex-start;
+    align-content: flex-start;
+    /* كله في الأول خالص content أخذ ال */
+    /*[2](3)*/
+    align-content: space-between;
+    /* مش بين العناصر زي ما كنا نعمل سابقا , واحد في الأول خالص وواحد في الأخر خالص content بعمل مسافة بين ال */
+    /* ... تحت خالص  . أوposition الصف الأول هتخليه فوق خالص والصف الثاني هتعمله بال position ممكن تنعمل بال */
+    /* .flex تحت خالص بالجزء الأب ده position الصف الأول تسيبه بمكانه الطبيعي . والصف الثاني تعمله بال */
+    /*[2](4)*/
+    align-content: space-around;
+    /* هيعمل مسافة قبلهم وبعدهم */
+    /*[2](5)*/
+    align-content: space-evenly;
+    /* مسافات بينهم وقبلهم وبعدهم */
+    /* ده content يعني نفس الي كنت تعمله بين العناصر بقيت تعمله بين ال */
+    /*[2](6)*/
+    align-content: stretch;
+}
+
+.flex div {
+    background-color: #f00;
+    color: white;
+    width: calc(100% /3);
+    text-align: center;
+    padding: 20px;
+}

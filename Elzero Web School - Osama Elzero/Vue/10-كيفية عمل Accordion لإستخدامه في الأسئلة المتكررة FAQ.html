@@ -1,0 +1,71 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <div class="question-box" v-for="question in questions">
+        <!-- <h3>{{ question.title }}</h3> -->
+        <h3
+          @click="question.open = !question.open"
+          v-text="question.title"
+        ></h3>
+        <!-- <div class="question-reply" v-if="question.open"> -->
+        <div class="question-reply" v-show="question.open">
+          <p>{{ question.reply }}</p>
+        </div>
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var questions = {
+        "Question One": {
+          open: true,
+          title: "One: What Happen When Bla Bla bla?",
+          reply: "You Can Do What You Want",
+        },
+        "Question Two": {
+          open: false,
+          title: "Two: What Happen When Bla Bla bla?",
+          reply: "You Can Do What You Want",
+        },
+        "Question Three": {
+          open: false,
+          title: "Three: What Happen When Bla Bla bla?",
+          reply: "You Can Do What You Want",
+        },
+        "Question Four": {
+          open: false,
+          title: "Four: What Happen When Bla Bla bla?",
+          reply: "You Can Do What You Want",
+        },
+        "Question Five": {
+          open: false,
+          title: "Five: What Happen When Bla Bla bla?",
+          reply: "You Can Do What You Want",
+        },
+      };
+
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          questions: questions,
+        },
+      });
+    </script>
+  </body>
+</html>

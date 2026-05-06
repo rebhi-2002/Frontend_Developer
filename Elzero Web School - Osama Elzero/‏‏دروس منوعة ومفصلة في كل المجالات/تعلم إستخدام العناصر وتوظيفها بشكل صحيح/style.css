@@ -1,0 +1,22 @@
+div {
+  float: left;
+  width: 32%;
+}
+/* ---------------------------------------------------------------- */
+/* Wrong Use */
+.heading {
+  font-weight: bold;
+  font-size: 30px;
+  display: block;
+}
+.paragraph {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+/* ---------------------------------------------------------------- */
+h2 {
+  color: #f00;
+}
+h2 span {
+  color: #00f;
+}

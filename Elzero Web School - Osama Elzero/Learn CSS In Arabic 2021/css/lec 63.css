@@ -1,0 +1,61 @@
+/*
+  Grid
+  Parent
+  - display: grid | inline-grid
+  - grid-template-columns => [Number Of columns In] => [px, %, Auto, Fraction, Repeat(), Mix]
+  - grid-template-rows => [Number Of Rows Height In] => [px, %, Auto, Fraction, Repeat(), Mix]
+  - gap: [Row Gap] [Column Gap]
+  - justify-content
+  - align-content
+  - grid-template-areas
+  Child
+  - grid-column: [Grid Column Start] [Grid Column End]
+  - grid-row: [Grid Row Start] [Grid Row End]
+  - grid-areas: [Grid Row Start] [Grid Column Start] [Grid Row End] [Grid Column End]
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.parent {
+    margin: 20px auto;
+    height: 500px;
+    background-color: #eee;
+    display: grid;
+    /*grid-template-columns: auto auto auto;*/
+    /*grid-template-columns: auto repeat(2, 1fr);*/
+    grid-template-columns: minmax(200px, 600px) repeat(2, 1fr);
+    /* minmax() => minimum value , maximum value */
+    /* minmax(200px, 600px) : [ repeat(2, 1fr) ] أكثر شي والمساحة يلي بتزيد هيوخذها px 600 أقل شي 200 واذا في مساحة يتمدد هيتمدد */
+    grid-template-columns: minmax(200px, 600px) repeat(2, 500px);
+    /* [minmax(200px, 600px)] والمساحة يلي بتزيد لل [repeat(2, 500px)] هين الأولوية لل */
+    grid-template-columns: repeat(7, 200px);
+    /* (هيكون في مساحة فاضية (اللون السكني zoom لو زودت ال . px 200 هيحط سبع أعمدة كل عنصر */
+    grid-template-columns: repeat(auto-fill, 200px);
+    /* auto-fill => .يا ترى هيحط كم عمود ؟ هيحط سبعة px 200 تبعها width وقلتله املالي صفحة الويب أعمدة ال px 1400 مثلا لو أنا عامل المساحة (zoom على حسب المساحة الموجودة (جرب غير بال automatic يملأ المساحة */
+    /* .(zoom) ؟ هيحط 8 أعمدة . طيب لو قللت ؟ هيقلل  بناء على الشاشة يلي انت فيها zoom طيب لو أنت عديت ال 1400 وخليتها 1600 بال */
+    /* بس برضو عندي مساحة فاضية (اللون السكني) px مثلا: لو عندي مساحة الزووم 950 هيكون عندي أربع أعمدة كل واحد 200 */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    /*  minmax(200px, 1fr) => هيبدأ من 200 ولو في مساحة زيادة عن 200 هيوخذها */
+    /* , 1fr ف راح موزع ال 950 على الأربع عناصر على شان قلتله هيبدأ من 200 وهينتهي عند  total=950 وأنت قلتله هيبدأ من 200 وهو بدأ من 200 بس لقى ال [ parent => width: 950px ] على فرض ال */
+    /* 1fr بالزبط زي لكنك بتقله 4 أعمدة وزعهم */
+    /* على شان المشروع يكون متجاوب على جميع الأجهزة وما تسيبش مساحة فاضية */
+    /* ( هيكونو سطرين جنب بعض , تنزل عن 400 بس بكسل يعني 399 هيصيرو سطر ل واحد لأنو بكفيش ( لأنك قلتله كل عنصر 200 [zoom : 400px] جرب حط ال */
+    /* 
+    repeat(auto-fit, 1ch) => ابحث عنهم
+    --- 
+    auto-fit => auto-fill مختلفة عن
+    ch => character => تبع الكلمة character وحدة قياس , ممكن تقله بدي أضيف عمود على حسب عدد ال
+    */
+}
+
+.parent div {
+    background-color: red;
+    color: white;
+    padding: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}

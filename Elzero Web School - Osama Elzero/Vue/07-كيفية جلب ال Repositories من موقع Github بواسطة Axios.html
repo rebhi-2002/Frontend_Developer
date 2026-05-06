@@ -1,0 +1,62 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <input type="text" v-model="username" />
+      <button @click="getRepos">Get Repos</button>
+      <div v-for="repo in repos">
+        <h4>{{ repo.name }}</h4>
+        <!-- https://api.github.com/users/rebhi-2002/repos -->
+        <p>{{ repo.description }}</p>
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <!-- axios - Libraries - cdnjs - The #1 free and open source CDN  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.4.0/axios.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          username: null,
+          repos: null,
+        },
+        methods: {
+          getRepos: function () {
+            /*
+              [1] Get Data From API
+              [2] Return The Response
+              [3] Catch Error
+            */
+            return (
+              axios
+                // .get("https://api.github.com/users/" + this.username + "/repos")
+                .get(`https://api.github.com/users/${this.username}/repos`)
+                .then((response) => {
+                  this.repos = response.data;
+                })
+                .catch((error) => {
+                  console.log(error);
+                })
+            );
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

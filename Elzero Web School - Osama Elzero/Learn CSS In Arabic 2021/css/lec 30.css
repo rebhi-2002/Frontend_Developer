@@ -1,0 +1,88 @@
+/*
+  Position
+  - Static => Default
+  - Relative
+  - Absolute
+  - Fixed
+  - Sticky
+*/
+
+body {
+    /*    (6)(7)(8)    */
+    min-height: 5000px;
+    /*(6) هيضل المربع الأحمر بمكانه scroll لما أنزل بال */
+    /*(7) هيضل المربع الأحمر ماشي معك بالشاشة scroll لما أنزل بال */
+    /*(7) يستخدم ك زر لما أكون بآخر الصفحة واضغط عليه يطلعني لفوق */
+}
+
+div {
+    /*    (8)    */
+    background-color: red;
+    color: white;
+    padding: 10px;
+    position: sticky;
+    top: 20px;
+    /* تستخدم لما يكون عندي محتوى ولينكات , بحيث لما أنزل , اللينكات تنزل لتحت وبضل المحتوى فوق بنفس الوقت */
+    /* بيضل معاك Sticky Scroll بس عند ما ييجي بمنطقة معينة( 20 بكسل) بيحصل ال Fixed نفس ال */
+}
+
+div {
+    /*  ((1)(2)(3)(4)(5)(6)(7))  */
+    color: white;
+    width: 100px;
+    padding: 10px;
+}
+
+.one {
+    background-color: red;
+    /*    (1)    */
+    position: static;
+    top: 10px;
+    /*    (2)    */
+    position: relative;
+    /* العنصر يتحرك بناء على نفسه */
+    top: 10px;
+    left: 10px;
+    bottom: 10px;
+    /* من تحت والعنصر هيطلع لفوق pxهيحط 10 */
+    /*    (3)    */
+    position: absolute;
+    /* workflow العنصر هيكون فوق الثاني لانه طلع من ال */
+    /*    (4)    */
+    position: absolute;
+    left: 20px;
+    bottom: 0px;
+    /* هينزل أخر الصفحة على اليسار*/
+    /*    (4)**    */
+    right: 0px;
+    bottom: 0px;
+    /* هينزل أخر الصفحة على اليمين */
+    /* (الصفحة) يتحرك بناء على الأب تبعه */
+    /*    (5)(6)    */
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    /*(5) هيكون بآخر الصفحة البيضة على اليمين (<body>) هيروح عند أول أب يلاقيه وهو ال (.parent {}) من ال (position: relative;) ولما أزيل خاصية (Div لأنه داخل ال) هيكون عند آخر اليمين بالمربع الأزرق وهو الأب تبعه */
+    /*    (7)    */
+    position: fixed;
+    bottom: 0px;
+    right: 0px;
+}
+
+.two {
+    background-color: green;
+    /*    (3)    */
+    margin: 144px;
+    /* العناصر هيمشو مع بعض */
+    /*    (4)**    */
+    position: absolute;
+    margin: 10px;
+}
+
+.parent {
+    /*    (5)    */
+    width: 500px;
+    height: 300px;
+    background-color: blue;
+    position: relative;
+}

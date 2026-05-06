@@ -1,0 +1,44 @@
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Book Store</title>
+    <meta name="description" content="This IS Our Book Store" />
+</head>
+
+<body>
+    <div>
+        <h1>Book Store</h1>
+        <p>This Is My Book Store, Welcome</p>
+    </div>
+    <form action="" method="get">
+        <!--method=> get,post: get=>  البيانات بتظهر في رابط الصفحة في الأعلى عند ارسال البيانات . post=> ما بتظهر -->
+        <!--
+            get: file:///D:/%D9%85%D8%AC%D9%84%D8%AF%20%D8%AC%D8%AF%D9%8A%D8%AF/Learn%20HTML%20In%20Arabic%202021/lec%2026.html?user=osama&Subject=elec&pass=123123&mail=o%40nn.sa
+            post: file:///D:/%D9%85%D8%AC%D9%84%D8%AF%20%D8%AC%D8%AF%D9%8A%D8%AF/Learn%20HTML%20In%20Arabic%202021/lec%2026.html
+        -->
+        <div>
+            <label>Username</label>
+            <input type="text" required placeholder="Username" name="user">
+            <!--name: هيبين في رابط المتصفح-->
+        </div>
+        <br>
+        <div>
+            <label>Subject</label>
+            <input type="text" name="Subject">
+        </div>
+        <br>
+        <div>
+            <label>Password</label>
+            <input type="password" required placeholder="Write A Complex Password" name="pass">
+        </div>
+        <br>
+        <div>
+            <label>Email</label>
+            <input type="email" required placeholder="Write A Valid Email" value="o@nn.sa" name="mail">
+        </div>
+        <input type="submit" value="Save">
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+/*
+  Flexible Box
+  For Parent
+  - display: flex => To Start Flexible Box
+  - flex-direction: row => Default Value
+  - flex-wrap: nowrap => Default Value
+  - flex-flow: [Flex-Direction] + [Flex-Wrap]
+  ---
+  - justify-content: flex-start => Default Value
+  - align-items: stretch => Default Value
+  - align-content: stretch => Default Value
+  For Child
+  - flex-grow: 0 => Default Value
+  - flex-shrink: 1 => Default Value
+  - order: 0 => Default Value
+  - flex-basic: auto => Default Value 
+  - flex: [Flex Grow] [Flex Shrink] [Flex Basis] 0 1 Auto
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+.flex {
+    background-color: #eee;
+    width: 800px;
+    padding: 20px;
+    margin: 20px auto;
+    display: flex;
+    /*[4*] +[4]*/
+    display: inline-flex;
+}
+
+.flex div {
+    background-color: #f00;
+    color: white;
+    width: 80px;
+    text-align: center;
+    padding: 20px;
+    margin-right: 5px;
+    /*[2] => Examples */
+    /*
+    Specifies the components of a flexible length: the flex grow factor and flex shrink factor, and the flex basis.
+    Syntax: none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> ]
+    */
+    flex: 200px;
+    /*[flex: 200px;]
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;*/
+    /* ( flex-grow , flex-shrink ) => px بنفعش يكونو بال */
+    flex: 20%;
+    /*[flex: 20%;]
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 20%;*/
+    /* ( flex-grow , flex-shrink ) => [ flex-grow: 20%; || flex-shrink: 20%; ] لأنه بينفعش تقله basis نفس الموضوع بالزبط ال 20% هيروح حاططها بال */
+    flex: 1;
+    /*[flex: 1;]
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;*/
+    /* ( flex-basis: 0% ) => [flex-basis: 1;] لأنه بنفعش تقله */
+    flex: 1 200px;
+    /*[flex: 1 200px;]
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;*/
+    /* [ flex-grow: 1; ] [ flex-shrink: 200px; ]  <= طبعا بنفعش تقله  */
+    /* Default Value بعطيها ال [flex-shrink] و ال [flex-grow] ف بعطي قيمة ال 1 لل */
+    flex: 0 200px;
+    /*[flex: 0 200px;]
+    flex-grow: 0;
+    flex-shrink: 1;
+    flex-basis: 200px;*/
+}
+
+.in {
+    /*[4]*/
+    display: inline-block;
+    /* /*[4*]* <= جاي تحت , على شان ييجي جنبه In العنصر */
+}

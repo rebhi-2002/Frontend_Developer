@@ -1,0 +1,152 @@
+/*
+  CSS Selectors
+  - *
+  - Element => [p, div, h2]
+  - Element OtherElement => div p
+  - .class-name
+  - #id-name
+  - .parent .child
+  - .class-one.class-two
+  - .class-name div, .class-name p
+  - Element.class-name
+  - .parent > .child => Direct Child 
+  ============
+  == Part 2 ==
+  ============
+  - Element + Other Element => [div + p]
+  - Element ~ Other Elements => [p ~ div]
+  - [Attribute]
+  - Element[Attribute]
+  - [Attribute=Value]
+  - Element[Attribute=Value] => input[type="search"] / input[type="submit"]
+  - [Attribute~=Value] => Contains A Word
+  - [Attribute*=Value] => Contains A String
+  - [Attribute^=Value] => Start With String
+  ============
+  == Part 3 ==
+  ============
+  - :first-child
+  - :last-child
+  - :first-of-type
+  - :last-of-type
+  - :only-child
+  - :only-of-type
+  ============
+  == Part 4 ==
+  ============
+  - :not(Selectors)
+  - :nth-child(n)
+  - :nth-lats-child(n)
+  - :nth-of-type(n)
+  - :nth-last-of-type(n)
+  ============
+  == Part 5 ==
+  ============
+  - :root
+  - :checked
+  - :empty
+  - :disabled
+  - :required
+  - :before
+  - :after
+  - :first-letter
+  - :first-line
+  - :hover
+  - :focus
+  - ::selection
+  - ::placeholder
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/*:root{ HTML TAG لو بدي أصل لل }*/
+
+input[type="checkbox"]:checked+label {
+    /*
+    <input type="checkbox" :checked>
+    <label>
+    */
+    color: red;
+}
+
+div:empty {
+    /*<div :empty>*/
+    /* أي عنصر فاضي */
+    background-color: red;
+    width: 200px;
+    height: 200px;
+    /*
+    <div>One</div>
+    <div></div>
+    ---
+    ف راح منسقلي إياه empty ف ينطبق عليه empty أما الثاني (element) ما حصلش فيه أي حاجة لأنو فيه كلام div أول 
+    ---
+    بنستعمل الكلام ده فين ؟ =>
+    كويس جدا للنقطة دي empty ممكن يكون عندك خليه في جدول ... أي حاجة من الحاجات دي محتاج تبينها لسبب ما ... تعمل فيها أي حاجة ال
+    */
+}
+
+input:disabled {
+    color: red;
+    opacity: .2;
+    /*
+    <input type="text" disabled value="Disabled" />
+    */
+    /* class بدل ما تحط عليه */
+}
+
+input:required+span {
+    color: red;
+    /*
+    <span>*</span>
+    */
+    /* يلي بعده إعملي فيها نجمة ولونها باللون الأحمر span بتقله ال required لو لقيت الحقل required دي فاضي . ف ممكن أقله الحقول ال span ال span وفي بعدها required عندي */
+    /* دي span أعمل ال before & after فاضية وبال span ممكن أسيب ال */
+}
+
+input:required+span::before {
+    content: "*";
+    color: red;
+    /* CSS حقل مطلوب إدخاله , حقل إجباري بال */
+    /*
+    <div>
+      <input type="text" placeholder="Testing Required" required />
+      <span></span>
+    </div>
+    <div>
+      <input type="text" placeholder="Testing Not Required" />
+      <span></span>
+    </div>
+    */
+}
+
+input:focus {
+    border: 2px solid red;
+    /* text-field إضغط على مربع ال */
+    /* لون غريب وعجيب إحنا بنجرب الفكرة ليس الإ */
+    /*outline: 2px solid red;*/
+}
+
+div::selection {
+    background-color: black;
+    color: white;
+    /* one حدد كلمة */
+    /* label <= div جرب بدل ال */
+}
+
+::placeholder {
+    /* (؟)::placeholder : ما حدد يعني في كل الحقول */
+    color: red;
+    /* :بتاع الحقل. 2) أو الحقل يلي أنت عايزه class عايز حقل معين , 1) بتكتب ال */
+    /* .class::placeholder {color: red;} */
+    /* input[type=""]::placeholder {color: red;} */
+    /* placeholder: [ text-field ] يلي حاطه في الحقول placeholder بغير لون ال */
+}

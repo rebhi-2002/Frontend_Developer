@@ -1,0 +1,98 @@
+/*
+    Pseudo Classes
+    seudo: مزيف أو مستعار
+*/
+
+.one {
+    /*[1]*/
+    background-color: red;
+    color: white;
+}
+
+.two {
+    /*[2]*/
+    background-color: #eee;
+    width: 100px;
+}
+
+p {
+    /*[10]*/
+    background-color: #eee;
+    width: 100px;
+    height: 100px;
+}
+
+a {
+    /*[3]*/
+    color: green;
+    text-decoration: none;
+}
+
+a:hover {
+    /*[4]*/
+    /* كلاس مزيف */
+    color: red;
+    /* لما أحط الماوس على اللينك هيتغير لونه */
+}
+
+.ch:checked+label {
+    /*[5]*/
+    color: red;
+    /* يلي جنبه أحمر label هيصبح لون ال checkbox لما اضغط على مربع ال */
+}
+
+.ch:checked {
+    /*[6]*/
+    display: none;
+    /* لما اضغط عليه هيختفي */
+}
+
+a:visited {
+    /*[7]*/
+    color: blue;
+    /* (سابقا) الروابط يلي زرتها مأخرا */
+    /* طبعا جوجل و يوتيوب و تويتر لازم يكون فاتح نت على شان يفتح المواقع وهيك بكون زرتهم */
+}
+
+a:link {
+    /*[8]*/
+    color: deeppink;
+    /* الروابط يلي فش حد زارها */
+}
+
+div:empty {
+    /*[9]*/
+    border: 10px solid red;
+    /* 
+    الفاضي زي هاد div هيميز ال
+    <div class="two"></div> 
+    */
+}
+
+:empty {
+    /*[10]*/
+    border: 10px solid red;
+    /* أي حاجة فاضية => [<hr />] & [<div class="two"></div>] & [<p></p>] & [<input type="text" />] &... */
+}
+
+.in {
+    /*[11]*/
+    border: 2px solid black;
+}
+
+.in:focus {
+    /*[12]*/
+    /*border-color: yellow;*/
+    border-color: red;
+    /* هيتغير لونه من أسود لأصفر text لما اضغط على مربع ال */
+    outline: none;
+    /* على شان يكون بس اللون الأصفر ظاهر */
+    /*
+    :وأغير اللون وأعمل حفظ واشوف النتيجة كل مرة. طريقة اظهاره VS Code طبعا الكلاسات الوهمية ما بتظهر بصفحة جوجل لما اعمل خيار " فحص " ف طريقة اظهاره: على شان لو بدي كل شوي أعدل مثلا على لون ما أرجع لل
+    
+    - click [ ctrl + shift + C ] in the same time.
+    - put the cursor on [ <input class="in" type="text" /> ] مربع النص الفاضي بالصفحة.
+    - click right in mouse on paragraph [ <input class="in" type="text" /> ] (then)=> choose Force state (then)=> choose :focus .
+    - (:hover) نفس الكلام بالنسبة للروابط بس هتكون.
+    */
+}

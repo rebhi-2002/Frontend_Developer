@@ -1,0 +1,69 @@
+/*
+ Grid
+ Parent
+ - display: grid | inline-grid
+ - grid-template-columns => [Number Of columns In] => [px, %, Auto, Fraction, Repeat(), Mix]
+ - grid-template-rows => [Number Of Rows Height In] => [px, %, Auto, Fraction, Repeat(), Mix]
+ - gap: [Row Gap] [Column Gap]
+ - justify-content
+ - align-content
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+.parent {
+    margin: 20px auto;
+    height: 500px;
+    width: 800px;
+    background-color: #eee;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px 10px;
+    /*[1]*/
+    justify-content: flex-end;
+    /* Grid Fraction مش هيحصل هنا أي حاجة بسبب انو مافيش مكان العناصر تتحرك فيه لأنك استخدمت */
+    /*[2]*/
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: repeat(3, auto);
+    justify-content: flex-end;
+    /* مش هيتمدد justify-content واذا في وسع انو يتمدد هيتمدد بس على شان ال content بيوخذ مساحة على قد ال auto ال */
+    /*justify-content: flex-start;
+    justify-content: center;*/
+    /*[3]*/
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: repeat(3, auto);
+    justify-content: space-between;
+    /* على شان ينزل العناصر الزيادة في الصفوص يلي بعدها flex-wrap انت عايز كم عنصر في الصف وبعد كدا تقله Flex Box معين على شان تعرف ال width لازم يكون للعناصر Flex على شان تعمل الحركة هادي بال */
+    /*justify-content: space-around;
+    justify-content: space-evenly;*/
+    /*[4]*/
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: repeat(3, auto);
+    justify-content: space-evenly;
+    align-content: flex-start;
+    /* هيكون على قد مساحة العنصر height ال */
+    /* [ align-content: flex-start; ] <= جرب من غير */
+    /* [ justify-content: space-evenly; ] <= جرب مرة ثانية من غير */
+    /* ملأ المكان لأنه فش خاصية يتحكم انو يوديه في أي مكان خالص auto ال */
+    /*align-content: flex-end;*/
+    /* align-content: space-between;
+    align-content: space-around;
+    align-content: space-evenly; */
+    /*[4*]*/
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: repeat(3, auto);
+    justify-content: space-between;
+    align-content: space-between;
+}
+
+.parent div {
+    background-color: red;
+    color: white;
+    padding: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}

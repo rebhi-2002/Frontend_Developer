@@ -1,0 +1,13 @@
+[1]
+Stylelint v1.4.0
+Stylelint | stylelint.io | 2,111,688 | (18) | Sponsor
+Official Stylelint extension for Visual Studio Code
+Enable  Uninstall
+This extension is disabled globally by the user.
+[2]
+stylelint-plus v0.57.0
+Hex | 276,890 | (7)
+Modern CSS/SCSS/Less linter for vscode, support auto fix on save.
+Enable  Uninstall
+This extension is disabled globally by the user.
+

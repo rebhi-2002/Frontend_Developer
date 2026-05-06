@@ -1,0 +1,81 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <form action="">
+        <input type="text" placeholder="Type Your Task" v-model="taskText" />
+        <button @click.prevent="addTask" :disabled="!taskText">Add Task</button>
+        <button
+          class="delete-all"
+          v-if="tasks.length > 1"
+          @click.prevent="deleteAll"
+        >
+          Delete All
+        </button>
+      </form>
+      <div class="tasks-list" v-for="(task, index) in tasks">
+        <div
+          class="task-box"
+          @click="task.done = !task.done"
+          :style="{ 'text-decoration': task.done ? 'line-through' : ''}"
+        >
+          {{ task.words }}
+        </div>
+        <span class="delete" @click.prevent="deleteTask(index)">Delete</span>
+        <!-- <span class="delete" @click.stop="deleteTask(index)">Delete</span> -->
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          tasks: [],
+          taskText: "",
+        },
+        methods: {
+          // addTask: function () { this.tasks.push({ words: this.taskText, done: false }); this.taskText = ""; },
+
+          addTask: function () {
+            if (this.taskText.trim() !== "") {
+              const lowercaseTaskText = this.taskText.toLowerCase();
+              if (
+                this.tasks.some(
+                  (task) => task.words.toLowerCase() === lowercaseTaskText
+                )
+              ) {
+                alert("Task already exists!");
+              } else {
+                this.tasks.push({ words: this.taskText, done: false });
+                this.taskText = "";
+              }
+            }
+          },
+
+          deleteTask: function (index) {
+            this.tasks.splice(index, 1);
+          },
+          deleteAll: function () {
+            this.tasks = [];
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

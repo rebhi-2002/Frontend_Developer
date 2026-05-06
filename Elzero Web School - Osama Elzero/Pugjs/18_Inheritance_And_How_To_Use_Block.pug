@@ -1,0 +1,79 @@
+include includes/myvars
+include includes/mymixins
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='description', content='Learn PugJs')
+    block pageTitle
+      title My Resume
+    include includes/styles.pug
+  body
+    //- block testingContent
+      .main This Content From Main Page
+    block PageContent
+      div(class='main-container', id='main')
+        +feature('Cheap Price')
+        +feature('Fast Support')
+        +feature('Clean Code')
+        h2(class='main-title') My Skills
+        //-
+          Testing Comments
+          Second Line Comment
+        ul(class='skill-list')
+          li PHP #{themeName.toUpperCase()}
+          li MySQL !{themeTag}
+          li Sass #{'}'}!
+          li PugJs \#{Test}
+        +skillList
+        //- This Is For Loop
+        ul
+          - for (var x = 0; x <= 10; x++)
+            li Item
+        //- This Is While Loop
+        - var z = 0
+        ul
+          while z < 20
+            li= z++
+        //- This Is Each Loop
+        - var myArray = ['HTML', 'CSS', 'PHP', 'MySQL', 'JS']
+        each val, index in myArray
+          div= index + ' : ' + val
+        else
+          p Theres No Value
+        +skillList
+        div(class='parent') Parent Div
+          div(class='child ' + className) Child Div
+        div= 'This <strong>Tag</strong> Will Not Appear'
+        p#main I Love <b>PugJs</b> And <b>Sass</b>
+        p.inter Interpolation #[b(class='pug') Test] After Element
+        p.main
+          | I Love 
+          b PugJs
+          |  And 
+          b Sass
+        |
+        |
+        .
+          This Text Belong To Main Div In #{themeName}
+      form
+        h2.contact-title Contact Me
+        input(
+          class='f-c',
+          type='text',
+          name='user',
+          style={'background-color': 'blue'}
+        )
+        input(
+          class='f-c',
+          type='email',
+          name='email'
+        )
+        input(
+          class='f-c',
+          type='text',
+          name='subj'
+        )
+        button Send
+        button Reset
+    include includes/scripts.pug

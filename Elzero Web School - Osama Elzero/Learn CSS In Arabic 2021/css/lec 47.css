@@ -1,0 +1,73 @@
+/*
+  Flexible Box
+  For Parent
+  - display: flex => To Start Flexible Box
+  - flex-direction: row => Default Value
+  - flex-wrap: nowrap => Default Value
+  - flex-flow: [Flex-Direction] + [Flex-Wrap]
+  ---
+  - justify-content: flex-start => Default Value
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+.flex {
+    background-color: #eee;
+    width: 600px;
+    padding: 20px;
+    margin: 20px auto;
+    display: flex;
+    flex-flow: row wrap;
+    /*[1](1)*/
+    justify-content: flex-start;
+    /* default value <= flex في أول ال ( Flexible Box يلي بداخل ال content ال ) بوزع العناصر تبعته */
+    /*[1](2)*/
+    justify-content: flex-end;
+    /* ك كل رايح على اليمين content لكن ال (ltr) تبع الصفحة يعني float هتلاقي انو العناصر تبعتك ماشية مع ال */
+    /*[1](7)*/
+    justify-content: center;
+    /* بتعمل توسيط للمحتوى أفقي */
+    /* زي ما كنت تعمل بالنصوص العادية [ text-align: center; ] <= أفقي زي لكنك بتقله */
+    /*[1](8) => HTML => float*/
+}
+
+.flex div {
+    background-color: #f00;
+    color: white;
+    width: 25%;
+    /*[1](5)*/
+    width: calc(100% /3);
+    text-align: center;
+    padding: 20px;
+    /*[1](9) => [1](7)+[1](5)*/
+    /* فش مشكلة الثلاثة أجو في صف وال2 تحتهم على طول */
+}
+
+.float {
+    overflow: hidden;
+    background-color: #eee;
+    width: 600px;
+    padding: 20px;
+    margin: 20px auto;
+}
+
+.float div {
+    background-color: #f00;
+    color: white;
+    float: left;
+    /*[1](3)*/
+    float: right;
+    /* [ float => right ] راحت على اليمين كمان لأنو قلتله جميع العناصر one هيك ال */
+    /*[1](4) => HTML*/
+    width: 25%;
+    /*[1](6)*/
+    width: calc(100% /3);
+    /* calc(100% /3) => بدل مهم أربعة بأول سطر هيكونو ثلاثة */
+    /* لوحده (float => right) راح (float: right => [1](4) ) الطبيعي والأخير قلتله float أول ثلاثة هيبقو على الصف والرابع هيكون على اليمين تحت لأنه هاد ترتيب ال */
+    text-align: center;
+    padding: 20px;
+    /*[1](10) => [1](6)+[1](8)*/
+    /* ف على شان هيك اخذ صف لوحده container بالزبط قد ال margin(left & right) هين أول ثلاثة بصف والرابع تحت لوحده على شان الخامس أخذ */
+}

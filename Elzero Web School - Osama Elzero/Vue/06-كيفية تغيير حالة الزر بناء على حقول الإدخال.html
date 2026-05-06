@@ -1,0 +1,41 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <form action="">
+        <input type="text" placeholder="Type Your Name" v-model="name" />
+        <input type="text" placeholder="Type Your Email" v-model="email" />
+        <input type="text" placeholder="Type Your Phone" v-model="phone" />
+        <button :disabled="!name || !email || !phone">Send Data</button>
+        <!-- <button :disabled="!(name && email && phone)" :style="{ opacity: (name && email && phone) ? '1' : '0.4', cursor: (name && email && phone) ? 'pointer' : 'no-drop' }">Send Data</button> -->
+      </form>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          name: null,
+          email: null,
+          phone: null,
+        },
+      });
+    </script>
+  </body>
+</html>

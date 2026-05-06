@@ -1,0 +1,45 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --main-color: red;
+}
+
+.contact {
+  padding: 20px;
+  background-color: var(--main-color);
+}
+
+.header {
+  /* [1][2] */
+  color: green;
+}
+
+.footer {
+  /* [1] */
+  /* [2] */
+  background-color: black;
+}
+
+.copyright {
+  /* [1] */
+  /* [2] */
+  background-color: black;
+}
+
+.header {
+  /* [3] */
+  color: black;
+}
+
+.sidebar {
+  background-color: orange;
+  color: violet;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    padding: 20px;
+  }
+}/*# sourceMappingURL=main.css.map */

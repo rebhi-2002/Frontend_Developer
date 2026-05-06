@@ -1,0 +1,100 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!--
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <!- <div id="elzero-app" class="container" style="--mainColor: #b71540"> ->
+    <div id="elzero-app" class="container" :style="{'--mainColor': color}">
+      <!- <div class="test">Test</div> ->
+      <ul class="switch-colors">
+        <li data-color="#b71540" @click="updateColor"></li>
+        <li data-color="#0c2461" @click="updateColor"></li>
+        <li data-color="#3c6382" @click="updateColor"></li>
+        <li data-color="#079992" @click="updateColor"></li>
+        <li data-color="#e58e26" @click="updateColor"></li>
+      </ul>
+      <div class="changes">
+        <div>Change</div>
+        <div>Change</div>
+        <div>Change</div>
+        <div>Change</div>
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          color: "#b71540",
+        },
+        methods: {
+          updateColor: function (event) {
+            // this.color = event.target.dataset.color;
+            this.color = event.target.getAttribute("data-color");
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+  </head>
+  <body>
+    <div id="elzero-app" class="container" :style="{'--mainColor': color}">
+      <ul class="switch-colors">
+        <li
+          v-for="colorOption in colorOptions"
+          :key="colorOption"
+          :data-color="colorOption"
+          @click="updateColor(colorOption)"
+        ></li>
+      </ul>
+      <div class="changes">
+        <div v-for="n in 4" :key="n">Change</div>
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          color: "#b71540",
+          colorOptions: ["#b71540", "#0c2461", "#3c6382", "#079992", "#e58e26"],
+        },
+        methods: {
+          updateColor: function (color) {
+            this.color = color;
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

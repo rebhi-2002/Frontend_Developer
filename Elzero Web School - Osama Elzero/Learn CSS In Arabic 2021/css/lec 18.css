@@ -1,0 +1,28 @@
+/* 
+Text Alignment
+  - Alignment
+  - Direction
+  - Vertical Alignment
+*/
+
+div {
+    background-color: #f9f9f9;
+    text-align: center;
+    /* الكلام بالنص */
+    /*text-align: right;
+    /* الكلام على اليمين */
+    /*text-align: left;
+    /* (الافتراضي) الكلام على الشمال */
+    /*   //   (Direction)   \\   */
+    direction: ltr;
+    /* ltr: Left To Right 
+    النقطة يلي آخر الجملة هتكون على اليمين */
+    direction: rtl;
+    /* rtl: Right To Left 
+    النقطة بتكون على آخر اليسار */
+    /*   //   (Vertical Alignment)   \\   */
+    vertical-align: top;
+    vertical-align: bottom;
+    vertical-align: middle;
+    /* الكلام بكون اعلى الصورة او عند أخرها او بالمنتصف */
+}

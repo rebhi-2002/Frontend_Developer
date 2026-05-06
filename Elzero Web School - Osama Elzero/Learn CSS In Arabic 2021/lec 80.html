@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS</title>
+    <link rel="stylesheet" href="css/lec 80.css">
+</head>
+
+<body>
+    <!--(1) p:first-child -->
+    <!--(3) p:first-of-type -->
+    <p>Paragraph</p>
+    <p>Paragraph</p>
+    <p>Paragraph</p>
+    <p>Paragraph</p>
+    <p>Paragraph</p>
+    <!--(4) p:last-of-type -->
+    <p>Paragraph</p>
+    <div>Div</div>
+    <div>Div</div>
+    <div>Div</div>
+    <div>Div</div>
+    <div>Div</div>
+    <div>Div</div>
+    <div>
+        <!--(1) :first-child :- [ Paragraph Inside Div ] تلون p مش موجودة كان ال Div لو ال -->
+        <div>Div One Inside Div</div>
+        <!--(2) p:last-child -->
+        <!--(3) p:first-of-type -->
+        <!--(4) p:last-of-type -->
+        <!--(5) p:only-of-type -->
+        <p>Paragraph Inside Div</p>
+    </div>
+    <div>
+        <!--(1) p:first-child -->
+        <!--(3) p:first-of-type -->
+        <p>Paragraph One Inside Div</p>
+        <!--(2) p:last-child -->
+        <!--(4) p:last-of-type -->
+        <p>Paragraph Two Inside Div</p>
+    </div>
+    <div>
+        <!--(1) p:first-child -->
+        <!--(3) p:first-of-type -->
+        <p>Paragraph One Inside Div</p>
+        <!--(4) p:last-of-type -->
+        <p>Paragraph Two Inside Div</p>
+        <!--(2) :last-child :- [ Paragraph Two Inside Div ] تلون p مش موجودة كان آخر Div لو ال -->
+        <div>Div One Inside Div</div>
+    </div>
+
+</body>
+
+</html>

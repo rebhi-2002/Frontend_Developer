@@ -1,0 +1,15 @@
+div {
+    background-color: #DDD;
+    padding: 10px;
+    margin: 10px;
+    /*  negative ولكن بيقبل قيم padding نفس ال margin ال */
+    width: 70%;
+    /* يتبقى 30 من ال 70 */
+    /*margin-left: 15%;
+    margin-right: 15%;*/
+    margin-left: auto;
+    margin-right: auto;
+    /* width واغير فيها حسب المتبقي من ال margin-left: 15%; بدل ما استخدم  auto بستخدم ال width لو بدي كل شوي اغير ال */
+    margin: auto;
+    /* لو بدي اياه في كل الاتجاهات */
+}

@@ -1,0 +1,47 @@
+/*
+div {
+    width: 150px;
+    height: 150px;
+    background-color: red;
+    margin: 20px auto;
+    /*border-radius: 75px;*[/]
+    /* 
+    Syntax: <length-percentage>{1,4} [ / <length-percentage>{1,4} ]? 
+    :بوخذ أربع قيم (اتجاهات) زي عقارب الساعة
+    like: margin , padding & border .
+    *[/]
+    /* div {
+    border-radius: 0;
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+    /* الزوايا *[/]
+    /* default => border-radius: 0; *[/]
+    /* بكونلي دائرة (height & width) لما يكون نصف border-radius *[/]
+    /* (150px / 2) = 75px *[/]
+    /* على شان ما أضل اقسم على 2 ف بكتب 50% وبجيب النص لحاله *[/]
+}*[/]
+    /*border-radius: 50%;*[/]
+    /*outline: 2px solid red;*[/]
+    /*border-radius: 10px;*[/]
+    border-top-left-radius: 20px;
+    /* Syntax: <length-percentage>{1,2} *[/]
+    /* [border-top-left-radius: 20px;] = [border-top-left-radius: 20px 20px;] *[/]
+    border-bottom-right-radius: 20px;
+}
+*/
+
+div {
+    width: 150px;
+    height: 150px;
+    background-color: #dadada;
+    margin: 20px auto;
+    border-radius: 4px;
+}
+
+
+/*
+    :border-radius أفضل تطبيق عملي (استخدام) لل 
+    - css button radius 
+*/

@@ -1,0 +1,14 @@
+mixin skillList
+  ul(class='list-unstyled')
+    li PHP
+    li MySQL
+    li Laravel
+    li YII FrameWork
+    li This Is #{themeName} Theme
+
+mixin feature(featName)
+  //- div(class='feats', style='color: red')= featName
+  //- .text= featName
+  div.feats= featName
+  //- div.feats #{featName}
+

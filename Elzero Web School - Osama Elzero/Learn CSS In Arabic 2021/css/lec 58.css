@@ -1,0 +1,73 @@
+/*
+ Grid
+ Parent
+ - display: grid | inline-grid
+ - grid-template-columns => [Number Of columns In] => [px, %, Auto, Fraction, Repeat(), Mix]
+ - grid-template-rows => [Number Of Rows Height In] => [px, %, Auto, Fraction, Repeat(), Mix]
+ - gap: [Row Gap] [Column Gap]
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+.parent {
+    margin: 20px auto;
+    height: 500px;
+    width: 800px;
+    background-color: #eee;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /*[1]*/
+    grid-template-rows: 100px;
+    /* 200px كل صف منهم بوخذ [height: 500px] أول صف بوخذ 100 وباقي الصفوف هيتقسم عليهم ال */
+    /*[2]*/
+    grid-template-rows: 100px 200px 100px;
+    /* 100px => الصف الأول
+    200px => الصف الثاني
+    100px => الصف الثالث وهيتبقى مساحة */
+    /*[3]*/
+    grid-template-rows: 20% 60% 20%;
+    /*
+    20% = 100px => الصف الأول
+    60% = 300px => الصف الثاني
+    20% = 100px => الصف الثالث
+    */
+    /*[4]*/
+    grid-template-rows: auto auto auto;
+    /* هيوزعهم كلهم قد بعض بالزبط */
+    /*[5]*/
+    grid-template-rows: 300px auto auto;
+    /*[6]*/
+    grid-template-rows: 200px auto 100px;
+    /* الأول 200 والأخير 100 وباقي المساحة بالنص */
+    /*[7]*/
+    grid-template-rows: 200px 1fr 1fr;
+    /* 200px :الأول / fr => 150px / [height: 500px] */
+    /*[8]*/
+    grid-template-rows: auto auto 1fr;
+    /* auto => بالزبط content تبع ال height ال , fr => باقي المساحة */
+    /*[9]*/
+    grid-template-rows: 100px repeat(2, auto);
+    /*[10]*/
+    grid-template-rows: repeat(3, 1fr);
+    row-gap: 10px;
+    column-gap: 10px;
+    /*[11]*/
+    /* The gap CSS property is a shorthand property for row-gap and column-gap specifying the gutters between grid rows and columns.
+    (Edge 84, Firefox 63, Safari 14, Chrome 84, Opera 70)
+    Syntax: <'row-gap'> <'column-gap'>? */
+    gap: 10px 10px;
+    /* [gap: 10px 10px;]
+    row-gap: 10px;
+    column-gap: 10px; */
+}
+
+.parent div {
+    background-color: red;
+    color: white;
+    padding: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}

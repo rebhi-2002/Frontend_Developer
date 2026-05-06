@@ -1,0 +1,92 @@
+div h3 {
+  /* text-align: right; */ /* dir="rtl" in html */
+  /* ============================================================================ */
+  /* (1) */
+  /* margin-right: 10px;
+  margin-left: 0; */
+  /* ============================================================================ */
+  /* (4) - HighLight What You Will Edit Soon. */
+  /* Prop: RTL-Value; */
+  /* ============================================================================ */
+  /* (5) - Make The Direction Edits In the Same Time. */
+  /* Prop2: Rtl-Value; */
+}
+
+/* ============================================================================ */
+/* (6)(1) - Use Inline-Block Instead Of Float If You Don't Need Float. */
+.parent .child {
+  float: right;
+}
+
+/* ============================================================================ */
+/* (8) - Don't Destroy Nesting When Creating RTL File. */
+span {
+  width: 60px;
+  /* width: 40px لحالها وهيكون ال span أقوى من .parent span { width: 40px; } لأنو override مش هيصير */
+}
+.parent span {
+  width: 60px;
+  /* .parent span { width: 40px; } على override هتعمل */
+}
+
+/* ============================================================================ */
+/* (9) - Don't Use Element That Need To Change Like Arrows. Use Pseudo Elements. */
+.parent span:after {
+  font-family: "FontAwesome";
+  content: "\f054";
+  color: #333;
+}
+
+/* ============================================================================ */
+/* (10) - Text-Align [ Start | End ] */
+p {
+  /* text-align: left; */
+}
+
+/* ============================================================================ */
+/* (12) - Float Classes [ float-left | float-right ] */
+
+/* Start My Framework */
+
+/* .float-left { float: right } .float-right { float: left } */
+.pull-left {
+  float: right;
+}
+.pull-right {
+  float: left;
+}
+
+.text-right {
+  text-align: left;
+}
+
+/* ============================================================================ */
+/* (13) - * Properties You Need To Focus On Part 1 */
+.parent_2 .child_2 {
+  /* [1] Border-Radius */
+  border-radius: 20px 0 0 20px;
+  /* [3] Border */
+  border-width: 0 5px 0 0;
+}
+.parent_2 .child_2::after {
+  /* [2] Pseudo Elements */
+  right: auto;
+  left: -30px;
+  border-color: transparent #ddd transparent transparent;
+}
+
+/* ============================================================================ */
+/* (14) - * Properties You Need To Focus On Part 2 */
+
+.parent_2 .child_2 {
+  /* [1] box-shadow */
+  /* box-shadow: -10px 0 10px #ccc; */
+  /* box-shadow: 0 -10px 10px #ccc; */
+  /* [2] Transform: Rotate */
+  /* transform: rotate(-20deg); */
+}
+/* [3] Position */
+.parent_2 {
+  /* right: 20px; */
+  /* left: auto; */
+}

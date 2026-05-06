@@ -1,0 +1,63 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+div {
+    text-align: center;
+    padding: 20px;
+    background-color: #eee;
+    font-size: 20px;
+    border: 2px solid red;
+}
+
+div p {
+    border: 2px solid;
+    border-color: inherit;
+    padding: inherit;
+}
+
+
+/*
+<h3>Elzero Web School</h3>
+h3 {
+    display: block;
+    font-size: 1.17em;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+}
+div {
+    text-align: center;
+    padding: 20px; /* ما بورثه
+    background-color: #eee; /* ما بورثه
+    font-size: 20px; /* هيكون مشطوب
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+*/
+
+
+/*
+<p>Welcome To The Website</p>
+p {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+}
+Inherited from div
+div {
+    text-align: center;
+    padding: 20px; /* ما بورثه
+    background-color: #eee; /* ما بورثه
+    font-size: 20px;
+}
+Inherited from body
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+*/

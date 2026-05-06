@@ -1,0 +1,10 @@
+.contactInfo.language .percent div,
+.skills .box .percent div {
+  right: 0;
+}
+/* .about .box .text ul li::before {
+  transform: translateX(130%) skewX(180deg);
+} */
+.interest ul li .fa-solid {
+  margin-left: 10px;
+}

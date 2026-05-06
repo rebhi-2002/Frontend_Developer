@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS</title>
+    <link rel="stylesheet" href="css/lec 84.css">
+    <!--(1)-->
+    <link rel="stylesheet" href="css/print.css" media="print" />
+    <!-- media="print" => الشغل هيتطبق بس في الطباعة -->
+    <!--(2)-->
+    <link rel="stylesheet" href="css/print.css" media="(min-width:1000px) and (max-width:1400px)" />
+    <!-- px 20 هيكون اللون أحمر والخط range خارج ال px 100 هيتلون للأزرق ويكون الخط range لما يكون بهاد ال -->
+    <!--(3)-->
+    <style media="print">
+        .parent>div {
+            font-size: 100px;
+        }
+    </style>
+</head>
+
+<!--
+    - CSS, HTML, ... :ممكن تستعمله في ال media ال
+    _____
+    
+    * HTML وين بنحطه في ال
+    - link ممكن تستعمله في ال media attrubite ال
+    - style tag ممكن تستعمله في ال
+    - source tag ممكن تستعمله في ال
+    - 
+    - 
+-->
+
+<body>
+    <div class="parent">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+    </div>
+</body>
+
+</html>
+
+<!--
+    lec 84.html
+    lec 84.css
+    print.css
+-->

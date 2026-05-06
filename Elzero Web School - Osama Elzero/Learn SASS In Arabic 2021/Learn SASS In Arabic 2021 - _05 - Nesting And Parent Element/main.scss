@@ -1,0 +1,237 @@
+// Import Clobal Rules
+@use "./sass/layout/global-rules";
+
+// Import Pages
+@use "./sass/pages/contact";
+
+// Import Variables
+@use "./sass/variables/colors";
+
+// Global Variable
+$alt_color: green;
+
+.header {
+  color: $alt_color;
+}
+.footer {
+  $alt_color: black !global;
+  background-color: $alt_color;
+}
+.copyright {
+  background-color: $alt_color;
+}
+.sidebar {
+  background-color: colors.$main;
+  color: colors.$alt;
+}
+
+$max_mobile: "max-width: 767px";
+
+@media ($max_mobile) {
+  .sidebar {
+    padding: 20px;
+  }
+}
+
+// Nesting & Parent Element
+
+// .parent {
+//   font-weight: bold;
+// }
+// .parent .child {
+//   font-size: 20px;
+// }
+// .parent .child .grand-child {
+//   font-size: 15px;
+// }
+
+.parent {
+  font-weight: bold;
+  .child {
+    font-size: 20px;
+    .grand-child {
+      font-size: 15px;
+    }
+  }
+}
+
+// .parent {font-weight: bold;}
+// .parent .child {font-size: 20px;}
+// .parent .child .grand-child {font-size: 15px;}
+
+.parent {
+  .child {
+    font-size: 20px;
+    .grand-child {
+      font-size: 15px;
+    }
+  }
+}
+
+// .parent .child {font-size: 20px;}
+// .parent .child .grand-child {font-size: 15px;}
+
+.parent {
+  font-weight: bold;
+  .child {
+    font-size: 20px;
+  }
+  .grand-child {
+    font-size: 15px;
+  }
+}
+
+// .parent {font-weight: bold;}
+// .parent .child {font-size: 20px;}
+// .parent .grand-child {font-size: 15px;}
+
+.parent-one,
+.parent-two {
+  padding: 20px;
+  .child {
+    padding: 10px;
+  }
+}
+
+// .parent-one, .parent-two {padding: 20px;}
+// .parent-one .child, .parent-two .child {padding: 10px;}
+
+.parent > {
+  .child {
+    font-size: 20px;
+  }
+  .test {
+    font-weight: bold;
+  }
+}
+
+// .parent > .child {font-size: 20px;}
+// .parent > .test {font-weight: bold;}
+
+.parent {
+  > .child {
+    font-size: 20px;
+  }
+  .test {
+    font-weight: bold;
+  }
+}
+
+// .parent > .child {font-size: 20px;}
+// .parent .test {font-weight: bold;}
+
+.parent {
+  > .child {
+    font-size: 20px;
+  }
+  .test {
+    font-weight: bold;
+  }
+  + p {
+    font-size: 15px;
+  }
+}
+
+// .parent > .child {font-size: 20px;}
+// .parent .test {font-weight: bold;}
+// .parent + p {font-size: 15px;}
+
+/*
+X > Y => X يلي هم الأبناء المباشرين بالنسبة لى Y جميع ال
+X + Y => مباشرة و في نفس المستوى X يلي بعد Y جميع ال
+X ~ Y => ومش شرط يكونو مباشرة ولكن لازم يكونو في نفس المستوى X يلي بعد Y جميع ال
+*/
+
+/*
+----------------------
+- [X > Y]
+<element class="X">
+  <element class="Y">
+----------------------
+- [X + Y]
+<element class="X">
+<Y>
+----------------------
+- [X ~ Y]
+<element class="X">
+⋮
+<Y>
+----------------------
+*/
+
+.parent + {
+  .child {
+    font-size: 20px;
+  }
+  .test {
+    font-weight: bold;
+  }
+  p {
+    font-size: 15px;
+  }
+}
+
+// .parent + .child {font-size: 20px;}
+// .parent + .test {font-weight: bold;}
+// .parent + p {font-size: 15px;}
+
+.parent {
+  > {
+    .element-one {
+      font-size: 10px;
+    }
+    .element-two {
+      font-size: 10px;
+    }
+  }
+  .not-direct-child {
+    font-weight: bold;
+  }
+}
+
+// .parent > .element-one {font-size: 10px;}
+// .parent > .element-two {font-size: 10px;}
+// .parent .not-direct-child {font-weight: bold}
+
+.box {
+  .title {
+    font-size: 10px;
+  }
+  .description {
+    font-size: 8px;
+  }
+  &.red {
+    /* &: refer for parent */
+    color: red;
+  }
+  &.green {
+    color: green;
+  }
+  &:hover {
+    background-color: #eee;
+  }
+  &:hover .title {
+    font-weight: bold;
+  }
+  :not(&) {
+    font-weight: normal;
+  }
+  [dir="rtl"] & {
+    direction: rtl;
+  }
+}
+
+[dir="rtl"] .box {
+  direction: rtl;
+}
+
+// .box .title {font-size: 10px;}
+// .box .description {font-size: 8px;}
+// .box.red {color: red;}
+// .box.green {color: green;}
+// .box:hover {background-color: #eee;}
+// .box:hover .title {font-weight: bold;}
+// :not(.box) {font-weight: normal;}
+// [dir=rtl] .box {direction: rtl;}
+
+// [dir=rtl] .box {direction: rtl;}

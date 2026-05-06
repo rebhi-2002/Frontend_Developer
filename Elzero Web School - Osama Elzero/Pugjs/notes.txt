@@ -1,0 +1,162 @@
+Learn Pugjs in Arabic #02 - Syntax and Install Pugjs And CLI
+------------------------------------------------------------
+
+https://pugjs.org/api/getting-started.html
+https://github.com/pugjs/pug
+https://github.com/pug-php/pug
+https://github.com/kakulukia/pypugjs
+https://github.com/AspNetMonsters/pugzor
+https://github.com/BKWLD/laravel-pug
+
+C:\Users\Subeh
+λ npm install pug
+
+C:\Users\Subeh
+λ npm install pug-cli -g
+
+C:\Users\Subeh
+pug -V
+
+C:\Users\Subeh
+pug --help
+
+=================================================================================================
+
+Learn Pugjs in Arabic #03 - Create Files And Watch To Start Work
+----------------------------------------------------------------
+
+C:\Users\Subeh
+λ pug --help
+Usage: index [options] [dir|file ...]
+
+Options:
+  -V, --version          output the version number
+  -O, --obj <str|path>   JSON/JavaScript options object or file
+  -o, --out <dir>        output the rendered HTML or compiled JavaScript to <dir>
+  -p, --path <path>      filename used to resolve includes
+  -b, --basedir <path>   path used as root directory to resolve absolute includes
+  -P, --pretty           compile pretty HTML output
+  -c, --client           compile function for client-side
+  -n, --name <str>       the name of the compiled template (requires --client)
+  -D, --no-debug         compile without debugging (smaller functions)
+  -w, --watch            watch files for changes and automatically re-render
+  -E, --extension <ext>  specify the output file extension
+  -s, --silent           do not output logs
+  --name-after-file      name the template after the last section of the file path (requires --client and overriden by --name)
+  --doctype <str>        specify the doctype on the command line (useful if it is not specified by the template)
+  -h, --help             output usage information
+  Examples:
+
+    # Render all files in the `templates` directory:
+    $ pug templates
+
+    # Create {foo,bar}.html:
+    $ pug {foo,bar}.pug
+
+    # Using `pug` over standard input and output streams
+    $ pug < my.pug > my.html
+    $ echo 'h1 Pug!' | pug
+
+    # Render all files in `foo` and `bar` directories to `/tmp`:
+    $ pug foo bar --out /tmp
+
+    # Specify options through a string:
+    $ pug -O '{"doctype": "html"}' foo.pug
+    # or, using JavaScript instead of JSON
+    $ pug -O "{doctype: 'html'}" foo.pug
+
+    # Specify options through a file:
+    $ echo "exports.doctype = 'html';" > options.js
+    $ pug -O options.js foo.pug
+    # or, JSON works too
+    $ echo '{"doctype": "html"}' > options.json
+    $ pug -O options.json foo.pug
+
+
+C:\Users\Subeh
+λ pug "D:\مجلد جديد\Pugjs" -w
+
+  watching D:\مجلد جديد\Pugjs\index.pug
+  rendered D:\مجلد جديد\Pugjs\index.html
+  rendered D:\مجلد جديد\Pugjs\index.html
+  rendered D:\مجلد جديد\Pugjs\index.html
+  rendered D:\مجلد جديد\Pugjs\index.html
+  rendered D:\مجلد جديد\Pugjs\index.html
+
+
+C:\Users\Subeh
+λ pug "D:\مجلد جديد\Pugjs" -w -o "D:\مجلد جديد\Pugjs\Records"
+
+  watching D:\مجلد جديد\Pugjs\index.pug
+  rendered D:\مجلد جديد\Pugjs\Records\index.html
+
+
+C:\Users\Subeh
+λ pug "D:\مجلد جديد\Pugjs" -w -P
+
+  watching D:\مجلد جديد\Pugjs\index.pug
+  rendered D:\مجلد جديد\Pugjs\index.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #04 - Indentation Training And How To Use It
+------------------------------------------------------------------
+
+https://pugjs.org/language/doctype.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #06 - Comments And Special Features
+---------------------------------------------------------
+
+https://pugjs.org/language/comments.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #07 - White Space Control
+-----------------------------------------------
+
+https://pugjs.org/language/plain-text.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #09 - Attributes Part 2
+---------------------------------------------
+
+https://pugjs.org/language/attributes.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #11 - Code And JavaScript Power
+-----------------------------------------------------
+
+https://pugjs.org/language/code.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #13 - Iteration - Each
+--------------------------------------------
+
+https://pugjs.org/language/iteration.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #14 - String Interpolation
+------------------------------------------------
+
+https://pugjs.org/language/interpolation.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #20 - Case And Some Tests
+-----------------------------------------------
+
+https://pugjs.org/language/case.html
+
+=================================================================================================
+
+Learn Pugjs in Arabic #21 - Outro And Important Discussions
+-----------------------------------------------------------
+
+https://pugjs.org/api/migration-v2.html
+

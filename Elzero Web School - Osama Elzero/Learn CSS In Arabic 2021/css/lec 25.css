@@ -1,0 +1,35 @@
+/*
+  Font Style
+  Font Variant
+  Font Weight
+*/
+
+div {
+    font-style: italic;
+    /*normal => default*/
+    font-variant: small-caps;
+    /*font-weight: ;/* 100-900 */
+    font-weight: bold;
+    font-weight: normal;
+}
+
+
+/*
+p {
+    text-transform: uppercase;
+}
+
+
+/*
+h1 {
+    display: block;
+    font-size: 2em;
+    margin-block-start: 0.67em;
+    margin-block-end: 0.67em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+}
+element.style {
+    font-weight: normal;
+}

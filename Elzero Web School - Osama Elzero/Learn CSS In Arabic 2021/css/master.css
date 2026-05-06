@@ -1,0 +1,31 @@
+/*
+Selector{
+    Property: Value; 
+    PropertyTwo: Value 
+}
+*/
+
+p {
+    color: red;
+    /* Semicolon: تفصل بين الخاصية ويلي بعدها */
+    font-size: 40px;
+}
+
+
+/* <p></p> => p{} => <P> */
+
+.my-p {
+    color: red;
+    font-size: 40px;
+}
+
+
+/* <p class=""></p> => .name of class{} => <element class="my-p"> */
+
+#my-p {
+    color: red;
+    font-size: 40px;
+}
+
+
+/* <p id=""></p> => #name of id{} => <element id="my-p"> */

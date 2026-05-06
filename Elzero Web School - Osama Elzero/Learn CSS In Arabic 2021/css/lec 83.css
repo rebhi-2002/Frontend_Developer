@@ -1,0 +1,68 @@
+/*
+  Media Queries
+  Responsive Design
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.parent {
+    display: flex;
+    width: 1200px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 20px auto;
+}
+
+.parent>div {
+    background-color: red;
+    color: white;
+    text-align: center;
+    font-size: 20px;
+    width: 290px;
+}
+
+
+/* @media Condition{} */
+
+@media Print {
+    /* Print بتتحكم في تنسيقات تبعت ال */
+    /* في صفحة الويب ctrl+p إضغط */
+    .parent>div {
+        font-size: 100px;
+        /* ctrl+p لما تضغط Print في حالة ال px 100 هيصير العنصر */
+        /* وأنا عايز أخفيه header عندنا ده هو ده ال div وإعلانات وبلاوي زرقة وأنت عايز تخفي منهم حاجات هنعتبر إنو أول footer و header ده فيه report في موقع وال report الحركة دي بتستفيد منها إيه أو بتعملها إزاي في العالم الحقيقي , عندك */
+    }
+}
+
+@media Print {
+    .parent>div:first-child {
+        display: none;
+        /* عندي عايز أخفيه div أول */
+        /* 2 3 4 مش من صفحة الويب ف بس يلي هيظهر Print طبعا هيختفي من ال */
+    }
+}
+
+@media (max-width:1000px) {
+    /* ده بس width الكود يلي هكتبه هيطبق في ال [ zero => 1000px ] من مساحة */
+    .parent>div {
+        background-color: blue;
+        /* blue يتحول ل ( max-width:1000px ) أو أقل width => 1000 أول ما ييجي ال */
+    }
+}
+
+@media (min-width:1400px) {
+    .parent>div {
+        background-color: blue;
+        /* 1400 px يعني لازم أقل شي يكون */
+    }
+}
+
+@media (min-width:1000px) and (max-width:1400px) {
+    .parent>div {
+        background-color: blue;
+        /* 1400 px لحد px 1000 الكود هيتطبق من */
+    }
+}

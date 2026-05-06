@@ -1,0 +1,39 @@
+/*
+- Yes => Inherit
+- No => Not Inherit
+*/
+
+/*
+  Property: Inherit
+*/
+
+div {
+  color: #f00; /* Yes */
+  font-size: 30px; /* Yes */
+  font-weight: bold; /* Yes */
+  border: 2px solid #080; /* No */
+  background-color: #eee; /* No */
+  height: 100px; /* No */
+  direction: rtl; /* Yes */
+  margin: 50px; /* No */
+  padding: 50px; /* No */
+  text-align: center; /* Yes */
+}
+
+p {
+  font-size: 20px;
+}
+
+h3 {
+  border: inherit;
+  margin: inherit;
+  padding: inherit;
+}
+
+p {
+  color: green;
+}
+
+div p {
+  color: inherit;
+}

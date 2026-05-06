@@ -1,0 +1,59 @@
+/*
+  CSS Global Values
+  - inherit
+  - initial
+  - unset
+  --- If Inherit => inherit
+  --- If Not => initial
+  - revert CSS Level [4]
+  - all
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+div {
+    color: red;
+    font-size: 40px;
+    font-weight: bold;
+    background-color: #eee;
+    padding: 20px;
+    margin: 5px;
+    border: 2px solid black;
+}
+
+
+/*
+[ inherit ]
+_____
+[ initial ]
+---
+default value تبعته أو لل initial value برجع العنصر لل 
+[display: initial;] = [display: inline;] 
+_____
+[ unset ]
+---(1)
+وتورث الخاصية inherit <= unset لو  في خاصية بتتورث  من الأب كأنو خاصية ال
+---(2)
+initial <= الخاصية ما بتتورثش من الأب ف كأنك كتبتله كده border طيب لو عندي خاصية ما بتتورثش من الأب زي ال
+[border: unset;] = [border: initial;] 
+_____
+[ all ]
+---(1)
+all: unset; => ف برجعها للوضع الإفتراضي initial كل الخواص إنشالت كأنك بتقله كل الخواص
+---(2)
+all: unset; => هيوخذهم font-size, font-weight, الخواص يلي بتتورث زي اللون => inherit هين معناها unset يعني ال
+--
+[all: unset;]
+{
+color: inherit;
+font-size: inherit;
+font-weight: inherit;
+border: initial;
+}
+_____
+[ revert ]
+initial مش ال user agent بالزبط ولكن الفرق بترجع العنصر بتاعك للتنسيقات بتاعت ال initial بتعمل نفس ال
+*/

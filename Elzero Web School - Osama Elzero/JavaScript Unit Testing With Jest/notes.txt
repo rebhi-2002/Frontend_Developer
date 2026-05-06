@@ -1,0 +1,2733 @@
+JavaScript Unit Testing
+-----------------------
+
+** Content:
+===========
+- #01 - Introduction And Whats Unit Testing
+- #02 - Setting Environment And Tools
+- #03 - Test Driven Development And Your First Test
+- #04 - Jest Global Methods Test Part 1
+- #05 - Jest Global Methods Test Part 2
+- #06 - Jest Global Methods Describe
+- #07 - Describe And Test Advanced Training's
+- #08 - Write Simple Comments From Tests
+- #09 - Jest Global Methods Test Only And Skip
+- #10 - Jest Global Methods BeforeAll And AfterAll
+- #11 - Jest Matchers Part 1 And Trainings
+- #12 - Jest Matchers Part 2 And Trainings
+- #13 - Jest Matchers Part 3 And Trainings
+- #14 - Create Your Own Matchers Part 1
+- #15 - 
+- #16 - 
+- #17 - 
+- #18 - 
+- #19 - 
+- #20 - 
+
+Learn Jest JS Unit Testing in Arabic #01 - Introduction And Whats Unit Testing
+------------------------------------------------------------------------------
+
+What is Unit Testing ?
+- Software Testing Method That Break Your Software To Pieces
+- Tests Written And Run By The Software Developers
+- It Test a Section (Unit) In Your App To Ensure It Work And Behave Like Expected
+- Unit Test Can Be For One Method
+- Unit Test Can Be For The Whole Class in OPP
+- Unit Test Can Be The Whole Module
+- Unit Test Can Be Done For The Whole Procedure
+- A Unit is The Smallest Testable Part of Any Software
+
+Testing Cycle: Look to 'Testing Cycle.png'
+
+Real Life Examples
+- Vue js Component Test
+- React js Component Test
+- Angular Component Test
+- Test Component + Templates
+
+Famous Testing Frameworks
+- Jest => Developed By Facebook
+- Mocha
+- Jasmine
+- Karma
+
+Why I Need To Write Unit Tests ?
+- Quality Of Code & Design
+- Find Issues & Bugs Early
+- Functionality Documentation
+
+Types of Tests
+- Integration Tests
+- End To End Tests
+- Unit Test
+
+What You Need To Learn
+- JavaScript
+- ECMAScript 6
+
+Learn Jest JS Unit Testing in Arabic #02 - Setting Environment And Tools
+------------------------------------------------------------------------
+
+Learn Command Line: https://www.youtube.com/playlist?list=PLDoPjvoNmBAxzNO8ixW83Sf8FnLy_MkUT
+node js: https://nodejs.org/en/download
+
+- Extension:
+============
+1)
+Jest v6.2.4
+Orta | 2,219,154 | (93)
+Use Facebook's Jest With Pleasure.
+Disable  Uninstall
+This extension is enabled globally.
+2)
+Live Server v5.7.9
+Ritwick Dey | 48,160,794 | (481)
+Launch a development local Server with live reload feature for static & dynamic pages
+Disable  Uninstall
+This extension is enabled globally.
+
+C:\cmder
+λ cd /d "D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest"
+
+D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest
+λ node -v
+v20.7.0
+
+D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest
+λ npm init
+This utility will walk you through creating a package.json file.
+It only covers the most common items, and tries to guess sensible defaults.
+
+See `npm help init` for definitive documentation on these fields
+and exactly what they do.
+
+Use `npm install <pkg>` afterwards to install a package and
+save it as a dependency in the package.json file.
+
+Press ^C at any time to quit.
+package name: (jest) jest_testing
+version: (1.0.0) 1.0.0
+description: For Unit Testing Course
+entry point: (index.js)
+test command:
+git repository:
+keywords:
+author:
+license: (ISC)
+About to write to D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest\package.json:
+
+{
+  "name": "jest_testing",
+  "version": "1.0.0",
+  "description": "For Unit Testing Course",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
+
+
+Is this OK? (yes) yes
+npm notice
+npm notice New minor version of npm available! 10.1.0 -> 10.6.0
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v10.6.0
+npm notice Run npm install -g npm@10.6.0 to update!
+npm notice
+
+D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest (jest_testing@1.0.0)
+λ npm i jest --save-dev
+
+added 283 packages, and audited 284 packages in 53s
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest (jest_testing@1.0.0)
+λ
+
+Learn Jest JS Unit Testing in Arabic #03 - Test Driven Development And Your First Test
+--------------------------------------------------------------------------------------
+
+Testing Rules
+
+[1] Get The Function To Test
+[2] Give Input To The Function
+[3] Define What Is The Output
+[4] Check For The Output
+
+TDD => Test Driven Development
+
+[1] Think About What Your Code Will Do
+[2] Write The Code
+[3] Test The Code
+
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest> ls
+
+
+    Directory: D:\مجلد جديد\JavaScript Unit Testing With Jest
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----          5/1/2024   9:03 PM                Jest
+-a----          5/1/2024   8:47 PM           4572 notes.txt
+-a----         4/30/2024   8:58 PM         744788 Testing Cycle.png
+
+
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest> cd Jest
+
+================================================================
+
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest> npm test
+
+> jest_testing@1.0.0 test
+> echo "Error: no test specified" && exit 1
+
+"Error: no test specified"
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest>
+
+================================================================
+
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest> npm test
+ PASS  ./say.test.js
+  √ Say Jest (3 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.297 s, estimated 2 s
+Ran all test suites matching /d:\\مجلد جديد\\JavaScript Unit Testing With Jest\\Jest\\say.test.js/i with tests matching "Say Jest".
+
+================================================================
+
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest> npm test
+
+ FAIL  ./say.test.js
+  × Say Jest (6 ms)
+
+  ● Say Jest
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Hello Jests"
+    Received: "Hello Jest"
+
+      2 |
+      3 | test("Say Jest", () => {
+    > 4 |   expect(say()).toBe("Hello Jests");
+        |                 ^
+      5 | });
+      6 |
+
+      at Object.toBe (say.test.js:4:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.193 s, estimated 2 s
+Ran all test suites matching /d:\\مجلد جديد\\JavaScript Unit Testing With Jest\\Jest\\say.test.js/i with tests matching "Say Jest".
+================================================================
+
+package.json:
+-------------
+
+{
+  "name": "jest_testing",
+  "version": "1.0.0",
+  "description": "For Unit Testing Course",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --watchAll"
+  },
+  "author": "Elzero",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
+
+================================================================
+
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest\jest> npm test
+
+> jest_testing@1.0.0 test
+> jest
+
+ FAIL  ./say.test.js
+  × Say Jest (6 ms)
+
+  ● Say Jest
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Hello Jests"
+    Received: "Hello Jest"
+
+      2 |
+      3 | test("Say Jest", () => {
+    > 4 |   expect(say()).toBe("Hello Jests");
+        |                 ^
+      5 | });
+      6 |
+
+      at Object.toBe (say.test.js:4:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.081 s
+Ran all test suites.
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest\jest> npm test
+
+> jest_testing@1.0.0 test
+> jest
+
+ PASS  ./say.test.js
+  √ Say Jest (2 ms)
+
+Test Suites: 1 passed, 1 total
+ FAIL  ./say.test.js
+  × Say Jest (26 ms)
+
+  ● Say Jest
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Hello Jest 1"
+    Received: "Hello Jest"
+
+      2 |
+      3 | test("Say Jest", () => {
+    > 4 |   expect(say()).toBe("Hello Jest 1");
+        |                 ^
+      5 | });
+      6 |
+
+      at Object.toBe (say.test.js:4:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.148 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+Learn Jest JS Unit Testing in Arabic #04 - Jest Global Methods Test Part 1
+--------------------------------------------------------------------------
+
+PS D:\مجلد جديد\JavaScript Unit Testing With Jest\jest> npm test
+
+> jest_testing@1.0.0 test
+> jest --watchAll
+
+ PASS  __tests__/sum.test.js
+ PASS  __tests__/say.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        1.875 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+
+/*
+function sayHello() {
+  return `Hello Jest`;
+}
+
+module.exports = sayHello;
+*/
+
+/*
+const say = require("../say");
+
+test("Say Jest", () => {
+  expect(say()).toBe("Hello Jest");
+});
+*/
+
+===================================
+
+/*
+const theSum = (num) => {
+  return num;
+};
+
+module.exports = theSum;
+*/
+
+/*
+const theSum = require("../sum");
+
+test("Return The Number", () => {
+  expect(theSum(10)).toBe(10);
+});
+*/
+
+================================================================
+
+  ● Return The Number 1 + Number 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 40
+    Received: 15
+
+       9 |
+      10 | test("Return The Number 1 + Number 2", () => {
+    > 11 |   expect(theSum(15, 25)).toBe(40);
+         |                          ^      12 | });
+      13 |
+
+      at Object.toBe (__tests__/sum.test.js:11:26)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        1.645 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+const theSum = (num) => {
+  return num;
+};
+
+module.exports = theSum;
+*/
+
+/*
+test("Return The Number 1 + Number 2", () => {
+  expect(theSum(15, 25)).toBe(40);
+});
+*/
+
+================================================================
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: NaN
+
+       5 |
+       6 | test("Return The Number", () => {
+    >  7 |   expect(theSum(10)).toBe(10);
+         |                      ^
+       8 | });
+       9 |
+      10 | test("Return The Number 1 + Number 2", () => {
+
+      at Object.toBe (__tests__/sum.test.js:7:22)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        1.622 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+const theSum = (num1, num2) => {
+  return num1 + num2;
+};
+
+module.exports = theSum;
+*/
+
+/*
+test("Return The Number 1 + Number 2", () => {
+  expect(theSum(15, 25)).toBe(40);
+});
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        2.058 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+test("Return The Number 1 + Number 2", () => {
+  expect(theSum(15, 25)).toBe(40);
+});
+*/
+
+/*
+const theSum = (num1, num2 = 0) => {
+  return num1 + num2;
+};
+
+module.exports = theSum;
+*/
+
+================================================================
+
+ PASS  __tests__/sum.test.js
+ PASS  __tests__/say.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        1.389 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+/*
+test("Return The Number 1 + Number 2", () => {
+  expect(theSum(15, 25)).toBe(40);
+});
+*/
+
+/*
+const theSum = (num1, num2) => {
+  return num1 + (num2 || null);
+};
+
+module.exports = theSum;
+*/
+
+================================================================
+
+ PASS  __tests__/sum.test.js
+ PASS  __tests__/say.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        1.589 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+test("Return The Number 1 + Number 2 + Number 3", () => {
+  expect(theSum(10, 20, 30)).toBe(60);
+});
+*/
+
+/*
+const theSum = (num1, num2, num3) => {
+  return num1 + (num2 || null) + (num3 || null);
+};
+
+module.exports = theSum;
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        1.965 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+/*
+test("Return 0 If No Number", () => {
+  expect(theSum()).toBe(0);
+});
+*/
+
+/*
+const theSum = (num1, num2, num3) => {
+  return (num1 || 0) + (num2 || null) + (num3 || null);
+};
+
+module.exports = theSum;
+*/
+
+================================================================
+
+Learn Jest JS Unit Testing in Arabic #05 - Jest Global Methods Test Part 2
+--------------------------------------------------------------------------
+
+ PASS  __tests__/sum.test.js
+ PASS  __tests__/say.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        1.487 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+/*
+test("Return The Number 1 + Number 2 + Number 3 + Number 4", () => {
+  expect(theSum(10, 20, 30, 10)).toBe(70);
+});
+*/
+
+/*
+const theSum = (num1, num2, num3, num4) => {
+  return (num1 || 0) + (num2 || null) + (num3 || null) + (num4 || null);
+};
+
+module.exports = theSum;
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ FAIL  __tests__/sum.test.js
+  ● Return 0 If No Number
+
+    TypeError: Reduce of empty array with no initial value
+        at Array.reduce (<anonymous>)
+
+      59 |   //   return previousValue + currentValue;
+      60 |   // });
+    > 61 |   return numbers.reduce((pv, cv) => pv + cv);
+         |                  ^
+      62 | };
+      63 |
+      64 | module.exports = theSum;
+
+      at reduce (sum.js:61:18)
+      at Object.theSum (__tests__/sum.test.js:23:10)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        1.385 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+/*
+test("Return The Sum Result Of All Numbers", () => {
+  expect(theSum(1, 9, 10, 40, 20, 10, 100, 10)).toBe(200);
+});
+*/
+
+/*
+const theSum = (...numbers) => {
+  // return args.reduce((previousValue, currentValue) => {
+  //   return previousValue + currentValue;
+  // });
+  return numbers.reduce((pv, cv) => pv + cv);
+};
+
+module.exports = theSum;
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        1.339 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+const theSum = (...numbers) => {
+  return numbers.reduce((pv, cv) => pv + cv, 0); // initialValue: 0
+};
+
+// ES6:
+// const theSum = (...numbers) => numbers.reduce((pv, cv) => pv + cv, 0); // initialValue: 0;
+
+module.exports = theSum;
+*/
+
+Learn Jest JS Unit Testing in Arabic #06 - Jest Global Methods Describe
+-----------------------------------------------------------------------
+describe('', () => {});
+
+Learn Jest JS Unit Testing in Arabic #07 - Describe And Test Advanced Training's
+--------------------------------------------------------------------------------
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+ FAIL  __tests__/input.test.js
+  ● Validate The Input Field › Check If Name Is Empty
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Unknown"
+    Received: undefined
+
+      3 | describe("Validate The Input Field", () => {
+      4 |   test("Check If Name Is Empty", () => {
+    > 5 |     expect(theFilter()).toBe("Unknown");
+        |                         ^
+      6 |     //  Expected: "Unknown";
+      7 |     //  Received: undefined;
+      8 |   });
+
+      at Object.toBe (__tests__/input.test.js:5:25)
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        3.206 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+/*
+const theFilter = require("../input");
+
+describe("Validate The Input Field", () => {
+  test("Check If Name Is Empty", () => {
+    expect(theFilter()).toBe("Unknown");
+    //  Expected: "Unknown";
+    //  Received: undefined;
+  });
+});
+*/
+
+/*
+function filterName(name) {
+  return name;
+}
+
+module.exports = filterName;
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        1.78 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+/*
+const theFilter = require("../input");
+
+describe("Validate The Input Field", () => {
+  test("Check If Name Is Empty", () => {
+    expect(theFilter()).toBe("Unknown");
+  });
+});
+*/
+
+/*
+function filterName(name) {
+  if (name === undefined) {
+    name = "Unknown";
+  }
+  return name;
+}
+
+module.exports = filterName;
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+ PASS  __tests__/input.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        2.315 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+  test("Check For Spaces (Start + End)", () => {
+    expect(theFilter(" Osama ")).toBe("Osama");
+  });
+*/
+
+/*
+function filterName(name) {
+  if (name.startsWith(" ") || name.endsWith(" ")) {
+    name = name.trim();
+    // String.trim(): string
+    // Removes the leading and trailing white space and line terminator characters from a string.
+  }
+  return name;
+}
+
+module.exports = filterName;
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        1.948 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+test("Check If Name Length > 10 Characters", () => {
+  expect(theFilter("Osama_Mohamed_Elsayed")).toBe("Osama_Moha");
+});
+*/
+
+/*
+function filterName(name) {
+  if (name.length > 10) {
+    name = name.substring(0, 10); // => 0,1,2,3,4,5,6,7,8,9
+    // String.substring(start: number, end?: number | undefined): string
+    // The zero-based index number indicating the beginning of the substring.
+    // Returns the substring at the specified location within a String object.
+  }
+  return name;
+}
+*/
+
+================================================================
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+ PASS  __tests__/input.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.471 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+/*
+test("Check If Name Not Starts With Underscore", () => {
+  expect(theFilter("_Osama")).toBe("Osama");
+});
+*/
+
+/*
+function filterName(name) {
+  if (name.startsWith("_")) {
+    name = name.substring(1); // 1 to infinity ∞
+  }
+  return name;
+}
+*/
+
+Learn Jest JS Unit Testing in Arabic #08 - Write Simple Comments From Tests
+---------------------------------------------------------------------------
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        6.889 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+[› Press f to run only failed tests.]
+
+No failed test found.
+Run Jest without `--onlyFailures` or with `--all` to run all tests.
+
+Watch Usage: Press w to show more.
+
+[› Press f to run only failed tests.] again
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.664 s, estimated 5 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+[D:\مجلد جديد\JavaScript Unit Testing With Jest\Jest\sum.js]:
+--------------------------------------------------------------
+
+/*
+  JSDoc: JavaScript Documentation
+*/
+
+/*
+  theSum Function
+  [1] Return 0 If No Number Passed
+  [2] Return The Number If Its Only The Number Passed
+  [3] If Theres 2 Numbers It Add Number 1 + 2
+  [4] If Theres 3 Numbers It Add Number 1 + 2 + 3
+  [5] If You have Any Number Of Numbers It Will Sum All The Numbers
+*/
+
+[Jest\input.js]:
+----------------
+
+/*
+  [1] If No Name Is Given It Will Show "Unknown"
+  [2] If Name Starts Or End With Space It Will Ne Trimmed
+  [3] If Name Length > 10 It Will Show Only First 10 Characters
+  [4] If Name Starts With Underscore It Will Not Show The Underscore
+*/
+
+================================================================
+
+Learn Jest JS Unit Testing in Arabic #09 - Jest Global Methods Test Only And Skip
+---------------------------------------------------------------------------------
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.254 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+[Jest\__tests__\sum.test.js]:
+-----------------------------
+
+test.only("Return The Number 1 + Number 2", () => {
+    expect(theSum(15, 25)).toBe(40);
+});
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       5 skipped, 6 passed, 11 total
+Snapshots:   0 total
+Time:        3.299 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+[Jest\__tests__\sum.test.js]:
+-----------------------------
+
+test.only("Return The Number 1 + Number 2", () => {
+    expect(theSum(15, 25)).toBe(40);
+});
+
+test.only("Return The Number 1 + Number 2 + Number 3", () => {
+    expect(theSum(10, 20, 30)).toBe(60);
+});
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:79:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       4 skipped, 7 passed, 11 total
+Snapshots:   0 total
+Time:        2.163 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+[Jest\__tests__\sum.test.js]:
+-----------------------------
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:87:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       4 skipped, 7 passed, 11 total
+Snapshots:   0 total
+Time:        1.872 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+describe.only("If No Numbers Or Only One Number", () => {
+
+  test("Return 0 If No Number", () => {
+    expect(theSum()).toBe(0);
+  });
+
+  test("Return The Number", () => {
+    expect(theSum(10)).toBe(10);
+  });
+});
+
+================================================================
+
+[Jest\__tests__\sum.test.js]:
+-----------------------------
+
+test.skip("Return The Number 1 + Number 2 + Number 3 + Number 4", () => {
+  expect(theSum(10, 20, 30, 10)).toBe(70);
+});
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:87:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       4 skipped, 7 passed, 11 total
+Snapshots:   0 total
+Time:        1.975 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+[Jest\__tests__\sum.test.js]:
+-----------------------------
+
+test.skip("Return The Number 1 + Number 2", () => {
+    expect(theSum(15, 25)).toBe(40);
+});
+
+test.skip("Return The Number 1 + Number 2 + Number 3 + Number 4", () => {
+   expect(theSum(10, 20, 30, 10)).toBe(70);
+});
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:87:9)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       4 skipped, 7 passed, 11 total
+Snapshots:   0 total
+Time:        2.614 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+[Jest\__tests__\sum.test.js]:
+-----------------------------
+
+describe.skip("If More Than One Number", () => {
+  // test.only("Return The Number 1 + Number 2", () => {
+  //   expect(theSum(15, 25)).toBe(40);
+  // });
+
+  // test.only("Return The Number 1 + Number 2 + Number 3", () => {
+  //   expect(theSum(10, 20, 30)).toBe(60);
+  // });
+
+  // test.skip("Return The Number 1 + Number 2", () => {
+  //   expect(theSum(15, 25)).toBe(40);
+  // });
+
+  test("Return The Number 1 + Number 2", () => {
+  expect(theSum(15, 25)).toBe(40);
+  });
+
+  test("Return The Number 1 + Number 2 + Number 3", () => {
+  expect(theSum(10, 20, 30)).toBe(60);
+  });
+
+  // test.skip("Return The Number 1 + Number 2 + Number 3 + Number 4", () => {
+  //   expect(theSum(10, 20, 30, 10)).toBe(70);
+  // });
+
+  test("Return The Number 1 + Number 2 + Number 3 + Number 4", () => {
+  expect(theSum(10, 20, 30, 10)).toBe(70);
+  });
+
+  test("Return The Sum Result Of All Numbers", () => {
+  expect(theSum(1, 9, 10, 40, 20, 10, 100, 10)).toBe(200);
+  });
+});
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/input.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       4 skipped, 7 passed, 11 total
+Snapshots:   0 total
+Time:        1.926 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+Learn Jest JS Unit Testing in Arabic Learn Jest JS Unit Testing in Arabic #10 - Jest Global Methods BeforeAll And AfterAll
+--------------------------------------------------------------------------------------------------------------------------
+
+[Jest\__tests__\say.test.js]:
+-----------------------------
+
+const say = require("../say");
+
+test("Say Jest Message", () => {
+  expect(say()).toBe("Hello Jest");
+});
+
+[Jest\methods.js]:
+------------------
+
+/*
+  beforeAll(fn, timeout)
+  beforeEach(fn, timeout)
+*/
+
+beforeAll(() => {
+  // Connect To Database
+  // Empty Testing Table
+  // Add Dummy Data For Testing
+  // Prepare Everything Before Testing
+}, 5000); // defaults 5s
+
+afterAll(() => {
+  // Clean Database
+  // Clean Cache
+  // Add Dummy Data For Testing
+  // Prepare Everything Before Testing
+});
+
+Learn Jest JS Unit Testing in Arabic #11 - Jest Matchers Part 1 And Trainings
+-----------------------------------------------------------------------------
+
+[Jest\__tests__\all.test.js]:
+-----------------------------
+
+test("Check If Array Contains 6 Elements 1st Method", () => {
+  expect(allData.length).toBe(6);
+});
+
+test("Check If Array Contains 6 Elements 2nd Method", () => {
+  expect(allData).toHaveLength(6);
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/all.test.js
+ PASS  __tests__/input.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 9 passed, 13 total
+Snapshots:   0 total
+Time:        2.089 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+test("Check If Array Contains 6 Elements 2nd Method", () => {
+  expect("Osamaa").toHaveLength(6);
+});
+test("Check If Array Contains 6 Elements 2nd Method", () => {
+  expect("Osama").toHaveLength(6);
+});
+
+
+ RUNS  __tests__/all.test.js
+ FAIL  __tests__/all.test.js
+
+  ● Check If Array Contains 6 Elements
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ RUNS  __tests__/all.test.js
+
+    Expected length: 6
+    Received length: 5
+    Received string: "Osama"
+
+      13 | });
+      14 | test("Check If Array Contains 6 Elements 2nd Method", () => {
+    > 15 |   expect("Osama").toHaveLength(6);
+         |                   ^
+      16 | });
+      17 |
+
+      at Object.toHaveLength (__tests__/all.test.js:15:19)
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 10 passed, 15 total
+Snapshots:   0 total
+Time:        2.319 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 6];
+
+test("Check If Array Contains Number 3", () => {
+  expect(allData).toContain(3);
+});
+
+
+ PASS  __tests__/all.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 10 passed, 14 total
+Snapshots:   0 total
+Time:        1.861 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+const myData = [1, 2, 2, 4, 5, 6];
+
+test("Check If Array Contains Number 3", () => {
+  expect(allData).toContain(3);
+});
+
+
+ FAIL  __tests__/all.test.js
+  ● Check If Array Contains Number 3
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 3
+    Received array: [1, 2, 2, 4, 5, 6]
+
+      17 |
+      18 | test("Check If Array Contains Number 3", () => {
+    > 19 |   expect(allData).toContain(3);
+         |                   ^
+      20 | });
+      21 |
+
+      at Object.toContain (__tests__/all.test.js:19:19)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+
+ RUNS  __tests__/sum.test.js
+ PASS  __tests__/sum.test.js
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ RUNS  __tests__/sum.test.js
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 9 passed, 14 total
+Snapshots:   0 total
+Time:        2.187 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 5];
+
+test("Check If Array Not Contains Number 6", () => {
+  expect(allData).not.toContain(6);
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ FAIL  __tests__/all.test.js
+
+  ● Check If Array Not Contains Number 6
+
+    expect(received).not.toContain(expected) // indexOf
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 11 passed, 15 total
+Snapshots:   0 total
+Time:        2.054 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 5];
+
+test("Check If Array Not Contains 5 Elements", () => {
+  expect(allData).not.toHaveLength(5);
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/all.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 12 passed, 16 total
+Snapshots:   0 total
+Time:        1.988 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 5];
+
+test("Check If Array Not Contains Number Zero", () => {
+  for (let i = 0; i < allData.length; i++) {
+    expect(allData[i]).not.toBe(0);
+  }
+  expect(allData).not.toContain(0);
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 13 passed, 17 total
+Snapshots:   0 total
+Time:        2.889 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+----------------------------------
+----------------------------------
+----------------------------------
+
+const myData = [0, 2, 3, 4, 5, 5];
+
+test("Check If Array Not Contains Number Zero", () => {
+  for (let i = 0; i < allData.length; i++) {
+    expect(allData[i]).not.toBe(0);
+  }
+  expect(allData).not.toContain(0);
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ PASS  __tests__/say.test.js
+
+ PASS  __tests__/input.test.js
+
+ FAIL  __tests__/all.test.js
+
+  ● Check If Array Not Contains Number Zero
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not 0
+
+      30 | test("Check If Array Not Contains Number Zero", () => {
+      31 |   for (let i = 0; i < allData.length; i++) {
+      at Object.toBe (__tests__/all.test.js:32:28)
+
+
+ RUNS  __tests__/all.test.js
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 12 passed, 17 total
+Snapshots:   0 total
+Time:        2.251 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+Learn Jest JS Unit Testing in Arabic #12 - Jest Matchers Part 2 And Trainings
+-----------------------------------------------------------------------------
+
+const myData = [1, 2, 3, 4, 5, 5];
+
+test("Check If Array Contains Only Numbers 1st Method", () => {
+  for (let i = 0; i < allData.length; i++) {
+    expect(isNaN(allData[i])).toBe(false);
+  }
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 14 passed, 18 total
+Snapshots:   0 total
+Time:        4.86 s, estimated 7 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+
+const myData = [1, 2, 3, "A", 5, 5];
+------------------------------------
+
+ PASS  __tests__/say.test.js
+
+ FAIL  __tests__/all.test.js
+
+  ● Check If Array Contains Only Numbers
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      37 | test("Check If Array Contains Only Numbers", () => {
+      38 |   for (let i = 0; i < allData.length; i++) {
+    > 39 |     expect(isNaN(allData[i])).toBe(false);
+         |                               ^
+      40 |   }
+      41 | });
+      42 |
+
+      at Object.toBe (__tests__/all.test.js:39:31)
+
+
+ PASS  __tests__/input.test.js
+
+ RUNS  __tests__/all.test.js
+ RUNS  __tests__/sum.test.js
+ PASS  __tests__/sum.test.js
+
+ RUNS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ RUNS  __tests__/sum.test.js
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 13 passed, 18 total
+Snapshots:   0 total
+Time:        4.808 s, estimated 5 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 5];
+
+test("Check If Array Contains Only Numbers 2nd Method", () => {
+  for (let i = 0; i < allData.length; i++) {
+    expect(isNaN(allData[i])).toBeFalsy();
+  }
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 15 passed, 19 total
+Snapshots:   0 total
+Time:        2.737 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+
+const myData = [1, 2, 3, "A", 5, 5];
+------------------------------------
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ FAIL  __tests__/all.test.js
+
+  ● Check If Array Contains Only Numbers 1st Method
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      37 | test("Check If Array Contains Only Numbers 1st Method", () => {
+      38 |   for (let i = 0; i < allData.length; i++) {
+    > 39 |     expect(isNaN(allData[i])).toBe(false);
+         |
+    ^
+      40 |   }
+      41 | });
+      42 |
+
+      at Object.toBe (__tests__/all.test.js:39:31)
+
+  ● Check If Array Contains Only Numbers 2nd Method
+
+    expect(received).toBeFalsy()
+
+    Received: true
+
+      43 | test("Check If Array Contains Only Numbers 2nd Method", () => {
+      44 |   for (let i = 0; i < allData.length; i++) {
+    > 45 |     expect(isNaN(allData[i])).toBeFalsy();
+         |
+    ^
+      46 |   }
+      47 | });
+      48 |
+
+      at Object.toBeFalsy (__tests__/all.test.js:45:31)
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       2 failed, 4 skipped, 13 passed, 19 total
+Snapshots:   0 total
+Time:        3.967 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 5];
+
+test("Check If Array Contains Only Numbers 3rd Method", () => {
+  for (let i = 0; i < allData.length; i++) {
+    expect(isNaN(allData[i])).not.toBeTruthy();
+  }
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 16 passed, 20 total
+Snapshots:   0 total
+Time:        2.907 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 5];
+
+test("Check If Array First Element Is Larger Than 1", () => {
+  expect(allData[0]).toBeGreaterThan(1);
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ FAIL  __tests__/all.test.js
+  ● Check If Array First Element Is Larger Than 1
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+      54 |
+      55 | test("Check If Array First Element Is Larger Than 1", () => {
+    > 56 |   expect(allData[0]).toBeGreaterThan(1);
+         |                      ^
+      57 | });
+      58 |
+
+      at Object.toBeGreaterThan (__tests__/all.test.js:56:22)
+
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 16 passed, 21 total
+Snapshots:   0 total
+Time:        2.293 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+
+const myData = [2, 2, 3, 4, 5, 5];
+----------------------------------
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/all.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 17 passed, 21 total
+Snapshots:   0 total
+Time:        2.656 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [1, 2, 3, 4, 5, 5];
+const myData = [2, 2, 3, 4, 5, 5];
+
+test("Check If Array First Element Is Larger Than 1", () => {
+  expect(allData[0]).toBeGreaterThanOrEqual(1);
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ PASS  __tests__/say.test.js
+
+ RUNS  __tests__/all.test.js
+ RUNS  __tests__/all.test.js
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 17 passed, 21 total
+Snapshots:   0 total
+Time:        5.494 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [2, 2, 3, 4, 5, 5];
+
+test("Check If Array First Element Is Less Than 5", () => {
+  expect(allData[0]).toBeLessThan(5);
+  // expect(allData[0]).toBeLessThanOrEqual(1);
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/all.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/input.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 18 passed, 22 total
+Snapshots:   0 total
+Time:        2.455 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+
+const myData = [5, 2, 3, 4, 5, 5];
+----------------------------------
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ FAIL  __tests__/all.test.js
+
+  ● Check If Array First Element Is Less Than 5
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 5
+    Received:   5
+
+      60 |
+      61 | test("Check If Array First Element Is Less Than 5", () => {
+    > 62 |   expect(allData[0]).toBeLessThan(5);
+         |                      ^
+      63 |   // expect(allData[0]).toBeLessThanOrEqual(1);
+      64 | });
+      65 |
+
+      at Object.toBeLessThan (__tests__/all.test.js:62:22)
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 17 passed, 22 total
+Snapshots:   0 total
+Time:        3.536 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+const myData = [5, 2, 3, 4, 5, 5];
+
+test("Check If Array First Element Is Less Than 5", () => {
+  // expect(allData[0]).toBeLessThan(5);
+  expect(allData[0]).toBeLessThanOrEqual(5);
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/all.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 18 passed, 22 total
+Snapshots:   0 total
+Time:        2.381 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+Learn Jest JS Unit Testing in Arabic #13 - Jest Matchers Part 3 And Trainings
+-----------------------------------------------------------------------------
+
+test("Check For Undefined", () => {
+  let a = 1;
+  expect(a).toBeUndefined();
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ FAIL  __tests__/all.test.js
+  ● Check For Undefined
+
+    expect(received).toBeUndefined()
+
+    Received: 1
+
+      67 | test("Check For Undefined", () => {
+      68 |   let a = 1;
+    > 69 |   expect(a).toBeUndefined();
+         |             ^
+      70 | });
+      71 |
+
+      at Object.toBeUndefined (__tests__/all.test.js:69:13)
+
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 18 passed, 23 total
+Snapshots:   0 total
+Time:        2.287 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+test("Check For Undefined", () => {
+  // let a = 1;
+  let a;
+  expect(a).toBeUndefined();
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+
+ RUNS  __tests__/all.test.js
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 19 passed, 23 total
+Snapshots:   0 total
+Time:        2.259 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+test("Check For Substring Inside String By RegExp", () => {
+  let myString = "I Love Elzero Web School";
+  expect(myString).toMatch(/Elzero/);
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ PASS  __tests__/say.test.js
+
+ PASS  __tests__/input.test.js
+
+ PASS  __tests__/all.test.js
+
+ RUNS  __tests__/all.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 20 passed, 24 total
+Snapshots:   0 total
+Time:        2.253 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+test("Check For Substring Inside String By RegExp", () => {
+  let myString = "I Love Elzero Web School";
+  // expect(myString).toMatch(/Elzero/);
+  expect(myString).toMatch(/elzero/);
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+
+ FAIL  __tests__/all.test.js
+
+  ● Check For Substring Inside String By RegExp
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /elzero/
+    Received string:  "I Love Elzero Web School"
+
+      74 |   let myString = "I Love Elzero Web School";
+      75 |   // expect(myString).toMatch(/Elzero/);
+    > 76 |   expect(myString).toMatch(/elzero/);
+         |                    ^
+      77 | });
+      78 |
+
+      at Object.toMatch (__tests__/all.test.js:76:20)
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 19 passed, 24 total
+Snapshots:   0 total
+Time:        2.799 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+test("Check For Property Age", () => {
+  let myObject1 = { name: "Osama", age: 37 };
+  expect(myObject1).toHaveProperty("age");
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+
+ RUNS  __tests__/all.test.js
+
+ RUNS  __tests__/all.test.js
+ PASS  __tests__/all.test.js
+
+ RUNS  __tests__/all.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 21 passed, 25 total
+Snapshots:   0 total
+Time:        2.177 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+test("Check For Property Age", () => {
+  let myObject1 = { name: "Osama", age: 37 };
+  // expect(myObject1).toHaveProperty("age");
+  expect(myObject1).toHaveProperty("ages");
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ FAIL  __tests__/all.test.js
+  ● Check For Property Age
+
+    expect(received).toHaveProperty(path)
+
+    Expected path: "ages"
+    Received path: []
+
+    Received value: {"age": 37, "name": "Osama"}
+
+      80 |   let myObject1 = { name: "Osama", age: 37 };
+      81 |   // expect(myObject1).toHaveProperty("age");
+    > 82 |   expect(myObject1).toHaveProperty("ages");
+         |                    ^
+      83 | });
+      84 |
+
+      at Object.toHaveProperty (__tests__/all.test.js:82:20)
+
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 20 passed, 25 total
+Snapshots:   0 total
+Time:        1.865 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+test("Check For Property Age Value Is 37", () => {
+  let myObject2 = {
+    name: "Osama",
+    age: 37,
+  };
+  expect(myObject2).toHaveProperty("age", 37);
+});
+
+
+ PASS  __tests__/all.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/input.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 22 passed, 26 total
+Snapshots:   0 total
+Time:        1.741 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+test("Check For Property Age Value Is 37", () => {
+  let myObject2 = {
+    name: "Osama",
+    // age: 37,
+    age: 38,
+  };
+  expect(myObject2).toHaveProperty("age", 37);
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/input.test.js
+ FAIL  __tests__/all.test.js
+  ● Check For Property Age Value Is 37
+
+    expect(received).toHaveProperty(path, value)
+
+    Expected path: "age"
+
+    Expected value: 37
+    Received value: 38
+
+      89 |     age: 38,
+      90 |   };
+    > 91 |   expect(myObject2).toHaveProperty("age", 37);
+         |                     ^
+      92 | });
+      93 |
+
+      at Object.toHaveProperty (__tests__/all.test.js:91:21)
+
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 21 passed, 26 total
+Snapshots:   0 total
+Time:        1.698 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+test("Check For Property Age Value Is 37", () => {
+  let myObject2 = {
+    name: "Osama",
+    // age: 37,
+    age: 38,
+  };
+  expect(myObject2).toHaveProperty("ages", 38);
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/say.test.js
+ FAIL  __tests__/all.test.js
+  ● Check For Property Age Value Is 37
+
+    expect(received).toHaveProperty(path, value)
+
+    Expected path: "ages"
+    Received path: []
+
+    Expected value: 38
+    Received value: {"age": 38, "name": "Osama"}
+
+      89 |     age: 38,
+      90 |   };
+    > 91 |   expect(myObject2).toHaveProperty("ages", 38);
+         |                     ^
+      92 | });
+      93 |
+
+      at Object.toHaveProperty (__tests__/all.test.js:91:21)
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 21 passed, 26 total
+Snapshots:   0 total
+Time:        1.833 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.
+
+================================================================
+
+test("Check For Property Age Value Is 37", () => {
+  let myObject2 = {
+    name: "Osama",
+    // age: 37,
+    age: 38,
+  };
+  expect(myObject2).toHaveProperty("age", 38);
+});
+
+================================================================
+
+Learn Jest JS Unit Testing in Arabic #14 - Create Your Own Matchers Part 1
+--------------------------------------------------------------------------
+
+expect.extend({
+  toBeLargerThan(received, target) {
+    const pass = received > target;
+    if (pass) {
+      return {
+        message: () => `Expected ${received} To Be Larger Than ${target}`,
+        pass: true,
+      };
+    } else {
+      return {
+        message: () =>
+          `Error: Expected ${received} To Be Larger Than ${target}`,
+        pass: false,
+      };
+    }
+  },
+});
+
+test("Check If Number Is Larger Than Other Number", () => {
+  expect(10).toBeLargerThan(8);
+});
+
+
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 23 passed, 27 total
+Snapshots:   0 total
+Time:        1.756 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+else {
+      return {
+        message: () =>
+          `Error: Expected ${received} To Be Larger Than ${target}; But ${received} Is Not Larger Than ${target}`,
+        pass: false,
+      };
+    }
+
+test("Check If Number Is Larger Than Other Number", () => {
+  // expect(10).toBeLargerThan(8);
+  expect(10).toBeLargerThan(12);
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ FAIL  __tests__/all.test.js
+  ● Check If Number Is Larger Than Other Number
+
+    Error: Expected 10 To Be Larger Than 12; But 10 Is Not Larger Than 12
+
+      112 | test("Check If Number Is Larger Than Other Number", () => {
+      113 |   // expect(10).toBeLargerThan(8);
+    > 114 |   expect(10).toBeLargerThan(12);
+          |              ^
+      115 | });
+      116 |
+
+      at Object.toBeLargerThan (__tests__/all.test.js:114:14)
+
+
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 22 passed, 27 total
+Snapshots:   0 total
+Time:        2.301 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+if (pass) {
+  return {
+    message: () => `Expected ${received} To Be Larger Than ${target}`,
+    pass: false,
+  };
+}
+else {
+  return {
+    message: () => `Error: Expected ${received} To Be Larger Than ${target}`,
+    pass: true,
+  };
+}
+
+test("Check If Number Is Larger Than Other Number", () => {
+  expect(10).toBeLargerThan(8);
+});
+
+
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ FAIL  __tests__/all.test.js
+  ● Check If Number Is Larger Than Other Number
+
+    Expected 10 To Be Larger Than 8
+
+      134 |
+      135 | test("Check If Number Is Larger Than Other Number", () => {
+    > 136 |   expect(10).toBeLargerThan(8);
+          |              ^
+      137 | });
+      138 |
+
+      at Object.toBeLargerThan (__tests__/all.test.js:136:14)
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 4 skipped, 23 passed, 28 total
+Snapshots:   0 total
+Time:        1.484 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press i to run failing tests interactively.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+test("Check If Number Is Larger Than Other Number", () => {
+  // expect(10).toBeLargerThan(8);
+  expect(10).toBeLargerThan(12);
+});
+
+
+Time:        1.434 s, estimated 2
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/all.test.js
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 24 passed, 28 total
+Snapshots:   0 total
+Time:        1.45 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+expect.extend({
+  toBeLargerThan(received, target) {
+    const pass = received > target;
+    if (pass) {
+      return {
+        message: () => `Expected ${received} To Be Larger Than ${target}`,
+        pass: true,
+      };
+    } else {
+      return {
+        message: () =>
+          `Error: Expected ${received} To Be Larger Than ${target}; But ${received} Is Not Larger Than ${target}`,
+        pass: false,
+      };
+    }
+  },
+});
+
+test("Check If Number Is Larger Than Other Number", () => {
+  expect(10).toBeLargerThan(9);
+});
+
+
+ PASS  __tests__/say.test.js
+ PASS  __tests__/input.test.js
+ PASS  __tests__/sum.test.js
+  ● Console
+
+    console.log
+      0
+
+      at Object.log (__tests__/sum.test.js:95:9)
+
+ PASS  __tests__/all.test.js
+
+
+Test Suites: 4 passed, 4 total
+Tests:       4 skipped, 24 passed, 28 total
+Snapshots:   0 total
+Time:        1.475 s, estimated 2 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+================================================================
+================================================================
+================================================================
+================================================================
+================================================================
+================================================================
+
+https://docs.trunk.io
+https://riptutorial.com
+====================================================================

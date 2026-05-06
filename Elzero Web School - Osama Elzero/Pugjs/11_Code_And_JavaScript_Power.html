@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="description" content="Learn PugJs">
+    <title>My Resume</title>
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="font-awesome.css">
+    <link rel="stylesheet" href="main.css">
+  </head>
+  <body>
+    <div class="main-container" id="main">
+      <h2 class="main-title">My Skills</h2>
+      <ul class="skill-list">
+        <!-- li(class='testing ' + className) PHP => <li class="testing undefined">PHP</li>-->
+        <li>PHP</li>
+        <li>MySQL</li>
+        <li>Sass</li>
+        <li>PugJs</li>
+      </ul>
+      <div class="the-font">Parent Div</div>
+      <div class="parent">Parent Div
+        <div class="child className">Child Div</div>
+        <div class="child the-font">Child Div</div>
+      </div>
+      <div>This <strong>Tag</strong> Will Not Appear</div>
+      <!-- Buffered Code ¶-->
+      <div>This &lt;strong&gt;Tag&lt;/strong&gt; Will Not Appear</div>
+      <!-- Unescaped Buffered Code ¶-->
+      <div>This <strong>Tag</strong> Will Not Appear</div>
+      <p id="main">I Love <b>PugJs</b> And <b>Sass</b></p>
+      <p class="main">I Love <b>PugJs</b> And <b>Sass</b></p>
+      This Text Belong To Main Div
+    </div>
+    <form>
+      <h2 class="contact-title">Contact Me</h2>
+      <input class="f-c" type="text" name="user" style="background-color:blue;">
+      <input class="f-c" type="email" name="email">
+      <input class="f-c" type="text" name="subj">
+      <button>Send</button>
+      <button>Reset</button>
+    </form>
+    <script src="js/jquery.js"></script>
+    <script src="js/nicescroll.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

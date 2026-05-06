@@ -1,0 +1,74 @@
+include includes/myvars
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='description', content='Learn PugJs')
+    title My Resume
+    include includes/styles.pug
+  body
+    div(class='main-container', id='main')
+      h2(class='main-title') My Skills
+      //-
+        Testing Comments
+        Second Line Comment
+      ul(class='skill-list')
+        li PHP
+        li MySQL
+        li Sass
+        li PugJs
+      //- This Is For Loop
+      ul
+        - for (var x = 0; x <= 40; x++)
+          li Item
+      ul
+        - for (var x = 0; x <= 40; x++)
+          li #{x}
+      ul
+        - for (var x = 0; x <= 40; x++)
+          if(x > 10)
+            li `Item #{x}`
+          else if (x < 10)
+            li `Item 0#{x}`
+      ul
+        - for (var x = 0; x <= 10; x++)
+          li Item
+      //- This Is While Loop
+      - var z = 0
+      ul
+        while (z < 20)
+          li= z++
+      div(class='parent') Parent Div
+        div(class='child ' + className) Child Div
+      div= 'This <strong>Tag</strong> Will Not Appear'
+      p#main I Love <b>PugJs</b> And <b>Sass</b>
+      p.main
+        | I Love 
+        b PugJs
+        |  And 
+        b Sass
+      |
+      |
+      .
+        This Text Belong To Main Div
+    form
+      h2.contact-title Contact Me
+      input(
+        class='f-c',
+        type='text',
+        name='user',
+        style={'background-color': 'blue'}
+      )
+      input(
+        class='f-c',
+        type='email',
+        name='email'
+      )
+      input(
+        class='f-c',
+        type='text',
+        name='subj'
+      )
+      button Send
+      button Reset
+    include includes/scripts.pug

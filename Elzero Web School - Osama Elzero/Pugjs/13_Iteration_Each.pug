@@ -1,0 +1,94 @@
+include includes/myvars
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='description', content='Learn PugJs')
+    title My Resume
+    include includes/styles.pug
+  body
+    div(class='main-container', id='main')
+      h2(class='main-title') My Skills
+      //-
+        Testing Comments
+        Second Line Comment
+      ul(class='skill-list')
+        li PHP
+        li MySQL
+        li Sass
+        li PugJs
+      //- This Is For Loop
+      ul
+        - for (var x = 0; x <= 10; x++)
+          li Item
+      //- This Is While Loop
+      - var z = 0
+      ul
+        while z < 20
+          li= z++
+
+      //- This Is Each Loop
+
+      //-* Example: 1
+      each val in [1, 2, 3, 4, 'Five', 6, 7, 8]
+        dev= val
+        //- p= val
+
+      //-* Example: 2
+      each val, index in ['One', 2, 3, 4, 'Five', 6, 7, 8]
+        dev= index + ' : ' + val
+
+      //-* Example: 3
+      - var myArray = ['HTML', 'CSS', 'PHP', 'MySQL', 'JavaScript']
+      each val, index in myArray
+        dev= index + ' : ' + val
+
+      //-* Example: 4
+      - var myArray = []
+      each val, index in myArray
+        dev= index + ' : ' + val
+      else
+        //- div Theres No Value
+        p Theres No Value
+
+      //-* Example: 5
+      - var myArray = ['HTML', 'CSS', 'PHP', 'MySQL', 'JavaScript']
+      each val, index in myArray
+        div= index + ' : ' + val
+      else
+        p Theres No Value
+
+      div(class='parent') Parent Div
+        div(class='child ' + className) Child Div
+      div= 'This <strong>Tag</strong> Will Not Appear'
+      p#main I Love <b>PugJs</b> And <b>Sass</b>
+      p.main
+        | I Love 
+        b PugJs
+        |  And 
+        b Sass
+      |
+      |
+      .
+        This Text Belong To Main Div
+    form
+      h2.contact-title Contact Me
+      input(
+        class='f-c',
+        type='text',
+        name='user',
+        style={'background-color': 'blue'}
+      )
+      input(
+        class='f-c',
+        type='email',
+        name='email'
+      )
+      input(
+        class='f-c',
+        type='text',
+        name='subj'
+      )
+      button Send
+      button Reset
+    include includes/scripts.pug

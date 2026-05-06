@@ -1,0 +1,154 @@
+<!--
+  You Need To Learn Vue.js Course
+  You Need To Learn ES6 Course
+  Vue.js [ v2.6.10 ]
+-->
+<!--
+  * => https://www.w3schools.com/css/css3_gradients.asp **
+-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue.js Tutorials & Examples</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+    />
+    <style>
+      select,
+      input[type="color"] {
+        padding: 10px 15px;
+        background-color: #efefef;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      select {
+        font-size: 16px;
+      }
+      input[type="color"] {
+        width: 100%;
+        height: 46px;
+      }
+    </style>
+    <style>
+      /*
+      select {
+        padding: 10px 15px;
+        background-color: #efefef;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+      }
+      .color-input {
+        display: flex;
+        align-items: center;
+      }
+      .color-input input {
+        width: 100%;
+        height: 46px;
+        margin-right: 8px;
+        border-radius: 4px;
+      }
+      .color-input button {
+        margin-left: 8px;
+        padding: 8px 20px;
+        color: #fff;
+        background-color: #2980b9;
+        border: none;
+        border-radius: 4px;
+        text-align: center;
+        text-decoration: none;
+        font-size: 16px;
+        appearance: none;
+        cursor: pointer;
+      }
+      */
+    </style>
+  </head>
+  <body>
+    <div id="elzero-app" class="container">
+      <!-- <div class="grad-box" :style="{backgroundImage: 'linear-gradient('+ direction +', '+ colorOne +', '+ colorTwo +')'}">Gradients Preview</div> -->
+      <!-- <div class="grad-box" :style="`background-image: linear-gradient(${direction}, ${colors.join(', ')});`"> -->
+      <div
+        class="grad-box"
+        :style="`background-image: linear-gradient(${direction}, ${colorOne}, ${colorTwo});`"
+      >
+        Gradients Preview
+      </div>
+      <form action="">
+        <div class="form-group">
+          <label for="">Direction</label>
+          <!-- <input type="text" v-model="direction" /> -->
+          <select v-model="direction">
+            <option value="to top">Up</option>
+            <option value="to right">Right</option>
+            <option value="to bottom">Down</option>
+            <option value="to left">Left</option>
+          </select>
+        </div>
+        <span class="separator">|</span>
+        <div class="form-group">
+          <label for="">Color Stop One</label>
+          <!-- <input type="text" v-model="colorOne" /> -->
+          <input type="color" v-model="colorOne" />
+        </div>
+        <span class="separator">|</span>
+        <div class="form-group">
+          <label for="">Color Stop Two</label>
+          <!-- <input type="text" v-model="colorTwo" /> -->
+          <input type="color" v-model="colorTwo" />
+        </div>
+        <!--
+        <span class="separator">|</span>
+        <div class="form-group">
+          <label for="">Colors</label>
+          <div class="color-input">
+            <input type="color" v-model="newColor" @change="addColor" />
+            <button @click.prevent="addColor">Add Color</button>
+          </div>
+        </div>
+        -->
+      </form>
+      <div class="result">
+        <!-- <span>Css Code:</span> background-image: linear-gradient(direction, color-stop1, color-stop2); -->
+        <span>Css Code:</span> background-image: linear-gradient({{direction}},
+        {{colorOne }}, {{ colorTwo }});
+      </div>
+      <!--
+      <div class="result">
+        <span>Css Code:</span> background-image: linear-gradient({{ direction
+        }}, {{ colors.join(', ') }});
+      </div>
+      -->
+      <div class="syntax">
+        <span>Syntax:</span> background-image: linear-gradient(direction,
+        color-stop1, color-stop2, ...);
+      </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script>
+      var app = new Vue({
+        el: "#elzero-app",
+        data: {
+          direction: "to right",
+          colorOne: "#FF0000",
+          colorTwo: "#FFFF00",
+          // colors: ["#FF0000", "#FFFF00"],
+          // newColor: "#FFFFFF",
+        },
+        methods: {
+          // addColor: function () {
+          //   if (this.newColor) {
+          //     this.colors.push(this.newColor);
+          //     this.newColor = "";
+          //   }
+          // },
+        },
+      });
+    </script>
+  </body>
+</html>

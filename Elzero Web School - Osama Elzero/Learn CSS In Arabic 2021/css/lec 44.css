@@ -1,0 +1,127 @@
+/*
+  The Margin Collapse
+  [1] Only Vertical Margin Collapse
+  [2] Bigger Margin Wins
+  [3] Margin Collapsing With Elements Without Anything Between
+  [4] Nesting Does Not Prevent Collapsing
+*/
+
+.parent {
+    overflow: hidden;
+    /* float على شان العناصر يلي بداخله معمول الهم */
+    margin: auto;
+    /* على شان يتوسط */
+    width: 400px;
+    height: 200px;
+    padding: 10px;
+    background-color: #eee;
+}
+
+.parent .one,
+.parent .two {
+    float: left;
+    width: 50%;
+    /* الأب width نص */
+    height: 100%;
+    /* 200px = تبع الأب height قد ال */
+}
+
+.one {
+    background-color: #ddd;
+    /* 200 x 200 <= [(height: 100%;)(width: 50%;)] المنطقة يلي على الشمال */
+}
+
+.two {
+    background-color: #aaa;
+    /* العنصر يلي خلف اللون الأحمر والاخضر */
+    /* ( up & down ) <= two في داخل ال 
+    up => height: 100px; | down => height: 100px;
+    Total => 200px; */
+}
+
+.up {
+    background-color: red;
+    color: white;
+    /*[1]*/
+    height: 100px;
+    /*[2]*/
+    margin-bottom: 20px;
+    /* <= زاد height العنصر الأخضر هيطلع بمقدار 20 بكسل لأنو ال
+    [ 100px + 100px + 20px (between red & green) = 220 ] */
+    height: 90px;
+    /* [(90px)+(90px)+(20px)=(200px)] */
+    /*[4]*/
+    margin-bottom: 40px;
+    height: 80px;
+    /* (margin-top: 20px;) من التاني margin هيوخذ ال (margin-bottom: 40px;) لو لغيت الكبير */
+}
+
+.down {
+    background-color: green;
+    color: white;
+    /*[1]*/
+    height: 100px;
+    /*[2]*/
+    height: 90px;
+    /*[3][4]*/
+    margin-top: 20px;
+    /* Margin Collapse */
+    /* في اللون الأحمر (margin-bottom: 20px;) ف مش هينزل اللون الأخضر لتحت زي ما صار لما ضفنا ( margin: 40px; => [ 20px margin for bottom color red + 20px margin for up color green ] ) واحد تحت اللون الأحمر وواحد تاني فوق اللون الأخضر ف بس واحد  يلي هينحسب مش هيصير two margin يوجد */
+    /* Collapse يمين وشمال , يعني أفقي ) على شان توزع العناصر في التصميم تبعك لكن طوليا بيحصلهم ال ) margin لأنو أصلا لما تستعمل ال Collapse لو كان المربع الأحمر على الشمال وعلى اليمين الأخضر مستحيل يحصلو */
+    /*[4]*/
+    height: 80px;
+    /* مش هيحصل حاجة (margin-top: 20px;) لو لغيت ال */
+    /* ولكن الأكبر هو يلي هيتم استخدامه collapse بنعمل الهم (margin) اذا الاثنين */
+    /* ما يحصلش collapse هي العناصر يلي بتكون تحت بعض على طول . لو حطيت بينهم عنصر ثاني ال collapse العناصر التي يحصل لها */
+}
+
+
+/* Margin Collapsing With Elements Without Anything Between */
+
+
+/* <!--[HTML]-->
+<div class="parent">
+    <div class="one"></div>
+    <div class="two">
+        <div class="up"></div>
+        <hr />
+        <div class="down"></div>
+    </div>
+</div>
+<!-- 
+<hr />
+(لازم العناصر تكون تحت بعض على طول) هيحصل لما يكون العنصرين ورا بعض مباشرة collapsing ال , collapsing تم استعمالهم لأنو في عنصر بينهم ما بقاش في [(margin-bottom: 40px) & (margin-top: 20px)] مش هيحصل , الاثنين collapse ال
+-->
+*/
+
+
+/* Nesting Does Not Prevent Collapsing */
+
+
+/* <!--[HTML]-->
+    <!-- 
+    ؟ لآ collapsing يمنع ال nesting هل ال 
+    collapsing ده ما بيمنعش أبدا ال nesting ما دام ما فش تنسيقات في عنصر الأب ال 
+    -->
+    <div class="parent">
+        <div class="one"></div>
+        <div class="two">
+            <div class="test"> 
+                <div class="up"></div>
+            </div>
+            <div class="down"></div>
+        </div>
+    </div>
+*/
+
+
+/*
+
+1) Vertical Collapse يحصل => Vertically بس
+2) Bigger Margin => هو يلي بيكسب
+3) العناصر لازم ما يكونش بينهم حاجة
+4) collapsing ما بيمنعش ال nesting ال 
+
+. واحد بيآخذ وحدة منهم , ولو قيمة أكبر من الثانية بيآخذ طبعا الأكبر content انو الاثنين بيندمجو في بعض , لو ال collapsing من تحت  للعنصرين , ولقيت واحد فيهم مختفي => ده بسبب ال margin من فوق و margin لو جيت في يوم من الأيام , شفت العناصر بتاعتك عامل
+
+*/

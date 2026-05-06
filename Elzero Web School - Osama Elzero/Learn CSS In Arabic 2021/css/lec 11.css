@@ -1,0 +1,55 @@
+/*
+  Block [ Div ]{1}
+  
+  - (1)Take Full Width If No Width
+  - (2)Add Line Break => default
+  - (3)Respect Padding, Margin, Width, Height
+
+  Inline [ Span ]{2}
+  
+  - (4)Do Not Respect Width, Height
+  - (5)Respect Padding And Margin [ Just Left + Right ]
+  - (6)Do Not Add Line Break
+  - Allow Elements Before And After It
+
+  Inline-Block {3}
+  
+  - Allow Elements Before And After It
+  - Respect Padding, Margin, Width, Height
+  -
+*/
+
+
+/*
+div {  /*{1}
+    background-color: #EEE;
+    /* width: 200px; => (1) 
+    /* => (2) [ Div => Block ] تحت بعض كلهم 
+    padding: 10px;
+    margin: 10px;
+    width: 300px;
+    height: 30px;
+}*/
+
+
+/*
+span { /*{2}
+    background-color: #EEE;
+    /*  width: 400px; => (4) Not Respect  *
+    /*  height: 100px; => (4) Not Respect  *
+    padding: 30px; /* => (5)
+    margin: 20px; /* => (5)  من اليمين واليسار فقط *
+    /* => (6) [ Span => Inline ]  كلهم جنب بعض على نفس السطر *
+    /*display: block; => (6) الا لو حطيت 
+    width: 200px;
+    height: 100px; *
+}*/
+
+span {
+    background-color: #EEE;
+    display: inline-block;
+    padding: 20px;
+    margin: 20px;
+    width: 300px;
+    height: 50px;
+}

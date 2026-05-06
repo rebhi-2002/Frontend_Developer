@@ -1,0 +1,56 @@
+/*
+  The Box Model
+  Box Sizing
+*/
+
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.parent {
+    width: 600px;
+    overflow: hidden;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ddd;
+}
+
+.one {
+    background-color: #eee;
+    width: 300px;
+    float: left;
+    /*[1]*/
+    /*margin-right: 10px;*/
+    /* لكل واحد فيهم يعني صار (600) مع ال 20 بصير مجموعهم 620 (width => 300px) ف هيصير مجموعهم 20 وال (one هينزلو لتحت لانو في عندي (اثنين */
+    /* 620px أقل شي [.parent{}] بال width على شان ما ينزلو لتحت لازم يكون ال */
+    /*[2][3]*/
+    padding: 10px;
+    /* padding => فوق وتحت وشمال ويمين */
+    /* تحت 10 padding فوق 10 و padding يلي كان 18 أصبح 38 على شان في height وال . (width => 320px) يمين وشمال ف بصير ال (padding => 20px) هينزل العنصر لتحت لأنو في */
+    /* [ctrl+shift+C] for one => ( 320 x 38.4 )  */
+    /*[3]*/
+    border: 10px solid red;
+    /* border => فوق وتحت وشمال ويمين */
+    /* pxف بصير مجموعهم 320 . ومن اليمين نفس الحاجة 20 فيصير اليمين مع الشمال 340[ border و 10 من ال padding  زاد عليها 20 من الشمال[ 10 من ال width ال 300 تبعت ال */
+    /* ال 18 زادت عليها 40 [20 فوق و 20 تحت] ف بتصير 58 */
+    /* [ctrl+shift+C] for one => ( 340 x 58.4 ) */
+    /*[4]*/
+    /*box-sizing: content-box;*/
+    /* default | (المفروض)تبعون المحتوى بنحسبو (width & height) بس ال */
+    /* وهيك بصير عندي مشكلة .... border وال padding وبزود عليه content تبع ال width لو في زيادة هيزيد عليه بوخذ ال */
+    /* العنصرين يضلو جنب بعض padding على شان لما أعمل border أو ال padding المفروض ما يحسب ال */
+    /*[5]*/
+    box-sizing: border-box;
+    /* معاه (padding & border) الجزء تبع ال include يلي ضايفه width يكونوا معاهم يعني ال (padding & border) الموجودين بالمحتوى وال (width & height) ال */
+    /* [ctrl+shift+C] for one => ( 300 x 58.4 ) => (width => 300) => | هيضلو جنب بعض (padding & border) لو زودت ال */
+    /* 58.4 => معين height لأنو لم يتم تحديد padding جاي من ال height ال */
+    height: 40px;
+    /* [ctrl+shift+C] for one => ( 300 x 40 ) => | تبع العنصر هيضل زي ما هو height ال padding مهما عملت */
+    /*
+    : default value هو ال box-sizing مش موجودة أو ال [box-sizing: border-box;] لو الخاصية 
+    [ctrl+shift+C] for one => ( 300 x 80 ) => [ 40 + padding(20) + border(20) ]
+    */
+    /* (بفرق (على شان تقدر تحط العناصر جنب بعض بدون أي مشكلة width مش هيفرق كثير لو تمدد لكن ال height ال */
+}

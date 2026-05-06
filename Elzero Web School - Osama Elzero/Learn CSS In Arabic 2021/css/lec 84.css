@@ -1,0 +1,88 @@
+/*
+  Media Queries
+  Responsive Design
+  - Concept Of Width
+  - Mobile
+  - Small Screens
+  - Medium Screens
+  - Large Screens
+  - Future Updates
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.parent {
+    display: flex;
+    width: 1200px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 20px auto;
+}
+
+.parent>div {
+    background-color: red;
+    color: white;
+    text-align: center;
+    font-size: 20px;
+    width: 290px;
+}
+
+
+/*
+@media (min-width:1000px) and (max-width:1400px) {
+    .parent>div {
+        background-color: blue;
+    }
+}
+*/
+
+
+/* =============================================== */
+
+
+/* Mobile */
+
+@media (max-width: 767px) {}
+
+
+/* Small Screens */
+
+@media (min-width: 768px) {}
+
+
+/* Medium Screens */
+
+@media (min-width: 992px) {}
+
+
+/* Large Screens */
+
+@media (min-width: 1200px) {}
+
+
+/* Future Updates => X Large Screens */
+
+@media (min-width: 1400px) {}
+
+
+/* =============================================== */
+
+@media (min-width: 768px) {
+    /* عليه . لو إنت ما لقيتش تنسيق هنا بعده هيفضل مكمل معك للآخر override يلي بعدها , يعني التنسيق يلي هتعمله هنا هيفضل ماشي معك على طول لحد ما يلاقي تنسيق هنا يعمله media الى ما شاء الله , يعني هتدخل في جميع ال px 767 تبدأ من أول min-width ال */
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    /* في يعض الناس تحتاج تنسيق في شاشة معينة بس , مش عايزه في أي مكان تاني خالص */
+    /* وهو يلي يتم استخدامه override ما يعمل (max-width: 992px) على شان (max-width: 991px) لقبل ال */
+    /* . دي فقط , ولا في إلي قبلها ولا هتروح على إلي بعدها خالص small بس . التنسيقات يلي هعملها هتظهر في الشاشات ال small لشاشات ال range هيك عملت */
+}
+
+
+/* Custom */
+
+@media (max-width: 1199px) {
+    /* كل الشاشات لحد ما قبل توصل للشاشة الكبيرة هيتطبق التنسيق يلي إنت عامله هنا */
+}

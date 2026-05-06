@@ -1,0 +1,51 @@
+===================================
+== Multilingual Notes and Tricks ==
+===================================
+
+* problems and Solutions Part 1
+--- Don't Start With Arabic Design.
+--- Programmers Note: Don't Use Words Direct In Template.
+--- Padding and Margin For Parent Better Than Child.
+
+* problems and Solutions Part 2
+--- Padding and Margin Left + Right Better Than One Direction.
+--- Don't Forget Page Direction Attribute. All Block Elements Depend On It.
+--- HighLight What You Will Edit Soon.
+--- Make The Direction Edits In the Same Time.
+
+* problems and Solutions Part 3
+--- Don't Ever Forgrt Comments and Ordering Of Elements.
+--- Use Inline-Block Instead Of Float If You Don't Need Float.
+--- RTL File is For Direction Only.
+--- RTL File After Main File.
+
+* problems and Solutions Part 4
+--- Consider Word Length When Specify Element Width.
+--- Don't Destroy Nesting When Creating RTL File.
+--- Don't Use Element That Need To Change Like Arrows. Use Pseudo Elements.
+
+* Amazing Features To Help You
+--- <bdi>
+--- Attribute Dir = [ Auto ]
+--- Text-Align [ Start | End ]
+--- Float: [ Inline-Start | Inline-End ]
+
+* Helpers Classes
+--- Ues A Framework. [ Bootstrap, Foundation, Semantic UI ]
+--- Float Classes [ pull-left | pull-right ] => [ float-left | float-right ]
+--- Text Align Classes [ text-right | text-left]
+--- Direction Classes [ ltr-dir | rtl-dir]
+
+* Properties You Need To Focus On Part 1
+--- Margin
+--- Padding
+--- Border-Radius
+--- Pseudo Elements
+--- Border
+
+* Properties You Need To Focus On Part 2
+--- box-shadow
+--- Float
+--- Transform: Rotate
+--- Text-Align
+--- Position

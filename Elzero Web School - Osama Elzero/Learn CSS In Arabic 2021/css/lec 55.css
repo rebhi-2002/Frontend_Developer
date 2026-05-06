@@ -1,0 +1,74 @@
+/*
+  Gradients تدرج الألوان
+  linear-gradient(Direction || Angle, Color Stop 1, Color Stop 2. ....)
+*/
+
+
+/*   [  الجزء الأول  ]   */
+
+div {
+    /*[1]*/
+    background-image: linear-gradient(to right, red, green);
+    /* من الشمال الى اليمين */
+    width: 800px;
+    height: 300px;
+    /*[2]*/
+    background-image: linear-gradient(to left, red, green);
+    /* من اليمين الى الشمال */
+    /*[3]*/
+    background-image: linear-gradient(to top, red, green);
+    /* اللون الأحمر تحت والأخضر فوق */
+    /*[4]*/
+    background-image: linear-gradient(to bottom, red, green);
+    /* هيمشي ناحية تحت */
+    /*[5]*/
+    background-image: linear-gradient(0deg, red, green);
+    /* to top => 0deg */
+    /*[6]*/
+    /* to right => 90deg
+    to bottom => 180deg 
+    to left => 270deg 
+    360deg => to top */
+    /*[7]*/
+    background-image: linear-gradient(to right, red, green, blue, yellow);
+    /*[8]*/
+    background-image: linear-gradient(to right, rgb(255 0 0 / 13%), green, #0000ff8c, yellow);
+    /*[9]*/
+    background-image: linear-gradient(to right, red 80%, green, blue, yellow);
+    /*[10]*/
+    background-image: linear-gradient(to right, red 400px, green, blue, yellow);
+    /* 400px => % ال أو px بمشي بداخلها وهاد مش اجباري ال linear-gradient يلي ال container من مساحة ال */
+}
+
+
+/*   [  الجزء الثاني  ]   */
+
+div {
+    /*[11]*/
+    width: 400px;
+    height: 200px;
+    background-color: #eee;
+    margin: 20px auto;
+    position: relative;
+    padding: 10px;
+}
+
+div:before {
+    /*[11]*/
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 100%;
+    background-color: red;
+    height: 5px;
+    background-image: linear-gradient( to right, #2980b9 20%, #27ae60 20%, #27ae60 40%, #d35400 40%, #d35400 60%, #8e44ad 60%, #8e44ad 80%, #c0392b 80%);
+    /* لو مش حاطط نسبة ال % الألوان هتدخل في بعض */
+    /*
+    [ #2980b9 20% ] => ( %هيبدأ من 0% لعند 20 )
+    [ #27ae60 20%, #27ae60 40% ] => ( %هيبدأ من 20% لعند 40 )
+    [ #d35400 40%, #d35400 60% ] => ( %هيبدأ من 40% لعند 60 )
+    [ #8e44ad 60%, #8e44ad 80% ] => ( %هيبدأ من 60% لعند 80 )
+    [ #c0392b 80% ] => ( هيبدأ من 80% لعند %100 لأنو فش بعده لون ف هيكمل باقي المساحة بنفس اللون )
+    */
+}

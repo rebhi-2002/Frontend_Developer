@@ -1,0 +1,50 @@
+div {
+    background-color: #DDD;
+    padding: 10px;
+    width: 70%;
+    margin: auto;
+    /*border-width: 2px;
+    /* padding & margin نفس ال */
+    /*border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;*/
+    /* border-width: 2px 3px 4px ? ; 
+    (? = 3px) كل واحد بوخذ من يلي قدامه */
+    /*(1)*/
+    border-width: 10px;
+    /*(2)Color*/
+    border-color: red;
+    /*border-color: red green blue yellow;*/
+    /*border-color: red green;*/
+    /*border-color: red green blue;*/
+    /*(3)Type*/
+    border-style: solid;
+    /*border-style: solid dotted dashed solid;*/
+    /* :كود مختصر للثلاثة */
+    border: 10px solid red;
+    /* Syntax: <line-width> || <line-style> || <color>
+    /*border: PX Type Color;*/
+    /* border: 10px 20px solid red;  WRONG!!! */
+}
+
+
+/*   الكود المختصر
+border: 10px solid red;
+    border-top-color: red;
+    border-top-style: solid;
+    border-top-width: 10px;
+    border-right-color: red;
+    border-right-style: solid;
+    border-right-width: 10px;
+    border-bottom-color: red;
+    border-bottom-style: solid;
+    border-bottom-width: 10px;
+    border-left-color: red;
+    border-left-style: solid;
+    border-left-width: 10px;
+    border-image-source: initial;
+    border-image-slice: initial;
+    border-image-width: initial;
+    border-image-outset: initial;
+    border-image-repeat: initial;

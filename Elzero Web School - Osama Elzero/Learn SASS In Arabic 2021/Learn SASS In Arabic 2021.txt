@@ -1,0 +1,20 @@
+Learn SASS In Arabic 2021
+- 01 - Introduction And What Is Sass
+- 02 - Sass Compilation Tools
+- 03 - Import And Use And Advanced Architecture
+- 04 - Variables
+- 05 - Nesting And Parent Element
+- 06 - Property Declarations And Placeholder
+- 07 - Control Flow - If And Else
+- 08 - Create Triangle With If And Else
+- 09 - Interpolation
+- 10 - Comments And Documenting
+- 11 - Mixin And Include
+- 12 - Loop - For
+- 13 - Loop - Each And Maps
+- 14 - Loop - While
+- 15 - Create Bootstrap Grid System
+- 16 - Function
+- 17 - Practice Mixin With Content
+- 18 - Practice Create Media Queries Mixin
+- 19 - The End And How To Master SASS
